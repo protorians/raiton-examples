@@ -1,0 +1,7 @@
+{
+  "title": "Hello world",
+  "description": "Application minimale, premier contrôleur et routes manuelles.",
+  "features": ["Application", "Controllable", "Get", "Param", "Output", "OpenAPI"],
+  "port": 5711,
+  "status": "ready"
+}

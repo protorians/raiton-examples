@@ -1,0 +1,7 @@
+{
+  "title": "Events",
+  "description": "Contrats d'événements, subscribers, événement dérivé et projection lecture.",
+  "features": ["defineEvent", "EventSubscriber", "OnEvent", "EventBus", "EventBusManager", "Idempotency"],
+  "port": 5719,
+  "status": "ready"
+}

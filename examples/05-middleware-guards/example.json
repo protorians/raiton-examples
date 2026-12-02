@@ -1,0 +1,7 @@
+{
+  "title": "Middleware & guards",
+  "description": "Middleware global, authentification simulée et guard nommé.",
+  "features": ["app.use", "Middleware", "createGuardDecoration", "context.state", "request id"],
+  "port": 5715,
+  "status": "ready"
+}

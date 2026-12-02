@@ -1,0 +1,11 @@
+{
+  "mode": "multi",
+  "capabilities": [
+    "identity",
+    "organizations",
+    "access-control"
+  ],
+  "notifications": {
+    "fallback": "sync"
+  }
+}

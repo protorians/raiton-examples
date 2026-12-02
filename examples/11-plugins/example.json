@@ -1,0 +1,7 @@
+{
+  "title": "Plugins",
+  "description": "Plugins décorés, hooks de requête, middlewares et composition de scopes.",
+  "features": ["Plugin", "PluginScope", "definePlugin", "hooks", "middleware", "sous-plugins"],
+  "port": 5721,
+  "status": "ready"
+}

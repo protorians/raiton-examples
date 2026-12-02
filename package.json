@@ -1,0 +1,69 @@
+{
+  "name": "@raiton/examples",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Catalogue d'exemples d'intégration du framework Raiton.",
+  "workspaces": [
+    "examples/*"
+  ],
+  "scripts": {
+    "catalog": "bun run scripts/catalog.ts",
+    "test": "bun run scripts/test.ts",
+    "typecheck": "bun run scripts/typecheck.ts",
+
+    "dev:hello": "bun --cwd=examples/01-hello-world run dev",
+    "test:hello": "bun --cwd=examples/01-hello-world run test",
+
+    "dev:routing": "bun --cwd=examples/02-routing run dev",
+    "test:routing": "bun --cwd=examples/02-routing run test",
+
+    "dev:di": "bun --cwd=examples/03-dependency-injection run dev",
+    "test:di": "bun --cwd=examples/03-dependency-injection run test",
+
+    "dev:contracts": "bun --cwd=examples/04-validation-contracts run dev",
+    "test:contracts": "bun --cwd=examples/04-validation-contracts run test",
+
+    "dev:middleware": "bun --cwd=examples/05-middleware-guards run dev",
+    "test:middleware": "bun --cwd=examples/05-middleware-guards run test",
+
+    "dev:auth": "bun --cwd=examples/06-auth-jwt run dev",
+    "test:auth": "bun --cwd=examples/06-auth-jwt run test",
+
+    "dev:auth-module": "bun --cwd=examples/07-auth-module run dev",
+    "test:auth-module": "bun --cwd=examples/07-auth-module run test",
+    "cli:auth-module": "bun --cwd=examples/07-auth-module run auth",
+
+    "dev:websockets": "bun --cwd=examples/08-websockets run dev",
+    "test:websockets": "bun --cwd=examples/08-websockets run test",
+
+    "dev:events": "bun --cwd=examples/09-events run dev",
+    "test:events": "bun --cwd=examples/09-events run test",
+
+    "dev:scheduler": "bun --cwd=examples/10-scheduler run dev",
+    "test:scheduler": "bun --cwd=examples/10-scheduler run test",
+
+    "dev:plugins": "bun --cwd=examples/11-plugins run dev",
+    "test:plugins": "bun --cwd=examples/11-plugins run test",
+
+    "dev:mcp": "bun --cwd=examples/12-mcp run dev",
+    "test:mcp": "bun --cwd=examples/12-mcp run test",
+
+    "dev:graphql": "bun --cwd=examples/13-graphql run dev",
+    "test:graphql": "bun --cwd=examples/13-graphql run test",
+
+    "dev:queues": "bun --cwd=examples/14-queues run dev",
+    "test:queues": "bun --cwd=examples/14-queues run test",
+
+    "dev:cqrs": "bun --cwd=examples/15-cqrs run dev",
+    "test:cqrs": "bun --cwd=examples/15-cqrs run test"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "bun": ">=1.4.0"
+  },
+  "packageManager": "bun@1.4.2"
+}

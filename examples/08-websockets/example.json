@@ -1,0 +1,7 @@
+{
+  "title": "WebSockets",
+  "description": "Chat temps réel : namespaces socket, messages, événements et état par connexion.",
+  "features": ["Socket", "OnSocketConnect", "OnSocketDisconnect", "OnSocketMessage", "OnSocketEvent", "RaitonResponses"],
+  "port": 5718,
+  "status": "ready"
+}

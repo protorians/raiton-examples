@@ -1,0 +1,18 @@
+# Dépendances
+node_modules/
+
+# Artefacts Raiton
+.raiton/
+build/
+dist/
+coverage/
+
+# Environnement
+.env
+.env.*
+!.env.example
+
+# Outils
+.DS_Store
+*.log
+.idea/

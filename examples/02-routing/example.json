@@ -1,0 +1,7 @@
+{
+  "title": "Routing",
+  "description": "Paramètres, query, corps, statuts HTTP et routes manuelles.",
+  "features": ["Param", "Query", "Body", "HttpException", "HTTP methods", "manual routes"],
+  "port": 5712,
+  "status": "ready"
+}

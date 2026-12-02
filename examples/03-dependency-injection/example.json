@@ -1,0 +1,7 @@
+{
+  "title": "Dependency injection",
+  "description": "Service, dépôt, injection par constructeur et cycle de vie des instances.",
+  "features": ["Injectable", "Inject", "LifetimeEnum", "singleton", "lifecycle"],
+  "port": 5713,
+  "status": "ready"
+}

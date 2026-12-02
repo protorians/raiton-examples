@@ -1,0 +1,26 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": "./",
+    "paths": {
+      "raiton": ["./node_modules/raiton/build/types/core/index.d.ts"],
+      "raiton/core": ["./node_modules/raiton/build/types/core/index.d.ts"],
+      "raiton/framework": ["./node_modules/raiton/build/types/framework/index.d.ts"],
+      "raiton/auth": ["./node_modules/raiton/build/types/framework/auth/index.d.ts"],
+      "raiton/contracts": ["./node_modules/raiton/build/types/contracts/index.d.ts"],
+      "raiton/types": ["./node_modules/raiton/build/types/types/index.d.ts"],
+      "raiton/events": ["./node_modules/raiton/build/types/framework/events/index.d.ts"],
+      "raiton/queues": ["./node_modules/raiton/build/types/framework/queues/index.d.ts"]
+    }
+  },
+  "include": [
+    "source",
+    "tests",
+    "raiton.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".raiton",
+    "build"
+  ]
+}

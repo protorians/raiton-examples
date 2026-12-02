@@ -1,0 +1,7 @@
+{
+  "title": "Queues",
+  "description": "Files de jobs : processors, workers, retries, compteurs et routes d'exploitation.",
+  "features": ["Processor", "Process", "InjectQueue", "QueueService", "OnWorkerEvent", "QueueManager"],
+  "port": 5724,
+  "status": "ready"
+}

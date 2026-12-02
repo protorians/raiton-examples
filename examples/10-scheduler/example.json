@@ -1,0 +1,7 @@
+{
+  "title": "Scheduler",
+  "description": "Cron, intervalles, timeout, tâches nommées et file mémoire.",
+  "features": ["Scheduler", "Cron", "Every", "Timeout", "Task", "SchedulerManager"],
+  "port": 5720,
+  "status": "ready"
+}

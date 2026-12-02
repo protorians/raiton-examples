@@ -1,0 +1,7 @@
+{
+  "title": "GraphQL",
+  "description": "API GraphQL : types TypeBox, queries, mutations, validation et endpoint HTTP.",
+  "features": ["Resolver", "Query", "Mutation", "Arg", "TypeBox", "graphqlPlugin"],
+  "port": 5723,
+  "status": "ready"
+}

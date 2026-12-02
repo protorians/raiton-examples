@@ -1,0 +1,7 @@
+{
+  "title": "CQRS",
+  "description": "Commandes, requêtes, handlers, validation, idempotence et reçus asynchrones.",
+  "features": ["defineCommand", "defineQuery", "CommandHandler", "QueryHandler", "CommandBus", "QueryBus"],
+  "port": 5725,
+  "status": "ready"
+}

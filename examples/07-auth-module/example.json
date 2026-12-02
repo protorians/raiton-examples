@@ -1,0 +1,7 @@
+{
+  "title": "Auth module",
+  "description": "Module @raiton/auth : identité, sessions, organisations, RBAC et adaptateur mémoire.",
+  "features": ["@raiton/auth", "AuthPlugin", "MemoryAuthAdapter", "Organizations", "RBAC", "CLI"],
+  "port": 5717,
+  "status": "ready"
+}

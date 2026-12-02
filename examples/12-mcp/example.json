@@ -1,0 +1,7 @@
+{
+  "title": "MCP",
+  "description": "Serveur Model Context Protocol : outils, prompts, ressources et sûreté.",
+  "features": ["McpServer", "McpTool", "McpPrompt", "McpResource", "McpResourceTemplate", "McpArg", "mcpPlugin"],
+  "port": 5722,
+  "status": "ready"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Auth JWT",
+  "description": "Authentification JWT, rôles, scopes, route publique et principal courant.",
+  "features": ["Authenticate", "Public", "Roles", "Scopes", "CurrentUser", "JWT"],
+  "port": 5716,
+  "status": "ready"
+}
