@@ -5,8 +5,8 @@ organisations multi-tenant et contrôle d'accès RBAC, montés par le pont de
 package Raiton.
 
 > Le module est consommé **en local** (`file:` vers le dépôt voisin
-> `raiton-auth`) pour tester et corriger avant publication npm. Voir la note de
-> bascule vers npm à la fin.
+> `raiton-auth`, cloné à côté de `raiton-examples`) pour tester et corriger
+> avant publication npm. Voir la note de bascule vers npm à la fin.
 
 ## Préparer l'environnement
 
@@ -195,7 +195,7 @@ publication.
 Quand `@raiton/auth` est publié, remplacez dans `examples/07-auth-module/package.json` :
 
 ```json
-"@raiton/auth": "file:/Users/iancarter/WebstormProjects/raiton-modules/raiton-auth"
+"@raiton/auth": "file:../../../raiton-auth"
 ```
 
 par :

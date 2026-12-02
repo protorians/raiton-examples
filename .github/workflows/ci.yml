@@ -16,6 +16,11 @@ jobs:
         with:
           bun-version: 1.4.2
 
+      # `07-auth-module` dépend de `@raiton/auth` via un chemin relatif
+      # (`file:../../../raiton-auth`) : le dépôt voisin doit exister.
+      - name: Checkout @raiton/auth
+        run: git clone --depth 1 https://github.com/protorians/raiton-auth.git ../raiton-auth
+
       - name: Install
         run: bun install --frozen-lockfile
 

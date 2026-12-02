@@ -5,8 +5,6 @@
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "paths": {
-      "@raiton/auth": ["../../../../raiton-auth/source/index.ts"],
-      "@raiton/auth/*": ["../../../../raiton-auth/source/*"],
       "raiton": ["./node_modules/raiton/build/types/core/index.d.ts"],
       "raiton/core": ["./node_modules/raiton/build/types/core/index.d.ts"],
       "raiton/framework": ["./node_modules/raiton/build/types/framework/index.d.ts"],

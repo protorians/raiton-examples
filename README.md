@@ -53,11 +53,12 @@ cp examples/07-auth-module/.env.example examples/07-auth-module/.env
 npm, pour permettre de tester et corriger le module avant publication :
 
 ```json
-"@raiton/auth": "file:/Users/iancarter/WebstormProjects/raiton-modules/raiton-auth"
+"@raiton/auth": "file:../../../raiton-auth"
 ```
 
-Cette dépendance `file:` est propre à la machine de développement. Quand la
-version npm sera publiée, remplacez-la par la version sémantique :
+Le chemin est **relatif** : le dépôt `raiton-auth` doit être cloné à côté de
+`raiton-examples` (c'est ce que fait aussi la CI). Quand la version npm sera
+publiée, remplacez la dépendance par la version sémantique :
 
 ```json
 "@raiton/auth": "^0.1.0"
