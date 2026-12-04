@@ -12,8 +12,8 @@
     "auth": "bun raiton auth"
   },
   "dependencies": {
-    "@raiton/auth": "file:../../../raiton-auth",
-    "raiton": "6.19.0-beta.39",
+    "@raiton/auth": "^0.1.0",
+    "raiton": "6.20.1-beta.42",
     "reflect-metadata": "^0.2.2"
   },
   "devDependencies": {

@@ -4,9 +4,9 @@ Intégration du module **`@raiton/auth`** : identité, sessions durables,
 organisations multi-tenant et contrôle d'accès RBAC, montés par le pont de
 package Raiton.
 
-> Le module est consommé **en local** (`file:` vers le dépôt voisin
-> `raiton-auth`, cloné à côté de `raiton-examples`) pour tester et corriger
-> avant publication npm. Voir la note de bascule vers npm à la fin.
+> Le module est consommé depuis **npmjs** (`@raiton/auth@^0.1.0`), comme tous
+> les modules `@raiton/*`. Aucun chemin local (`file:`, `link:`, `workspace:`)
+> n'est utilisé. Voir [`AGENTS.md`](../../../AGENTS.md).
 
 ## Préparer l'environnement
 
@@ -181,28 +181,10 @@ permissions RBAC, refus d'un tenant étranger et jeton invalide.
 
 `bun raiton build` s'appuie sur **esbuild**, qui n'applique pas
 `experimentalDecorators` aux fichiers TypeScript résolus dans `node_modules`.
-Tant que le module local est consommé en TS via `file:`, le build échoue avec
+Si le paquet npm expose du TypeScript, le build échoue avec
 `Parameter decorators only work when experimental decorators are enabled`.
 
-En attendant la version npm, utilisez `dev` et `test` (Bun transpile le
-TypeScript du module à l'exécution). Le paquet npm devra exposer du JavaScript
-compilé (ou Raiton devra transmettre `tsconfigRaw` à esbuild) pour que
-`raiton build` fonctionne. C'est le seul point bloquant identifié pour la
-publication.
-
-## Basculer vers npm
-
-Quand `@raiton/auth` est publié, remplacez dans `examples/07-auth-module/package.json` :
-
-```json
-"@raiton/auth": "file:../../../raiton-auth"
-```
-
-par :
-
-```json
-"@raiton/auth": "^0.1.0"
-```
-
-puis `bun install`. Le reste de l'exemple (config, bridge, contrôleur) ne change
-pas.
+Utilisez `dev` et `test` (Bun transpile le TypeScript du module à l'exécution)
+tant que le paquet npm n'expose pas de JavaScript compilé (ou que Raiton ne
+transmet pas `tsconfigRaw` à esbuild). C'est le seul point bloquant identifié
+pour `raiton build`.

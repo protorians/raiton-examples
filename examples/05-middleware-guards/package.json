@@ -11,7 +11,7 @@
     "test": "bun test"
   },
   "dependencies": {
-    "raiton": "6.19.0-beta.39",
+    "raiton": "6.20.1-beta.42",
     "reflect-metadata": "^0.2.2"
   },
   "devDependencies": {

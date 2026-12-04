@@ -13,7 +13,7 @@
       "name": "@raiton-examples/hello-world",
       "version": "0.1.0",
       "dependencies": {
-        "raiton": "6.19.0-beta.39",
+        "raiton": "6.20.1-beta.42",
         "reflect-metadata": "^0.2.2",
       },
       "devDependencies": {
@@ -25,7 +25,7 @@
       "name": "@raiton-examples/routing",
       "version": "0.1.0",
       "dependencies": {
-        "raiton": "6.19.0-beta.39",
+        "raiton": "6.20.1-beta.42",
         "reflect-metadata": "^0.2.2",
       },
       "devDependencies": {
@@ -38,7 +38,7 @@
       "version": "0.1.0",
       "dependencies": {
         "@protorians/core": "^0.6.13",
-        "raiton": "6.19.0-beta.39",
+        "raiton": "6.20.1-beta.42",
         "reflect-metadata": "^0.2.2",
       },
       "devDependencies": {
@@ -50,7 +50,7 @@
       "name": "@raiton-examples/validation-contracts",
       "version": "0.1.0",
       "dependencies": {
-        "raiton": "6.19.0-beta.39",
+        "raiton": "6.20.1-beta.42",
         "reflect-metadata": "^0.2.2",
       },
       "devDependencies": {
@@ -62,7 +62,7 @@
       "name": "@raiton-examples/middleware-guards",
       "version": "0.1.0",
       "dependencies": {
-        "raiton": "6.19.0-beta.39",
+        "raiton": "6.20.1-beta.42",
         "reflect-metadata": "^0.2.2",
       },
       "devDependencies": {
@@ -74,7 +74,7 @@
       "name": "@raiton-examples/auth-jwt",
       "version": "0.1.0",
       "dependencies": {
-        "raiton": "6.19.0-beta.39",
+        "raiton": "6.20.1-beta.42",
         "reflect-metadata": "^0.2.2",
       },
       "devDependencies": {
@@ -86,8 +86,8 @@
       "name": "@raiton-examples/auth-module",
       "version": "0.1.0",
       "dependencies": {
-        "@raiton/auth": "file:../../../raiton-auth",
-        "raiton": "6.19.0-beta.39",
+        "@raiton/auth": "^0.1.0",
+        "raiton": "6.20.1-beta.42",
         "reflect-metadata": "^0.2.2",
       },
       "devDependencies": {
@@ -100,7 +100,7 @@
       "version": "0.1.0",
       "dependencies": {
         "@protorians/core": "^0.6.13",
-        "raiton": "6.19.0-beta.39",
+        "raiton": "6.20.1-beta.42",
         "reflect-metadata": "^0.2.2",
       },
       "devDependencies": {
@@ -113,7 +113,7 @@
       "version": "0.1.0",
       "dependencies": {
         "@protorians/core": "^0.6.13",
-        "raiton": "6.19.0-beta.39",
+        "raiton": "6.20.1-beta.42",
         "reflect-metadata": "^0.2.2",
       },
       "devDependencies": {
@@ -126,7 +126,7 @@
       "version": "0.1.0",
       "dependencies": {
         "@protorians/core": "^0.6.13",
-        "raiton": "6.19.0-beta.39",
+        "raiton": "6.20.1-beta.42",
         "reflect-metadata": "^0.2.2",
       },
       "devDependencies": {
@@ -139,7 +139,7 @@
       "version": "0.1.0",
       "dependencies": {
         "@protorians/core": "^0.6.13",
-        "raiton": "6.19.0-beta.39",
+        "raiton": "6.20.1-beta.42",
         "reflect-metadata": "^0.2.2",
       },
       "devDependencies": {
@@ -152,7 +152,7 @@
       "version": "0.1.0",
       "dependencies": {
         "@protorians/core": "^0.6.13",
-        "raiton": "6.19.0-beta.39",
+        "raiton": "6.20.1-beta.42",
         "reflect-metadata": "^0.2.2",
       },
       "devDependencies": {
@@ -165,7 +165,7 @@
       "version": "0.1.0",
       "dependencies": {
         "@protorians/core": "^0.6.13",
-        "raiton": "6.19.0-beta.39",
+        "raiton": "6.20.1-beta.42",
         "reflect-metadata": "^0.2.2",
       },
       "devDependencies": {
@@ -178,7 +178,7 @@
       "version": "0.1.0",
       "dependencies": {
         "@protorians/core": "^0.6.13",
-        "raiton": "6.19.0-beta.39",
+        "raiton": "6.20.1-beta.42",
         "reflect-metadata": "^0.2.2",
       },
       "devDependencies": {
@@ -191,7 +191,7 @@
       "version": "0.1.0",
       "dependencies": {
         "@protorians/core": "^0.6.13",
-        "raiton": "6.19.0-beta.39",
+        "raiton": "6.20.1-beta.42",
         "reflect-metadata": "^0.2.2",
       },
       "devDependencies": {
@@ -373,6 +373,8 @@
 
     "@raiton-examples/websockets": ["@raiton-examples/websockets@workspace:examples/08-websockets"],
 
+    "@raiton/auth": ["@raiton/auth@0.1.0", "http://69.62.113.10:4873/@raiton/auth/-/auth-0.1.0.tgz", { "dependencies": { "commander": "^14.0.2", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "peerDependencies": { "raiton": "^6.19.1-beta.40" }, "bin": { "raiton-auth": "source/bin/index.ts" } }, "sha512-LI4huTF+82yhuD15muweGMeUdfFEpUYrzwm1nZ4XMOftFwoCj3HT34oOeLYwTVmy4bTR6d658d6V/lezYs3RxQ=="],
+
     "@sinclair/typebox": ["@sinclair/typebox@0.34.52", "http://69.62.113.10:4873/@sinclair/typebox/-/typebox-0.34.52.tgz", {}, "sha512-XiMQh7qqVlxZzcVD+kkGMNGMzcTrDMLWI7S4x7z1MkCkbDPrekpZXEUK0eZqZFMuHQg2a2DZOcDIh9o5v3Gonw=="],
 
     "@types/bun": ["@types/bun@1.4.5", "http://69.62.113.10:4873/@types/bun/-/bun-1.4.5.tgz", { "dependencies": { "bun-types": "1.4.5" } }, "sha512-DpgwNI9z0L1S0gtb45QLCWgwCUcMLnsHYMJHQvpNj7erGiCGBvpggltAIeARrtobNMKMuy0UP7i56tKKgwFs/Q=="],
@@ -521,7 +523,7 @@
 
     "queue-microtask": ["queue-microtask@1.2.3", "http://69.62.113.10:4873/queue-microtask/-/queue-microtask-1.2.3.tgz", {}, "sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A=="],
 
-    "raiton": ["raiton@6.19.0-beta.39", "http://69.62.113.10:4873/raiton/-/raiton-6.19.0-beta.39.tgz", { "dependencies": { "@protorians/core": "^0.6.13", "@protorians/events-bus": "^0.0.1", "@protorians/logger": "^0.0.10", "@protorians/parameters": "^0.0.5", "@sinclair/typebox": "^0.34.41", "@types/node": "^25.0.3", "argon2": "^0.44.0", "bcrypt": "^6.0.0", "class-validator": "^0.14.3", "commander": "^14.0.2", "dotenv": "^17.2.3", "esbuild": "^0.28.0", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "bin": { "raiton": "source/bin/index.ts" } }, "sha512-pdgwzIrKvimOl1Cdm6SeFmoB/xclSufnp/wZnLdP1VNbVyt4GKC7H5ssuPWH0/EqY9xXWFwVlKjOn/MriX+1wg=="],
+    "raiton": ["raiton@6.20.1-beta.42", "http://69.62.113.10:4873/raiton/-/raiton-6.20.1-beta.42.tgz", { "dependencies": { "@protorians/core": "^0.6.13", "@protorians/events-bus": "^0.0.1", "@protorians/logger": "^0.0.10", "@protorians/parameters": "^0.0.5", "@sinclair/typebox": "^0.34.41", "@types/node": "^25.0.3", "argon2": "^0.44.0", "bcrypt": "^6.0.0", "class-validator": "^0.14.3", "commander": "^14.0.2", "dotenv": "^17.2.3", "esbuild": "^0.28.0", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "bin": { "raiton": "source/bin/index.ts" } }, "sha512-/yTfg21m99TyWtmSs7Xj9wnGWQ7yleU4b4hJgWtmH6/GLbN8Al7INqA8Hen8kKKZcNnN+rht8TPAhzTWJSud1g=="],
 
     "read-yaml-file": ["read-yaml-file@1.1.0", "http://69.62.113.10:4873/read-yaml-file/-/read-yaml-file-1.1.0.tgz", { "dependencies": { "graceful-fs": "^4.1.5", "js-yaml": "^3.6.1", "pify": "^4.0.1", "strip-bom": "^3.0.0" } }, "sha512-VIMnQi/Z4HT2Fxuwg5KrY174U1VdUIASQVWXXyqtNRtxSr9IYkn1rsI6Tb6HsrHCmB7gVpNwX6JxPTHcH6IoTA=="],
 
@@ -578,8 +580,6 @@
     "@manypkg/get-packages/@changesets/types": ["@changesets/types@4.1.0", "http://69.62.113.10:4873/@changesets/types/-/types-4.1.0.tgz", {}, "sha512-LDQvVDv5Kb50ny2s25Fhm3d9QSZimsoUGBsUioj6MC3qbMUCuC8GPIvk/M6IvXx3lYhAs0lwWUQLb+VIEUCECw=="],
 
     "@manypkg/get-packages/fs-extra": ["fs-extra@8.1.0", "http://69.62.113.10:4873/fs-extra/-/fs-extra-8.1.0.tgz", { "dependencies": { "graceful-fs": "^4.2.0", "jsonfile": "^4.0.0", "universalify": "^0.1.0" } }, "sha512-yhlQgA6mnOJUKOsRUFsgJdQCvkKhcz8tlZG5HBQfReYZy46OwLcY+Zia0mtdHsOo9y/hP+CxMN0TU9QxoOtG4g=="],
-
-    "@raiton-examples/auth-module/@raiton/auth": ["@raiton/auth@file:../raiton-auth", { "dependencies": { "commander": "^14.0.2", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "devDependencies": { "@types/bun": "^1.4.2", "raiton": "6.19.0-beta.39", "typescript": "^5.9.3" }, "peerDependencies": { "raiton": "^6.19.0-beta.39" }, "bin": { "raiton-auth": "./source/bin/index.ts" } }],
 
     "@types/node/undici-types": ["undici-types@7.24.6", "http://69.62.113.10:4873/undici-types/-/undici-types-7.24.6.tgz", {}, "sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg=="],
 

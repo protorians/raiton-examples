@@ -7,9 +7,9 @@ référence vivante pour intégrer une fonctionnalité dans une application rée
 routing, injection de dépendances, contrats, middlewares, authentification, puis
 les modules avancés (events, queues, sockets, GraphQL, MCP…).
 
-- Framework : [`raiton`](https://www.npmjs.com/package/raiton) `6.19.0-beta.39`
+- Framework : [`raiton`](https://www.npmjs.com/package/raiton) `6.20.1-beta.42`
 - Runtime principal : **Bun** (`>= 1.4`)
-- Modules liés : `raiton-modules` — `@raiton/auth` (`07-auth-module`)
+- Bolts liés : `raiton-bolts` — `@raiton/auth` (`07-auth-module`)
 
 ---
 
