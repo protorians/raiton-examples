@@ -1,7 +1,8 @@
 {
   "title": "Routing",
-  "description": "Paramètres, query, corps, statuts HTTP et routes manuelles.",
-  "features": ["Param", "Query", "Body", "HttpException", "HTTP methods", "manual routes"],
+  "description": "Routeur Raiton : pagination et filtres de query, priorité des routes statiques, paramètres de chemin bruts, écritures REST complètes et transition métier 409.",
+  "features": ["Param", "Query", "Body", "HttpException", "HttpStatus", "static routes vs :id", "PUT/PATCH/DELETE", "restock 409", "manual app.get routes"],
+  "tags": ["routing", "rest", "http", "query"],
   "port": 5712,
   "status": "ready"
 }

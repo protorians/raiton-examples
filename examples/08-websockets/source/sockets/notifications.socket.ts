@@ -57,6 +57,19 @@ export class NotificationsSocket {
             topics: [...this.topics].sort(),
         }, HttpStatus.OK)
     }
+
+    /**
+     * `reset` is intentionally idempotent: resetting an already empty set still
+     * returns `200`, which lets a reconnecting client clean up unconditionally.
+     */
+    @OnSocketEvent("reset")
+    reset() {
+        this.topics.clear()
+
+        return RaitonResponses("Subscriptions cleared", {
+            topics: [],
+        }, HttpStatus.OK)
+    }
 }
 
 function readTopic(value: unknown): string | null {

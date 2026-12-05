@@ -1,7 +1,23 @@
 {
   "title": "Hello world",
-  "description": "Application minimale, premier contrôleur et routes manuelles.",
-  "features": ["Application", "Controllable", "Get", "Param", "Output", "OpenAPI"],
+  "description": "Application minimale : découverte de contrôleur, contrat de sortie typé, routes manuelles d'infrastructure et documentation OpenAPI.",
+  "features": [
+    "Application",
+    "compileController",
+    "Controllable",
+    "Get",
+    "Param",
+    "Output",
+    "GreetingSchema",
+    "ApiTags",
+    "ApiOperation",
+    "ApiOkResponse",
+    "openApiPlugin",
+    "manual routes",
+    "health",
+    "404/405 envelopes"
+  ],
+  "tags": ["bootstrap", "controller", "contracts", "openapi"],
   "port": 5711,
   "status": "ready"
 }

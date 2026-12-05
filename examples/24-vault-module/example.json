@@ -1,0 +1,24 @@
+{
+  "title": "Vault",
+  "description": "Module @raiton/vault : clé tenant, chiffrement d'enveloppe AES-256-GCM avec liaison AAD, génération de clés (chiffrement/signature), rotation non cassante et piste d'audit des usages.",
+  "features": [
+    "VaultRuntime",
+    "createVaultKernel",
+    "LocalKmsProvider",
+    "MemoryVaultAdapter",
+    "keys.generate",
+    "keys.get",
+    "keys.list",
+    "keys.listVersions",
+    "keys.rotate",
+    "envelope.encrypt",
+    "envelope.decrypt",
+    "audit.list",
+    "health",
+    "AAD binding",
+    "key rotation"
+  ],
+  "tags": ["vault", "encryption", "keys", "rotation"],
+  "port": 5747,
+  "status": "ready"
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Storage",
+  "description": "Module @raiton/storage : bucket privé, uploads validés par type et hash, lecture, suppression idempotente, URL présignées vérifiables (signature, périmètre, échéance) et quotas par octets/objets.",
+  "features": [
+    "StorageRuntime",
+    "createStorageKernel",
+    "MemoryStorageAdapter",
+    "buckets.declare",
+    "uploads.finalizeUpload",
+    "uploads.getObject",
+    "uploads.deleteObject",
+    "presigned.issue",
+    "presigned.verify",
+    "quotas.declare",
+    "quotas.usage",
+    "health",
+    "SHA-256 hashing",
+    "presigned token verification",
+    "quota enforcement"
+  ],
+  "tags": ["storage", "presigned", "quotas", "objects"],
+  "port": 5746,
+  "status": "ready"
+}

@@ -1,7 +1,19 @@
 {
   "title": "GraphQL",
-  "description": "API GraphQL : types TypeBox, queries, mutations, validation et endpoint HTTP.",
-  "features": ["Resolver", "Query", "Mutation", "Arg", "TypeBox", "graphqlPlugin"],
+  "description": "API GraphQL isolée : contrats TypeBox titrés (Book, Author, CreateBookInput, UpdateBookInput), queries, mutations, validation d'arguments avec codes stables, SDL et endpoint HTTP avec GraphiQL et introspection.",
+  "features": [
+    "Resolver",
+    "Query",
+    "Mutation",
+    "Arg",
+    "TypeBox",
+    "graphqlPlugin",
+    "createGraphQLHarness",
+    "GraphQLError",
+    "introspection",
+    "GraphiQL"
+  ],
+  "tags": ["graphql", "schema", "validation", "http"],
   "port": 5723,
   "status": "ready"
 }

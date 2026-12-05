@@ -1,7 +1,19 @@
 {
   "title": "Queues",
-  "description": "Files de jobs : processors, workers, retries, compteurs et routes d'exploitation.",
-  "features": ["Processor", "Process", "InjectQueue", "QueueService", "OnWorkerEvent", "QueueManager"],
+  "description": "Files de jobs en backend mémoire : processors décorés, workers concurrents, retries avec backoff, événements de worker, producteurs idempotents, validation des payloads et routes d'exploitation (compteurs, filtre de statut, retry, suppression, pause, drain).",
+  "features": [
+    "Processor",
+    "Process",
+    "InjectQueue",
+    "QueueService",
+    "OnWorkerEvent",
+    "QueueManager",
+    "QueueRegistry",
+    "JobStatus",
+    "idempotent jobId",
+    "backoff"
+  ],
+  "tags": ["queues", "jobs", "workers", "retries"],
   "port": 5724,
   "status": "ready"
 }

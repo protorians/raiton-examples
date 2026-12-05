@@ -27,6 +27,27 @@ export const createBookSchema = t.object({
     authorId: t.string({format: "uuid"}),
 }, {title: "CreateBookInput"})
 
+/**
+ * Partial update contract: every field is optional, but an empty input is
+ * still valid TypeBox-wise. The resolver decides what an empty patch means.
+ */
+export const updateBookSchema = t.object({
+    title: t.optional(t.string({minLength: 1, maxLength: 120})),
+    year: t.optional(t.integer({minimum: 0})),
+    authorId: t.optional(t.string({format: "uuid"})),
+}, {title: "UpdateBookInput"})
+
 export type Book = Infer<typeof bookSchema>
 export type Author = Infer<typeof authorSchema>
 export type CreateBook = Infer<typeof createBookSchema>
+
+/**
+ * `Infer` collapses `t.optional(...)` object properties to `unknown` in the
+ * pinned TypeBox beta. The explicit type keeps the resolver strongly typed
+ * while the schema still drives runtime validation and the SDL.
+ */
+export type UpdateBook = {
+    title?: string
+    year?: number
+    authorId?: string
+}

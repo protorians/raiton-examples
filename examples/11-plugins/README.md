@@ -1,111 +1,216 @@
 # 11 — Plugins
 
-Plugins décorés, hooks de cycle de vie, middleware global, routes propres et
-composition de scopes avec un sous-plugin.
+**English** | [Français](./README.fr.md)
 
-## Lancer l'exemple
+Decorated plugins, request lifecycle hooks, a global middleware, plugin-owned
+routes and scope composition with a sub-plugin.
+
+- Framework: `raiton` `6.20.1-beta.42`
+- Runtime: **Bun** (`>= 1.4`)
+- Port: `5721`, global prefix `/api`
+
+## Run
 
 ```bash
-bun run dev:plugins
+bun install            # from the repository root
+bun run dev:plugins    # from the repository root
+# or
+cd examples/11-plugins && bun run dev
 ```
 
-Serveur : **http://localhost:5721**, préfixe `/api`.
+The server listens on **http://localhost:5721** with the `/api` prefix.
 
-Deux plugins sont découverts par le scanner grâce au suffixe `.plugin.ts` :
-`TelemetryPlugin` et `AnalyticsPlugin`. Un troisième, `internalPlugin`, est
-enregistré explicitement dans `main.ts`.
+## Plugins
 
-## Plugins et routes
+| Plugin | Declaration | Origin | Effects |
+| --- | --- | --- | --- |
+| `TelemetryPlugin` | `@Plugin({name: "telemetry"})` | `*.plugin.ts` scan | `onRequest`/`onResponse` hooks, `x-telemetry` middleware, `GET /telemetry/summary` |
+| `AnalyticsPlugin` | `@Plugin({name: "analytics"})` | `*.plugin.ts` scan | `onRequest` hook, composes `AnalyticsRoutesPlugin` |
+| `AnalyticsRoutesPlugin` | `@Plugin({name: "analytics-routes"})` | `scope.register()` | `GET /analytics/summary`, `GET /analytics/events`, `POST /analytics/events` |
+| `internalPlugin` | `definePlugin(setup, "internal")` | `app.register()` in `main.ts` | `GET /internal/ping` |
+| `secureInternalPlugin` | `definePlugin(setup, "internal-secure")` | `app.register()` in `main.ts` | Blocking middleware + `GET /internal/secure` |
 
-| Plugin | Origine | Effets |
+Two decorated plugins are discovered by the scanner because their file name ends
+with `.plugin.ts`. `internal-routes.ts` deliberately does not use that suffix:
+those two functional plugins are mounted explicitly in `source/main.ts`, which
+shows both registration paths side by side.
+
+`analytics-routes.ts` is also suffix-free: it is mounted only through
+`AnalyticsPlugin` → `scope.register(AnalyticsRoutesPlugin)`, so it cannot be
+mounted twice.
+
+## Routes
+
+| Method | Path | Description |
 | --- | --- | --- |
-| `TelemetryPlugin` | Scan `*.plugin.ts` | Hooks `onRequest`/`onResponse`, middleware `x-telemetry`, route `/telemetry/summary` |
-| `AnalyticsPlugin` | Scan `*.plugin.ts` | Hook `onRequest` + sous-plugin `AnalyticsRoutesPlugin` |
-| `AnalyticsRoutesPlugin` | `scope.register()` | Routes `/analytics/summary` et `/analytics/events` |
-| `internalPlugin` | `app.register()` dans `main.ts` | Route `/internal/ping` |
+| `GET` | `/api/status` | Controller route, observed by the telemetry plugin |
+| `GET` | `/api/telemetry/summary` | Observed requests: total, average duration, statuses, recent entries |
+| `GET` | `/api/analytics/summary` | Visit count, event count, per-name counters, recent events |
+| `GET` | `/api/analytics/events` | Event journal, optional `name` filter and `limit` page |
+| `POST` | `/api/analytics/events` | Records `{name, props}` |
+| `GET` | `/api/internal/ping` | Route of the explicitly registered functional plugin |
+| `GET` | `/api/internal/secure` | Route guarded by a blocking middleware (`x-internal-token`) |
+| `GET` | `/api/docs`, `/api/docs/json` | OpenAPI page and document (non-production only) |
 
-| Méthode | Chemin | Description |
-| --- | --- | --- |
-| `GET` | `/api/status` | Route contrôleur, observée par la télémétrie |
-| `GET` | `/api/telemetry/summary` | Total, durée moyenne, statuts et dernières requêtes |
-| `GET` | `/api/analytics/summary` | Visites et événements analytics |
-| `POST` | `/api/analytics/events` | Enregistre `{name, props}` |
-| `GET` | `/api/internal/ping` | Route du plugin enregistré explicitement |
+## HTTP contract
+
+| Request | Status | Body | Notes |
+| --- | ---: | --- | --- |
+| `GET /api/status` | `200` | `{"status":"ok","uptimeMs":n,"plugins":["telemetry","analytics","internal"]}` | Response carries `x-telemetry: on` |
+| `GET /api/telemetry/summary` | `200` | `{"total":n,"averageMs":n,"byStatus":{"200":n,…},"recent":[…]}` | `recent` holds the last 10 entries, newest first; the summary itself is not counted yet |
+| `GET /api/analytics/summary` | `200` | `{"visits":n,"events":n,"names":{"signup":n},"recentEvents":[…]}` | `visits` counts every request seen by the analytics hook |
+| `GET /api/analytics/events` | `200` | `{"statusCode":200,"data":{"events":[…],"total":n,"name":null}}` | Newest first; `total` counts the matches before `limit` |
+| `GET /api/analytics/events?name=signup` | `200` | `{"data":{"name":"signup",…}}` | Exact, case-sensitive name match; a blank `name` is ignored (`name: null`) |
+| `GET /api/analytics/events?limit=1` | `200` | `{"data":{"events":[one],"total":n}}` | `limit` is an integer in `1..100` |
+| `GET /api/analytics/events?limit=0` (also `101`, `abc`, `1.5`, empty) | `400` | `{"statusCode":400,"error":true,"message":"limit must be an integer between 1 and 100","errorCode":"VALIDATION_ERROR"}` | No `data` key on error |
+| `POST /api/analytics/events` | `201` | `{"statusCode":201,"data":{"id":"<uuid>","name":"signup","props":{…},"at":"<ISO-8601>"}}` | `name` is trimmed; `props` defaults to `{}` |
+| `POST /api/analytics/events` without a usable `name` | `400` | `{"statusCode":400,"error":true,"message":"name is required","errorCode":"VALIDATION_ERROR"}` | Nothing is recorded |
+| `GET /api/internal/ping` | `200` | `{"pong":true,"scope":"internal","at":"<ISO-8601>"}` | Never blocked by the secure plugin |
+| `GET /api/internal/secure` without `x-internal-token` | `401` | `{"statusCode":401,"error":true,"message":"x-internal-token requis","errorCode":"UNAUTHORIZED"}` | The middleware returns without calling `next()` |
+| `GET /api/internal/secure` with `x-internal-token: internal-demo-token` | `200` | `{"secure":true,"scope":"internal-secure"}` | The header value must match exactly |
+| Unknown path | `404` | framework envelope (`error`, `schemaVersion`, `code: "NOT_FOUND"`, `statusCode`, `message`, `docsUrl`, `requestId`) | Still observed by the hooks, and still carries `x-telemetry: on` |
+
+Plugin-owned routes bypass controller contracts, so validation errors use the
+plugin envelope `{statusCode, error, message, errorCode}`. Framework errors
+(404) keep the standard envelope shown below.
+
+```json
+{
+  "error": true,
+  "schemaVersion": "1.0.0",
+  "code": "NOT_FOUND",
+  "statusCode": 404,
+  "message": "Not Found",
+  "docsUrl": "https://github.com/protorians/raiton/blob/main/docs/…",
+  "requestId": "…"
+}
+```
+
+## Try it
 
 ```bash
 curl -i http://localhost:5721/api/status
+# HTTP/1.1 200 OK
+# x-telemetry: on
+# {"status":"ok","uptimeMs":3,"plugins":["telemetry","analytics","internal"]}
+
 curl http://localhost:5721/api/telemetry/summary
+# {"total":0,"averageMs":0,"byStatus":{},"recent":[]}
 
 curl -X POST http://localhost:5721/api/analytics/events \
   -H 'content-type: application/json' \
   -d '{"name":"signup","props":{"plan":"pro"}}'
+# {"statusCode":201,"data":{"id":"…","name":"signup","props":{"plan":"pro"},"at":"2026-…"}}
+
+curl -X POST http://localhost:5721/api/analytics/events \
+  -H 'content-type: application/json' \
+  -d '{"name":"login"}'
 curl http://localhost:5721/api/analytics/summary
+# {"visits":5,"events":2,"names":{"signup":1,"login":1},"recentEvents":[…]}
+
+curl 'http://localhost:5721/api/analytics/events?name=signup&limit=1'
+# {"statusCode":200,"data":{"events":[{"name":"signup",…}],"total":1,"name":"signup"}}
+
+curl -i 'http://localhost:5721/api/analytics/events?limit=0'
+# HTTP/1.1 400 Bad Request
+# {"statusCode":400,"error":true,"message":"limit must be an integer between 1 and 100","errorCode":"VALIDATION_ERROR"}
+
+curl -i http://localhost:5721/api/internal/secure
+# HTTP/1.1 401 Unauthorized
+# {"statusCode":401,"error":true,"message":"x-internal-token requis","errorCode":"UNAUTHORIZED"}
+
+curl -i http://localhost:5721/api/internal/secure -H 'x-internal-token: internal-demo-token'
+# HTTP/1.1 200 OK
+# {"secure":true,"scope":"internal-secure"}
 ```
 
-La réponse de `/api/status` porte l'en-tête `x-telemetry: on`, ajouté par le
-middleware du plugin. Les hooks enregistrent la requête dans
-`TelemetryService`, injecté comme n'importe quel service.
+## What this example shows
 
-## Ce que montre l'exemple
+- `source/main.ts` — builds the `Application` from `raiton.config.ts`, registers
+  the two functional plugins explicitly, then mounts the OpenAPI plugin outside
+  production. Decorated plugins are not listed here: the scanner mounts them.
+- `source/plugins/telemetry.plugin.ts` — a `@Plugin` with the three
+  `PluginScope` surfaces: `addHook("onRequest" | "onResponse")`, `use(middleware)`
+  and `get(path, handler)`. The service is injected with `@Inject`.
+- `source/plugins/analytics.plugin.ts` — parent plugin: one global hook, then
+  `scope.register(AnalyticsRoutesPlugin)`. Parent and child share router,
+  middleware stack and hooks.
+- `source/plugins/internal-routes.ts` — two `definePlugin(...)` plugins:
+  `internalPlugin` (plain route) and `secureInternalPlugin` (blocking
+  middleware plus route). Neither carries the `.plugin.ts` suffix.
+- `source/analytics/analytics-routes.ts` — the sub-plugin. It parses its own
+  query string and validates `limit`, because plugin routes receive the raw
+  context.
+- `source/analytics/analytics.service.ts` — singleton event journal and visit
+  counter, both bounded to 100 entries (oldest dropped).
+- `source/telemetry/telemetry.service.ts` — singleton observation journal,
+  bounded to 100 entries. It wraps `reply.status` in `onRequest` to observe the
+  real status, including framework `404`/`405` responses that never reach a
+  handler.
+- `source/controllers/status.controller.ts` — `@Controllable("/status")` with a
+  single `@Get("/")`.
+- `tests/plugins.test.ts` — 11 integration tests through `Application.handle`.
 
-- `@Plugin({name})` : classe singleton injectable, découverte par le suffixe
-  `.plugin.ts`, montée automatiquement au boot.
-- `setup(scope)` : point d'entrée unique du plugin.
-- `scope.addHook("onRequest" | "onResponse")` : hooks globaux de cycle de vie.
-- `scope.use(middleware)` : middleware partagé par tout le scope.
-- `scope.get(path, handler)` et `scope.route(method, path, handler)` : routes
-  déclaratives. `PluginScope` n'expose un raccourci que pour `GET` ; utilisez
-  `HttpMethod` pour les autres verbes.
-- `scope.register(SousPlugin)` : scope enfant qui partage routeur, middlewares
-  et hooks avec le parent.
-- `definePlugin(setup, name)` : plugin fonctionnel pour les cas simples.
-- `app.register(...)` : montage explicite, en plus du scan.
-- Identité stable : réenregistrer un plugin déjà monté est un no-op.
+## Key concepts
 
-## Organisation
+### Discovery by suffix
 
-```text
-source/
-├── plugins/
-│   ├── telemetry.plugin.ts     # auto-découvert
-│   ├── analytics.plugin.ts     # auto-découvert, compose un enfant
-│   └── internal-routes.ts      # enregistré explicitement
-├── analytics/
-│   ├── analytics.service.ts
-│   └── analytics-routes.ts     # sous-plugin, pas de suffixe .plugin
-├── telemetry/
-│   └── telemetry.service.ts
-└── controllers/
-    └── status.controller.ts
-```
+`raiton.config.ts` lists `"plugin"` in `artifacts.types`. Any `*.plugin.ts`
+file under `source/` is mounted at boot. A plain `.ts` file is not: that is how
+`analytics-routes.ts` and `internal-routes.ts` stay under explicit control.
 
-Le fichier `analytics-routes.ts` n'utilise volontairement pas le suffixe
-`.plugin.ts` : il est monté uniquement par `AnalyticsPlugin`, ce qui évite un
-double montage et illustre la composition explicite.
+### `setup(scope)` is the only entry point
 
-## Hooks et middleware
+A decorated plugin implements `setup(scope: PluginScope)`. Everything the plugin
+contributes goes through that scope. `PluginScope` exposes a shorthand only for
+`GET`; use `HttpMethod.POST`/`.PUT`/… with `scope.route(method, path, handler)`
+for other verbs.
+
+### `scope.use(...)` feeds a shared pipeline
+
+This is the subtle part of the example: a middleware registered by a plugin is
+**not** scoped to that plugin's routes. It joins the middleware pipeline shared
+by the whole scope, so it runs for every request. `secureInternalPlugin` must
+therefore filter the path itself:
 
 ```ts
-@Plugin({name: "telemetry"})
-export class TelemetryPlugin {
-  constructor(@Inject(TelemetryService) private readonly telemetry: TelemetryService) {}
-
-  setup(scope: PluginScope) {
-    scope.addHook("onRequest", (context) => this.telemetry.begin(context))
-    scope.addHook("onResponse", (context) => this.telemetry.finish(context))
-    scope.use(async ({context, next}) => {
-      context.state.telemetry = true
-      await next()
-      context.reply.header("x-telemetry", "on")
-    })
-    scope.get("/telemetry/summary", () => this.telemetry.summary())
-  }
-}
+scope.use(async ({context, next}) => {
+    const pathname = context.req.url.split("?")[0]
+    if (!pathname.endsWith("/internal/secure")) return next()
+    if (context.req.headers.get("x-internal-token") !== INTERNAL_TOKEN) {
+        context.reply.status(401)
+        return context.reply.send({statusCode: 401, error: true, …})
+    }
+    return next()
+})
 ```
 
-`onRequest` s'exécute avant la résolution de route et `onResponse` après la
-chaîne de middleware. Un hook ne bloque pas la requête : pour arrêter le
-traitement, utilisez un middleware et n'appelez pas `next()`.
+The `return next()` branch is what keeps `/internal/ping` public. A middleware
+blocks a request by **not** calling `next()`.
+
+### Hooks are observational
+
+`onRequest` runs before route resolution and `onResponse` runs after the
+middleware chain — including for `404` responses. A hook cannot stop a request;
+use a middleware for that.
+
+### Composition through `scope.register`
+
+`AnalyticsPlugin` owns the hook that counts visits and delegates the HTTP
+surface to `AnalyticsRoutesPlugin`. Because the child is registered, not
+scanned, there is exactly one mount point.
+
+### Stable identities prevent double mounting
+
+Registering an already-mounted plugin (`app.register(TelemetryPlugin)` twice, or
+`app.register(AnalyticsPlugin)` twice) is a no-op. The tests assert it by
+checking that one request produces exactly one observation and one visit.
+
+### Bounded in-memory journals
+
+All three services cap their history at 100 entries. This keeps the demo
+deterministic and memory-safe; a real deployment would persist or export the
+observations.
 
 ## Tests
 
@@ -113,10 +218,46 @@ traitement, utilisez un middleware et n'appelez pas `next()`.
 bun run test
 ```
 
-Les tests montent les plugins sur une `Application` en mémoire et vérifient :
+The 11 integration tests mount everything on an in-memory `Application`:
 
-- identités stables des plugins et du plugin fonctionnel ;
-- hooks + middleware + route du plugin de télémétrie ;
-- routes du sous-plugin analytics et validation du corps ;
-- route d'un plugin enregistré explicitement ;
-- absence de double montage (un seul hook exécuté).
+- **Identity** — metadata names of the decorated plugins and of the functional
+  plugin.
+- **Telemetry** — `x-telemetry` header, observed request recorded with its
+  status and path, average duration.
+- **Analytics** — `201` creation with exact props, summary counters, visit
+  counting.
+- **Validation** — missing `name` rejected without recording anything.
+- **Explicit mount** — `/internal/ping` payload shape.
+- **No double mount** — a second `register` produces one observation only.
+- **Event journal** — newest-first ordering, `name` filter, blank name ignored,
+  `limit` cap with `total` preserved, `400` for `0`, `101`, `abc`, `1.5`.
+- **Blocking middleware** — `401` envelope, wrong token, exact token, and the
+  unrelated `/internal/ping` route staying public.
+- **Status observation** — `byStatus` counts real `200`/`400`/`404` codes, the
+  `404` path is journaled, and the header is present even on a `404`.
+- **No duplicate visits** — one request, one visit after a second registration.
+- **Controller** — exact `/status` payload.
+
+## Useful commands
+
+```bash
+bun raiton routes          # list registered routes
+bun raiton inspect --json  # plugins, hooks and DI in the manifest
+bun raiton hooks list --json
+bun raiton hooks check --json
+```
+
+## Troubleshooting
+
+| Symptom | Likely cause |
+| --- | --- |
+| A plugin route answers `404` | The file does not end with `.plugin.ts` and is not passed to `app.register` |
+| A middleware blocks unrelated routes | `scope.use` is global to the scope: filter the pathname and call `next()` |
+| `x-telemetry` missing | The telemetry plugin was not mounted, or the response never went through the pipeline |
+| `limit must be an integer between 1 and 100` | Query values are strings: pass an integer in `1..100` |
+| `401` on `/internal/secure` | Missing or wrong `x-internal-token` (expected `internal-demo-token`) |
+
+## Next steps
+
+- [`12-mcp`](../12-mcp) — exposing tools over the Model Context Protocol.
+- [`30-hooks`](../30-hooks) — controller hooks (`@Before`, `@Around`, …).

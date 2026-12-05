@@ -2,6 +2,11 @@ import {LifetimeEnum} from "@protorians/core"
 import {Injectable} from "raiton/framework"
 import type {Product} from "./product.types.ts"
 
+/** Upper bound applied to `search` so a tool call can never dump the whole catalog. */
+export const SEARCH_MAX_LIMIT = 20
+/** Default page size when the caller does not provide `limit`. */
+export const SEARCH_DEFAULT_LIMIT = 5
+
 /**
  * Logique métier exposée aux outils MCP. Le serveur MCP ne fait que traduire
  * JSON-RPC vers ces méthodes ; les contrôleurs HTTP pourraient réutiliser le
@@ -15,7 +20,12 @@ export class CatalogService {
         this.reset()
     }
 
-    search(query: string, limit = 5): Product[] {
+    /**
+     * Case-insensitive search on name and id. An empty query lists everything.
+     * Results are sorted by name and the page size is clamped to
+     * `[1, SEARCH_MAX_LIMIT]`, so a `limit` of `0` still returns one product.
+     */
+    search(query: string, limit = SEARCH_DEFAULT_LIMIT): Product[] {
         const needle = query.trim().toLowerCase()
         return [...this.products.values()]
             .filter((product) =>
@@ -24,16 +34,20 @@ export class CatalogService {
                 || product.id.toLowerCase().includes(needle),
             )
             .sort((left, right) => left.name.localeCompare(right.name))
-            .slice(0, Math.max(1, limit))
+            .slice(0, Math.min(SEARCH_MAX_LIMIT, Math.max(1, Math.trunc(limit))))
     }
 
     get(id: string): Product | undefined {
         return this.products.get(id)
     }
 
+    /** Adds `amount` units. Stock never goes below zero; the amount must be positive. */
     addStock(id: string, amount: number): Product {
         const product = this.products.get(id)
         if (!product) throw new Error(`Produit introuvable : ${id}`)
+        if (!Number.isFinite(amount) || amount <= 0) {
+            throw new Error(`Quantité invalide : ${amount}`)
+        }
         product.stock = Math.max(0, product.stock + Math.trunc(amount))
         return product
     }

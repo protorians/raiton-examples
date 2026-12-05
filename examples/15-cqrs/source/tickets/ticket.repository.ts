@@ -1,6 +1,6 @@
 import {LifetimeEnum} from "@protorians/core"
 import {Injectable} from "raiton/framework"
-import type {CreateTicketPayload, Ticket} from "./ticket.contracts.ts"
+import type {CreateTicketPayload, Ticket, TicketStats} from "./ticket.contracts.ts"
 
 /**
  * État d'écriture partagé par les handlers de commande et de requête. Le
@@ -33,6 +33,29 @@ export class TicketRepository {
         const updated: Ticket = {...ticket, status: "closed"}
         this.tickets.set(updated.id, updated)
         return updated
+    }
+
+    /**
+     * Reopen a closed ticket. The assignee is removed so the ticket is exactly
+     * as it was right after creation, apart from its `createdAt`.
+     */
+    reopen(ticket: Ticket): Ticket {
+        const {assignee, ...rest} = ticket
+        const updated: Ticket = {...rest, status: "open"}
+        this.tickets.set(updated.id, updated)
+        return updated
+    }
+
+    /** Aggregate counters used by the `tickets.stats` query. */
+    stats(): TicketStats {
+        const all = [...this.tickets.values()]
+        return {
+            total: all.length,
+            open: all.filter((ticket) => ticket.status === "open").length,
+            assigned: all.filter((ticket) => ticket.status === "assigned").length,
+            closed: all.filter((ticket) => ticket.status === "closed").length,
+            highPriority: all.filter((ticket) => ticket.priority === "high").length,
+        }
     }
 
     find(id: string): Ticket | undefined {

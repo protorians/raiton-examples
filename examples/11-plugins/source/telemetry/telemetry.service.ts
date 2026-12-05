@@ -21,6 +21,17 @@ export class TelemetryService {
 
     begin(context: ContextInterface): void {
         context.state.telemetryStartedAt = performance.now()
+
+        // The framework writes the final status through `reply.status`, so a
+        // hook can only observe it by wrapping that method. Without this, a
+        // framework-level `404`/`405` (which never reaches a handler) would be
+        // counted as `200`. The debug collector uses the same technique.
+        const reply = context.reply as ContextInterface["reply"] & {statusCode?: number}
+        const original = reply.status.bind(reply)
+        reply.status = (code: number) => {
+            context.state.telemetryStatus = code
+            return original(code)
+        }
     }
 
     finish(context: ContextInterface): void {
@@ -35,7 +46,9 @@ export class TelemetryService {
             requestId: context.state.requestId,
             method: context.req.method,
             path: url.pathname,
-            statusCode: Number(context.state.responseStatus ?? 200),
+            // `responseStatus` is set by the framework debug layer; the wrapped
+            // `reply.status` covers the regular path (handlers and errors).
+            statusCode: Number(context.state.responseStatus ?? context.state.telemetryStatus ?? 200),
             durationMs: Math.round((performance.now() - startedAt) * 100) / 100,
             at: new Date().toISOString(),
         })

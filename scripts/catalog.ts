@@ -12,6 +12,7 @@ interface ExampleManifest {
     title: string
     description: string
     features: string[]
+    tags?: string[]
     port: number
     status?: "ready" | "draft"
 }

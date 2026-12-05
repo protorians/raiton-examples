@@ -1,7 +1,22 @@
 {
   "title": "Plugins",
-  "description": "Plugins décorés, hooks de requête, middlewares et composition de scopes.",
-  "features": ["Plugin", "PluginScope", "definePlugin", "hooks", "middleware", "sous-plugins"],
+  "description": "Plugins décorés auto-découverts (*.plugin.ts), plugins fonctionnels montés explicitement, hooks onRequest/onResponse, middleware global filtrant son chemin, routes propres aux plugins et sous-plugin composé via scope.register.",
+  "features": [
+    "Plugin",
+    "definePlugin",
+    "PluginScope",
+    "scope.addHook",
+    "scope.use",
+    "scope.get",
+    "scope.route",
+    "scope.register",
+    "onRequest/onResponse",
+    "app.register",
+    "plugin discovery (*.plugin.ts)",
+    "blocking middleware",
+    "bounded in-memory journals"
+  ],
+  "tags": ["plugins", "hooks", "middleware", "scopes"],
   "port": 5721,
   "status": "ready"
 }

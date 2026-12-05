@@ -1,0 +1,24 @@
+{
+  "title": "Knowledge & RAG",
+  "description": "Pipeline RAG complet avec @raiton/knowledge : connecteur mémoire, ingestion d'un corpus contrôlé par ACL, retrieval hybride/vectoriel/lexical, citations et rapport de permissions, filtres de classification, lecture multi-tenant fermée et rapport de fraîcheur par source.",
+  "features": [
+    "@raiton/knowledge",
+    "KnowledgeRuntime",
+    "createKnowledgeKernel",
+    "MemoryKnowledgeAdapter",
+    "MemoryConnector",
+    "kernel.connectors.register",
+    "kernel.connectors.connectSource",
+    "kernel.connectors.listSources",
+    "kernel.ingest",
+    "kernel.search",
+    "kernel.getDocument",
+    "kernel.listCollections",
+    "kernel.retrieval.listDocuments",
+    "kernel.freshness.due",
+    "kernel.health"
+  ],
+  "tags": ["knowledge", "rag", "retrieval", "citations"],
+  "port": 5744,
+  "status": "ready"
+}

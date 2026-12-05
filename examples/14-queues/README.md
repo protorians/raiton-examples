@@ -1,90 +1,154 @@
 # 14 — Queues
 
-Files de jobs avec processors décorés, workers, retries, événements et routes
-d'exploitation. Le backend par défaut est **mémoire** : aucun Redis n'est requis.
+**English** | [Français](./README.fr.md)
 
-## Lancer l'exemple
+Job queues with decorated processors, workers, retries, worker events and
+operations routes. The default backend is **in-memory**: no Redis required.
+
+- Framework: `raiton` `6.20.1-beta.42`
+- Runtime: **Bun** (`>= 1.4`)
+- Port: `5724`, global prefix `/api`
 
 ```bash
-bun run dev:queues
+bun install            # from the repository root
+bun run dev:queues     # from the repository root
+# or
+cd examples/14-queues && bun run dev
 ```
 
-Serveur : **http://localhost:5724**, préfixe `/api`.
-
-`raiton.config.ts` active `bull` sans `connection` : le manager sélectionne le
-backend mémoire, qui implémente le même contrat que l'adaptateur BullMQ.
+`raiton.config.ts` enables `bull` without a `connection`, so the manager selects
+the memory backend, which implements the same contract as the BullMQ adapter.
 
 ## Processors
 
-| Processor | File | Jobs |
+| Processor | Queue | Jobs | Events |
+| --- | --- | --- | --- |
+| `EmailProcessor` | `emails` (concurrency 2) | `send-welcome`, `send-receipt` | `completed`, `failed` |
+| `ReportProcessor` | `reports` (concurrency 1) | `build-report` | `failed` |
+
+`EmailProcessor` stores a fake email per job (`template` = `welcome` or
+`receipt:<amount>`) and appends every worker event to `EmailService.eventLog()`
+(newest first, capped at 100). `ReportProcessor` throws when the payload carries
+`fail: true`, which is how retries and the `failed` state are demonstrated.
+
+> **Beta workaround**: in the pinned beta, method decorators run before the class
+> decorator that creates the metadata. A `static` block pre-seeds
+> `QUEUE_PROCESSOR_METADATA` on the constructor and prototype before `@Process`.
+> Remove it once the framework fixes the initialization order.
+
+## HTTP contract
+
+| Method | Path | Success | Errors |
+| --- | --- | --- | --- |
+| `POST` | `/api/signups` | `202` `{statusCode, data: {userId, email, name, job}}` | `400 SIGNUP_INVALID` |
+| `POST` | `/api/receipts` | `202` `{statusCode, data: {id, name, queue, status}}` | `400 RECEIPT_INVALID` |
+| `POST` | `/api/reports` | `202` `{statusCode, data: {id, name, queue, status}}` | — |
+| `GET` | `/api/reports` | `200` `{reports: [...], failures: [...]}` | — |
+| `GET` | `/api/queues` | `200` `{queues: [{name, config}]}` | — |
+| `GET` | `/api/queues/health` | `200` `{status, enabled, running, backend, queues, processors}` | — |
+| `GET` | `/api/queues/:name/counts` | `200` counts object | `404 QUEUE_NOT_FOUND` |
+| `GET` | `/api/queues/:name/jobs?status=` | `200` `{jobs: [...]}` | `404 QUEUE_NOT_FOUND`, `400 QUEUE_STATUS_INVALID` |
+| `GET` | `/api/queues/:name/jobs/:id` | `200` job | `404 QUEUE_NOT_FOUND`, `404 JOB_NOT_FOUND` |
+| `POST` | `/api/queues/:name/jobs/:id/retry` | `200` `{retried: true, id}` | `404 JOB_NOT_FOUND`, `409 JOB_NOT_RETRYABLE` |
+| `DELETE` | `/api/queues/:name/jobs/:id` | `200` `{removed: true, id}` | `404 JOB_NOT_FOUND` |
+| `POST` | `/api/queues/:name/pause` | `200` `{paused: true}` | `404 QUEUE_NOT_FOUND` |
+| `POST` | `/api/queues/:name/resume` | `200` `{paused: false}` | `404 QUEUE_NOT_FOUND` |
+| `POST` | `/api/queues/:name/drain` | `200` `{drained: true, counts}` | `404 QUEUE_NOT_FOUND` |
+
+Only `emails` and `reports` are known: any other `:name` answers
+`404 QUEUE_NOT_FOUND`. Errors use the standard Raiton envelope
+(`{statusCode, errorCode, message, …}`), never a 200 with an empty list.
+
+### Payload validation
+
+| Producer | Rule | Failure |
 | --- | --- | --- |
-| `EmailProcessor` | `emails` | `send-welcome`, `send-receipt` |
-| `ReportProcessor` | `reports` | `build-report` |
+| `POST /signups` | `email` matches `x@y.z`, `name` is 2–80 chars (both trimmed) | `400 SIGNUP_INVALID`, nothing enqueued |
+| `POST /receipts` | `email` non-empty, `amount` finite and `> 0` (numbers or numeric strings) | `400 RECEIPT_INVALID`, nothing enqueued |
+| `GET /queues/:name/jobs` | `status` is one of `waiting`, `delayed`, `active`, `completed`, `failed`, `paused`, `stalled`, `unknown`; empty means “no filter” | `400 QUEUE_STATUS_INVALID` |
 
-`EmailProcessor` déclare `@Processor("emails", {concurrency: 2})`,
-`@Process("send-welcome")`, `@Process("send-receipt")` et deux handlers
-`@OnWorkerEvent("completed" | "failed")`.
+### Job shape
 
-`ReportProcessor` échoue volontairement quand le payload contient
-`fail: true`, ce qui permet d'observer les retries puis l'état `failed`.
+```json
+{
+  "id": "welcome:2f0c…",
+  "name": "send-welcome",
+  "queue": "emails",
+  "data": {"userId": "2f0c…", "email": "ada@example.com", "name": "Ada"},
+  "status": "completed",
+  "progress": 100,
+  "attemptsMade": 1,
+  "timestamp": 1767225600000,
+  "opts": {"jobId": "welcome:2f0c…", "attempts": 3, "backoff": {"type": "fixed", "delay": 50}},
+  "returnValue": {"emailId": "…", "userId": "2f0c…"}
+}
+```
 
-> **Contournement bêta** : dans `raiton@6.19.0-beta.39`, les décorateurs de
-> méthode s'exécutent avant le décorateur de classe alors que ce dernier crée
-> les métadonnées. Un bloc `static` initialise donc les métadonnées sur le
-> constructeur et le prototype avant `@Process`. Retirez-le quand le framework
-> corrige l'ordre d'initialisation.
+Counts always expose the same keys: `waiting`, `delayed`, `active`, `completed`,
+`failed`, `paused`, `stalled`.
 
-## Producteur et routes
+## Job options used here
 
-| Méthode | Chemin | Description |
-| --- | --- | --- |
-| `POST` | `/api/signups` | Crée un utilisateur et met `send-welcome` en file (`202`) |
-| `POST` | `/api/reports` | Met `build-report` en file, avec `fail` optionnel (`202`) |
-| `GET` | `/api/reports` | Rapports générés et journal des échecs |
-| `GET` | `/api/queues` | Files connues et configuration |
-| `GET` | `/api/queues/:name/counts` | Compteurs waiting/active/completed/failed… |
-| `GET` | `/api/queues/:name/jobs` | Jobs, filtre `?status=completed` |
-| `GET` | `/api/queues/:name/jobs/:id` | Détail d'un job |
-| `POST` | `/api/queues/:name/pause` | Suspend la consommation |
-| `POST` | `/api/queues/:name/resume` | Reprend la consommation |
-| `POST` | `/api/queues/:name/drain` | Vide les jobs non actifs |
+| Producer | `jobId` | `attempts` | `backoff` | `metadata` |
+| --- | --- | --- | --- | --- |
+| `SignupService` | `welcome:<userId>` | `3` | fixed 50 ms | `{source: "signup"}` |
+| `ReceiptsController` | `receipt:<userId>` | `2` | fixed 10 ms | — |
+| `ReportsQueueController` | generated | `2` | fixed 10 ms | — |
+
+A stable `jobId` makes producers idempotent: re-posting the same user returns the
+existing job (even completed) and the worker is not invoked again. For a failing
+job, `attempts: 2` means the first run plus two retries, so `attemptsMade` ends at
+`3` before `status` becomes `failed`.
+
+## Try it
 
 ```bash
-# Inscription : réponse immédiate, email traité en arrière-plan
+# Signup: immediate 202, email processed in the background
 curl -X POST http://localhost:5724/api/signups \
   -H 'content-type: application/json' \
   -d '{"email":"ada@example.com","name":"Ada"}'
 
-# Observer les compteurs et le job
+# Observe counts, filtered jobs and one job detail
 curl http://localhost:5724/api/queues/emails/counts
 curl 'http://localhost:5724/api/queues/emails/jobs?status=completed'
+curl 'http://localhost:5724/api/queues/emails/jobs?status=done'   # 400 QUEUE_STATUS_INVALID
 
-# Job qui échoue puis est retenté
+# Idempotent receipt
+curl -X POST http://localhost:5724/api/receipts \
+  -H 'content-type: application/json' \
+  -d '{"userId":"user_1","email":"ada@example.com","amount":42.5}'
+
+# Job that fails, then is retried
 curl -X POST http://localhost:5724/api/reports \
   -H 'content-type: application/json' \
   -d '{"userId":"user_42","fail":true}'
-
 curl http://localhost:5724/api/reports
+curl -X POST http://localhost:5724/api/queues/reports/jobs/<id>/retry
 ```
 
-## Ce que montre l'exemple
+## What this example shows
 
-- `@Processor(queue, {concurrency})`, `@Process(name)`, `@OnWorkerEvent(event)`.
-- `@InjectQueue("emails")` : un `QueueService` typé est injecté dans
-  `SignupService` comme n'importe quelle dépendance.
-- `queue.add(name, data, {jobId, attempts, backoff, metadata})` : identifiant
-  stable, retries et backoff.
-- Le service HTTP répond `202` sans attendre le worker ; le job est traité en
-  arrière-plan.
-- `QueueManager` : `service`, `counts`, `list`, `getJob`, `pause`, `resume`,
-  `drain`, `stop`.
-- Les événements `completed` / `failed` alimentent un journal métier.
-- Les processors et workers sont découverts par le scanner
-  (`*.processor.ts`) et arrêtés proprement au shutdown.
+| File | Role |
+| --- | --- |
+| `source/jobs/job.types.ts` | Payloads `WelcomeEmailPayload`, `ReceiptEmailPayload`, `ReportPayload` and `SignupInput` |
+| `source/jobs/signup.service.ts` | `SignupService`: `@InjectQueue("emails")`, `signup()` adds `send-welcome` with a stable `jobId` and logs `enqueued` |
+| `source/jobs/email.service.ts` | `EmailService`: `send`, `record`, `sent`, `eventLog`, `clear` — fake transport capped at 100 entries |
+| `source/jobs/report.service.ts` | `ReportService`: `generate`, `recordFailure`, `list`, `failureLog`, `clear` — capped at 50 entries |
+| `source/processors/email.processor.ts` | `@Processor` / `@Process` / `@OnWorkerEvent` for `welcome` and `receipt` templates |
+| `source/processors/report.processor.ts` | `build-report`, throwing on `fail` and recording failures |
+| `source/controllers/signups.controller.ts` | Producer + input validation (`SIGNUP_INVALID`) |
+| `source/controllers/receipts.controller.ts` | Idempotent producer (`receipt:<userId>`) |
+| `source/controllers/queues.controller.ts` | `QueuesController` (list, health, counts, jobs, status filter, retry, delete, drain, pause, resume) and `ReportsQueueController` |
+| `source/main.ts` | Bootstraps the `Application`; workers start with `QueueManager` |
+| `tests/queues.test.ts` | 21 integration tests against the real manager on the memory backend |
 
-## Backend Redis / BullMQ
+`QueueManager.current` exposes `service`, `counts`, `list`, `getJob`, `pause`,
+`resume`, `drain`, `queueConfig`, `health`. Processors and workers are discovered
+by the scanner (`*.processor.ts`) and stopped cleanly at shutdown.
 
-Pour utiliser BullMQ, ajoutez une connexion :
+## Redis / BullMQ backend
+
+Add a connection to switch backends:
 
 ```ts
 bull: {
@@ -94,8 +158,8 @@ bull: {
 }
 ```
 
-Le paquet BullMQ est chargé paresseusement uniquement lorsqu'une connexion est
-configurée. Le backend mémoire reste le défaut en développement et en test.
+BullMQ is loaded lazily, only when a connection is configured. The memory
+backend remains the default in development and tests.
 
 ## CLI
 
@@ -114,14 +178,24 @@ bun raiton queue work
 bun run test
 ```
 
-Les tests démarrent le `QueueManager` réel sur le backend mémoire, puis
-vérifient :
+Tests start the real `QueueManager` on the memory backend, then check:
 
-- métadonnées des processors et de leurs jobs ;
-- exécution d'un job par le worker et événement `completed` ;
-- retries puis passage en `failed` avec `attemptsMade` et raison ;
-- production depuis HTTP, compteurs, liste et détail de job ;
-- pause / reprise / drain d'une file via HTTP ;
-- `404 QUEUE_NOT_FOUND` pour une file inconnue.
+- processor metadata (jobs, events, queue) and job options;
+- worker completion (`attemptsMade`, `progress`, `returnValue`, event log order);
+- retries then `failed` with `attemptsMade` and `failedReason`;
+- queue list/config, health payload, counts keys, status filter and
+  `QUEUE_STATUS_INVALID`;
+- job detail (waiting state, payload, cross-queue lookup → `404`);
+- signup and receipt producers, exact response shape, dedupe by `jobId`, distinct
+  jobs per user, validation failures enqueueing nothing;
+- report success (`failures` empty) and failure (`jobId` + reason);
+- retry (`200`, then `409 JOB_NOT_RETRYABLE`, `404` for unknown), delete twice,
+  pause/resume/drain.
 
-Le manager est arrêté à la fin du fichier ; les timers et workers ne fuient pas.
+The manager is stopped at the end of the file: no timers or workers leak.
+
+## Next steps
+
+- [15-cqrs](../15-cqrs) — commands and queries with the same async execution idea
+- [10-scheduler](../10-scheduler) — deferred/recurring work with cron expressions
+- [01-hello-world](../01-hello-world) — the minimal `Application`

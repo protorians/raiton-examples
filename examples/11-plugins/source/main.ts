@@ -2,7 +2,7 @@ import "reflect-metadata"
 import {Application, RaitonConfig} from "raiton/core"
 import {openApiPlugin, RuntimeType} from "raiton/framework"
 import type {ThreadInterface} from "raiton/types"
-import {internalPlugin} from "./plugins/internal-routes.ts"
+import {internalPlugin, secureInternalPlugin} from "./plugins/internal-routes.ts"
 
 export default async (thread: ThreadInterface) => {
     const project = RaitonConfig.toObject()
@@ -14,8 +14,10 @@ export default async (thread: ThreadInterface) => {
     })
 
     // `TelemetryPlugin` et `AnalyticsPlugin` sont découverts par le scan
-    // (`*.plugin.ts`). `internalPlugin` montre l'enregistrement explicite.
+    // (`*.plugin.ts`). `internalPlugin` montre l'enregistrement explicite ;
+    // `secureInternalPlugin` ajoute un middleware bloquant dans son propre scope.
     app.register(internalPlugin)
+    app.register(secureInternalPlugin)
 
     if (process.env.NODE_ENV !== "production") {
         app.register(openApiPlugin({

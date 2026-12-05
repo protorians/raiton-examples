@@ -1,0 +1,23 @@
+{
+  "title": "Notifications",
+  "description": "Module @raiton/notify : templates versionnés, rendu strict ou tolérant, livraison email/in-app, préférences de canal, boîte de réception et accusés de lecture idempotents.",
+  "features": [
+    "NotifyRuntime",
+    "createNotifyKernel",
+    "MemoryNotifyAdapter",
+    "notifications.send",
+    "templates.create",
+    "templates.preview",
+    "templates.listVersions",
+    "preferences.set",
+    "inbox.list",
+    "inbox.markRead",
+    "health",
+    "undeliverable status",
+    "skipped deliveries",
+    "read receipts"
+  ],
+  "tags": ["notify", "templates", "delivery", "inbox"],
+  "port": 5745,
+  "status": "ready"
+}

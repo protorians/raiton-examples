@@ -1,0 +1,20 @@
+{
+  "title": "AI gateway",
+  "description": "Module @raiton/ai : kernel et runtime partagés, provider fake déterministe hors-ligne, routage expliqué, cache par empreinte, guardrails fail-closed (masquage PII, blocage d'injection) et comptage d'usage exposés en HTTP.",
+  "features": [
+    "@raiton/ai",
+    "AiRuntime.require",
+    "createAiKernel",
+    "MemoryAiAdapter",
+    "gateway.chat",
+    "routeExplain",
+    "usage.summary",
+    "default guardrail policy (pii mask, injection block)",
+    "cache hit (cached: true)",
+    "AiError -> HttpException translation",
+    "AiPlugin via raiton.artifacts"
+  ],
+  "tags": ["ai", "gateway", "guardrails", "usage"],
+  "port": 5740,
+  "status": "ready"
+}

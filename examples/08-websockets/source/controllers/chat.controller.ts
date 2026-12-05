@@ -1,4 +1,11 @@
-import {Controllable, Get, Inject, Param} from "raiton/framework"
+import {
+    Controllable,
+    Get,
+    HttpException,
+    HttpStatus,
+    Inject,
+    Param,
+} from "raiton/framework"
 import {ChatService} from "../chat/chat.service.ts"
 
 /**
@@ -22,6 +29,26 @@ export class ChatController {
             room,
             messages: this.chat.history(room),
         }
+    }
+
+    /**
+     * `GET /api/chat/rooms/:room/messages/:id`
+     *
+     * A snapshot of a single message is handy for permalinks. The two params
+     * are independent: an id can exist in another room, so the room is part of
+     * the lookup key and a miss is a stable `404`.
+     */
+    @Get("/rooms/:room/messages/:id")
+    message(@Param("room") room: string, @Param("id") id: string) {
+        const message = this.chat.find(room, id)
+        if (!message) {
+            throw new HttpException(
+                `Message introuvable : ${id}`,
+                HttpStatus.NOT_FOUND,
+                "CHAT_MESSAGE_NOT_FOUND",
+            )
+        }
+        return message
     }
 
     @Get("/stats")

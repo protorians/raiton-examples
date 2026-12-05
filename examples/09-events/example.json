@@ -1,7 +1,18 @@
 {
   "title": "Events",
-  "description": "Contrats d'événements, subscribers, événement dérivé et projection lecture.",
-  "features": ["defineEvent", "EventSubscriber", "OnEvent", "EventBus", "EventBusManager", "Idempotency"],
+  "description": "Runtime événementiel : contrats defineEvent versionnés, validation schema-first, subscriber idempotent, événement dérivé avec corrélation/causalité, DLQ, projection de lecture et catalogue JSON Schema des contrats.",
+  "features": [
+    "defineEvent",
+    "EventSubscriber / OnEvent",
+    "EventBus",
+    "EventBusManager",
+    "createEventHarness",
+    "Idempotency",
+    "DLQ",
+    "Correlation & causation",
+    "Contract JSON Schema catalogue"
+  ],
   "port": 5719,
-  "status": "ready"
+  "status": "ready",
+  "tags": ["events", "contracts", "subscribers", "idempotency"]
 }

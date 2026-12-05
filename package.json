@@ -1,6 +1,6 @@
 {
   "name": "@raiton/examples",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Catalogue d'exemples d'intégration du framework Raiton.",
@@ -56,7 +56,46 @@
     "test:queues": "bun --cwd=examples/14-queues run test",
 
     "dev:cqrs": "bun --cwd=examples/15-cqrs run dev",
-    "test:cqrs": "bun --cwd=examples/15-cqrs run test"
+    "test:cqrs": "bun --cwd=examples/15-cqrs run test",
+
+    "dev:modules": "bun --cwd=examples/26-modules run dev",
+    "test:modules": "bun --cwd=examples/26-modules run test",
+
+    "dev:agent-runtime": "bun --cwd=examples/27-agent-runtime run dev",
+    "test:agent-runtime": "bun --cwd=examples/27-agent-runtime run test",
+
+    "dev:vault-runtime": "bun --cwd=examples/28-vault-runtime run dev",
+    "test:vault-runtime": "bun --cwd=examples/28-vault-runtime run test",
+
+    "dev:kits": "bun --cwd=examples/29-kits run dev",
+    "test:kits": "bun --cwd=examples/29-kits run test",
+
+    "dev:hooks": "bun --cwd=examples/30-hooks run dev",
+    "test:hooks": "bun --cwd=examples/30-hooks run test",
+
+    "dev:ai": "bun --cwd=examples/16-ai run dev",
+    "test:ai": "bun --cwd=examples/16-ai run test",
+
+    "dev:compliance": "bun --cwd=examples/18-compliance run dev",
+    "test:compliance": "bun --cwd=examples/18-compliance run test",
+
+    "dev:i18n": "bun --cwd=examples/19-i18n run dev",
+    "test:i18n": "bun --cwd=examples/19-i18n run test",
+
+    "dev:knowledge": "bun --cwd=examples/20-knowledge run dev",
+    "test:knowledge": "bun --cwd=examples/20-knowledge run test",
+
+    "dev:notify": "bun --cwd=examples/21-notify run dev",
+    "test:notify": "bun --cwd=examples/21-notify run test",
+
+    "dev:storage": "bun --cwd=examples/22-storage run dev",
+    "test:storage": "bun --cwd=examples/22-storage run test",
+
+    "dev:vault-module": "bun --cwd=examples/24-vault-module run dev",
+    "test:vault-module": "bun --cwd=examples/24-vault-module run test",
+
+    "dev:agents-module": "bun --cwd=examples/25-agents-module run dev",
+    "test:agents-module": "bun --cwd=examples/25-agents-module run test"
   },
   "devDependencies": {
     "@types/bun": "^1.4.2",

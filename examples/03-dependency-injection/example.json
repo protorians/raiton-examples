@@ -1,7 +1,8 @@
 {
   "title": "Dependency injection",
-  "description": "Service, dépôt, injection par constructeur et cycle de vie des instances.",
-  "features": ["Injectable", "Inject", "LifetimeEnum", "singleton", "lifecycle"],
+  "description": "Conteneur Raiton : chaîne contrôleur → service → dépôt + audit, singletons et transient, hooks de cycle de vie et validation au bord.",
+  "features": ["Injectable", "Inject", "LifetimeEnum", "onInit/onMount/onUnmount", "singleton vs transient", "domain errors to HttpException"],
+  "tags": ["injection", "services", "lifecycle", "container"],
   "port": 5713,
   "status": "ready"
 }

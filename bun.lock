@@ -199,6 +199,174 @@
         "typescript": "^5.9.3",
       },
     },
+    "examples/16-ai": {
+      "name": "@raiton-examples/ai",
+      "version": "0.1.0",
+      "dependencies": {
+        "@raiton/ai": "^0.3.0",
+        "raiton": "6.20.1-beta.42",
+        "reflect-metadata": "^0.2.2",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.4.2",
+        "typescript": "^5.9.3",
+      },
+    },
+    "examples/18-compliance": {
+      "name": "@raiton-examples/compliance",
+      "version": "0.1.0",
+      "dependencies": {
+        "@raiton/compliance": "^0.0.1",
+        "raiton": "6.20.1-beta.42",
+        "reflect-metadata": "^0.2.2",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.4.2",
+        "typescript": "^5.9.3",
+      },
+    },
+    "examples/19-i18n": {
+      "name": "@raiton-examples/i18n",
+      "version": "0.1.0",
+      "dependencies": {
+        "@raiton/i18n": "^0.1.0-beta.1",
+        "raiton": "6.20.1-beta.42",
+        "reflect-metadata": "^0.2.2",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.4.2",
+        "typescript": "^5.9.3",
+      },
+    },
+    "examples/20-knowledge": {
+      "name": "@raiton-examples/knowledge",
+      "version": "0.1.0",
+      "dependencies": {
+        "@raiton/knowledge": "^0.1.0-beta.1",
+        "raiton": "6.20.1-beta.42",
+        "reflect-metadata": "^0.2.2",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.4.2",
+        "typescript": "^5.9.3",
+      },
+    },
+    "examples/21-notify": {
+      "name": "@raiton-examples/notify",
+      "version": "0.1.0",
+      "dependencies": {
+        "@raiton/notify": "^0.1.0-beta.1",
+        "raiton": "6.20.1-beta.42",
+        "reflect-metadata": "^0.2.2",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.4.2",
+        "typescript": "^5.9.3",
+      },
+    },
+    "examples/22-storage": {
+      "name": "@raiton-examples/storage",
+      "version": "0.1.0",
+      "dependencies": {
+        "@raiton/storage": "^0.1.0-beta.1",
+        "raiton": "6.20.1-beta.42",
+        "reflect-metadata": "^0.2.2",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.4.2",
+        "typescript": "^5.9.3",
+      },
+    },
+    "examples/24-vault-module": {
+      "name": "@raiton-examples/vault-module",
+      "version": "0.1.0",
+      "dependencies": {
+        "@raiton/vault": "^0.0.1",
+        "raiton": "6.20.1-beta.42",
+        "reflect-metadata": "^0.2.2",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.4.2",
+        "typescript": "^5.9.3",
+      },
+    },
+    "examples/25-agents-module": {
+      "name": "@raiton-examples/agents-module",
+      "version": "0.1.0",
+      "dependencies": {
+        "@raiton/agents": "^0.4.0",
+        "raiton": "6.20.1-beta.42",
+        "reflect-metadata": "^0.2.2",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.4.2",
+        "typescript": "^5.9.3",
+      },
+    },
+    "examples/26-modules": {
+      "name": "@raiton-examples/modules",
+      "version": "0.1.0",
+      "dependencies": {
+        "raiton": "6.20.1-beta.42",
+        "reflect-metadata": "^0.2.2",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.4.2",
+        "typescript": "^5.9.3",
+      },
+    },
+    "examples/27-agent-runtime": {
+      "name": "@raiton-examples/agent-runtime",
+      "version": "0.1.0",
+      "dependencies": {
+        "@protorians/core": "^0.6.13",
+        "raiton": "6.20.1-beta.42",
+        "reflect-metadata": "^0.2.2",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.4.2",
+        "typescript": "^5.9.3",
+      },
+    },
+    "examples/28-vault-runtime": {
+      "name": "@raiton-examples/vault-runtime",
+      "version": "0.1.0",
+      "dependencies": {
+        "@protorians/core": "^0.6.13",
+        "raiton": "6.20.1-beta.42",
+        "reflect-metadata": "^0.2.2",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.4.2",
+        "typescript": "^5.9.3",
+      },
+    },
+    "examples/29-kits": {
+      "name": "@raiton-examples/kits",
+      "version": "0.1.0",
+      "dependencies": {
+        "@protorians/core": "^0.6.13",
+        "raiton": "6.20.1-beta.42",
+        "reflect-metadata": "^0.2.2",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.4.2",
+        "typescript": "^5.9.3",
+      },
+    },
+    "examples/30-hooks": {
+      "name": "@raiton-examples/hooks",
+      "version": "0.1.0",
+      "dependencies": {
+        "@protorians/core": "^0.6.13",
+        "raiton": "6.20.1-beta.42",
+        "reflect-metadata": "^0.2.2",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.4.2",
+        "typescript": "^5.9.3",
+      },
+    },
   },
   "packages": {
     "@babel/runtime": ["@babel/runtime@7.29.16", "http://69.62.113.10:4873/@babel/runtime/-/runtime-7.29.16.tgz", {}, "sha512-LKBjGopxrQE0aFucNL69OyyyF143MOWUULEOftU3oCgyD35Sy84UUpVnt/sNvTb7ZmCyALSt7om+fojlW35zYQ=="],
@@ -343,9 +511,17 @@
 
     "@protorians/parameters": ["@protorians/parameters@0.0.5", "http://69.62.113.10:4873/@protorians/parameters/-/parameters-0.0.5.tgz", { "dependencies": { "@changesets/cli": "^2.29.7" } }, "sha512-O4VA/QUYgIQI93pg1hgZ0H9Ak+qmTz4zdDyRPuTgCJSlwKaUD3V7Yb6lqOtHoTnl6jlwM/y+xoNnSsNjjuA2ug=="],
 
+    "@raiton-examples/agent-runtime": ["@raiton-examples/agent-runtime@workspace:examples/27-agent-runtime"],
+
+    "@raiton-examples/agents-module": ["@raiton-examples/agents-module@workspace:examples/25-agents-module"],
+
+    "@raiton-examples/ai": ["@raiton-examples/ai@workspace:examples/16-ai"],
+
     "@raiton-examples/auth-jwt": ["@raiton-examples/auth-jwt@workspace:examples/06-auth-jwt"],
 
     "@raiton-examples/auth-module": ["@raiton-examples/auth-module@workspace:examples/07-auth-module"],
+
+    "@raiton-examples/compliance": ["@raiton-examples/compliance@workspace:examples/18-compliance"],
 
     "@raiton-examples/cqrs": ["@raiton-examples/cqrs@workspace:examples/15-cqrs"],
 
@@ -357,9 +533,21 @@
 
     "@raiton-examples/hello-world": ["@raiton-examples/hello-world@workspace:examples/01-hello-world"],
 
+    "@raiton-examples/hooks": ["@raiton-examples/hooks@workspace:examples/30-hooks"],
+
+    "@raiton-examples/i18n": ["@raiton-examples/i18n@workspace:examples/19-i18n"],
+
+    "@raiton-examples/kits": ["@raiton-examples/kits@workspace:examples/29-kits"],
+
+    "@raiton-examples/knowledge": ["@raiton-examples/knowledge@workspace:examples/20-knowledge"],
+
     "@raiton-examples/mcp": ["@raiton-examples/mcp@workspace:examples/12-mcp"],
 
     "@raiton-examples/middleware-guards": ["@raiton-examples/middleware-guards@workspace:examples/05-middleware-guards"],
+
+    "@raiton-examples/modules": ["@raiton-examples/modules@workspace:examples/26-modules"],
+
+    "@raiton-examples/notify": ["@raiton-examples/notify@workspace:examples/21-notify"],
 
     "@raiton-examples/plugins": ["@raiton-examples/plugins@workspace:examples/11-plugins"],
 
@@ -369,11 +557,33 @@
 
     "@raiton-examples/scheduler": ["@raiton-examples/scheduler@workspace:examples/10-scheduler"],
 
+    "@raiton-examples/storage": ["@raiton-examples/storage@workspace:examples/22-storage"],
+
     "@raiton-examples/validation-contracts": ["@raiton-examples/validation-contracts@workspace:examples/04-validation-contracts"],
+
+    "@raiton-examples/vault-module": ["@raiton-examples/vault-module@workspace:examples/24-vault-module"],
+
+    "@raiton-examples/vault-runtime": ["@raiton-examples/vault-runtime@workspace:examples/28-vault-runtime"],
 
     "@raiton-examples/websockets": ["@raiton-examples/websockets@workspace:examples/08-websockets"],
 
+    "@raiton/agents": ["@raiton/agents@0.4.0", "http://69.62.113.10:4873/@raiton/agents/-/agents-0.4.0.tgz", { "dependencies": { "commander": "^14.0.2", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "peerDependencies": { "@raiton/ai": "^0.3.0", "raiton": "^6.20.1-beta.42" }, "optionalPeers": ["@raiton/ai"], "bin": { "raiton-agents": "source/bin/index.ts" } }, "sha512-VQ84qsJr3B+DZFtcmZdvHTXn0FvMLTAmcr+VQbInJztM0tqYAcfoFk9b4t4x4sKgyeOva+K5IugFh6qGGfuffA=="],
+
+    "@raiton/ai": ["@raiton/ai@0.3.0", "http://69.62.113.10:4873/@raiton/ai/-/ai-0.3.0.tgz", { "dependencies": { "commander": "^14.0.2", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "peerDependencies": { "raiton": "^6.20.0-beta.41" }, "bin": { "raiton-ai": "source/bin/index.ts" } }, "sha512-rifPDzHmlLhwRqWvFD1ntuZeO3MIS3bZocnVlYqsvyODgJuAqCsty2dSRZbJEdPWlHgI+AaXWGOczhRFY5Zc8Q=="],
+
     "@raiton/auth": ["@raiton/auth@0.1.0", "http://69.62.113.10:4873/@raiton/auth/-/auth-0.1.0.tgz", { "dependencies": { "commander": "^14.0.2", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "peerDependencies": { "raiton": "^6.19.1-beta.40" }, "bin": { "raiton-auth": "source/bin/index.ts" } }, "sha512-LI4huTF+82yhuD15muweGMeUdfFEpUYrzwm1nZ4XMOftFwoCj3HT34oOeLYwTVmy4bTR6d658d6V/lezYs3RxQ=="],
+
+    "@raiton/compliance": ["@raiton/compliance@0.0.1", "http://69.62.113.10:4873/@raiton/compliance/-/compliance-0.0.1.tgz", { "dependencies": { "commander": "^14.0.2", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "peerDependencies": { "@raiton/agents": "^0.1.0", "@raiton/ai": "^0.1.0", "@raiton/auth": "^0.1.1", "@raiton/notify": "^0.1.0", "@raiton/studio": "^0.1.0", "@raiton/vault": "^0.0.1", "@raiton/workflow": "^0.1.0", "raiton": "^6.20.0-beta.41" }, "optionalPeers": ["@raiton/agents", "@raiton/ai", "@raiton/auth", "@raiton/notify", "@raiton/studio", "@raiton/vault", "@raiton/workflow"], "bin": { "raiton-compliance": "source/bin/index.ts" } }, "sha512-PCBvWv2SAl14kElmjjdzhsp2+J/ESEKLvBi9FFXeQPUpoBkyd5HbrrhIulGsoVYiKeuA0Ff5NWVX252cNXWfDQ=="],
+
+    "@raiton/i18n": ["@raiton/i18n@0.1.0-beta.1", "http://69.62.113.10:4873/@raiton/i18n/-/i18n-0.1.0-beta.1.tgz", { "dependencies": { "commander": "^14.0.2", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "peerDependencies": { "@raiton/ai": "^0.3.0", "@raiton/auth": "^0.1.0", "@raiton/compliance": "^0.0.1", "@raiton/notify": "^0.1.0", "@raiton/studio": "^0.1.0", "raiton": "^6.20.0-beta.41" }, "optionalPeers": ["@raiton/ai", "@raiton/auth", "@raiton/compliance", "@raiton/notify", "@raiton/studio"], "bin": { "raiton-i18n": "source/bin/index.ts" } }, "sha512-rRZ+CA2JO9p6auxXG6HLicv7ZKDpHybEHn4w1wgucIaj7sImGQm/tCK0t7GuhNbxOp56Fxd7gb+TVUUqFlrFSw=="],
+
+    "@raiton/knowledge": ["@raiton/knowledge@0.1.0-beta.1", "http://69.62.113.10:4873/@raiton/knowledge/-/knowledge-0.1.0-beta.1.tgz", { "dependencies": { "commander": "^14.0.2", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "peerDependencies": { "@raiton/agents": "^0.1.0", "@raiton/ai": "^0.3.0", "@raiton/auth": "^0.1.0", "@raiton/compliance": "^0.0.1", "@raiton/search": "^0.1.0", "@raiton/storage": "^0.1.0", "@raiton/studio": "^0.1.0", "raiton": "^6.20.0-beta.41" }, "optionalPeers": ["@raiton/agents", "@raiton/ai", "@raiton/auth", "@raiton/compliance", "@raiton/search", "@raiton/storage", "@raiton/studio"], "bin": { "raiton-knowledge": "source/bin/index.ts" } }, "sha512-QGpgHBkEveusmxTZrkpE35b39OyebpVHWQrQYuWX0e/Q+pFDCrJrWqnkTHjfneGTyZJCNuVe1vH/nw31GvodsA=="],
+
+    "@raiton/notify": ["@raiton/notify@0.1.0-beta.1", "http://69.62.113.10:4873/@raiton/notify/-/notify-0.1.0-beta.1.tgz", { "dependencies": { "commander": "^14.0.2", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "peerDependencies": { "@raiton/ai": "^0.3.0", "@raiton/auth": "^0.1.0", "@raiton/compliance": "^0.0.1", "@raiton/i18n": "^0.1.0", "@raiton/realtime": "^0.1.0", "@raiton/storage": "^0.1.0", "@raiton/studio": "^0.1.0", "raiton": "^6.20.0-beta.41" }, "optionalPeers": ["@raiton/ai", "@raiton/auth", "@raiton/compliance", "@raiton/i18n", "@raiton/realtime", "@raiton/storage", "@raiton/studio"], "bin": { "raiton-notify": "source/bin/index.ts" } }, "sha512-etKPPZWdQn9B2pZypnbSpFnMBo0QRECdEnkomILgv6wph+htbTmJHHX6Fef/gZRRbPGIjdehewm4nIoBVAallw=="],
+
+    "@raiton/storage": ["@raiton/storage@0.1.0-beta.1", "http://69.62.113.10:4873/@raiton/storage/-/storage-0.1.0-beta.1.tgz", { "dependencies": { "commander": "^14.0.2", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "peerDependencies": { "@raiton/compliance": "^0.0.1", "@raiton/knowledge": "^0.1.0", "@raiton/notify": "^0.1.0", "@raiton/studio": "^0.1.0", "@raiton/trust": "^0.1.0", "@raiton/vault": "^0.0.1", "raiton": "^6.20.0-beta.41" }, "optionalPeers": ["@raiton/compliance", "@raiton/knowledge", "@raiton/notify", "@raiton/studio", "@raiton/trust", "@raiton/vault"], "bin": { "raiton-storage": "source/bin/index.ts" } }, "sha512-i1r/XNxuHucfxN1mAzivXUdmaKNeFzC+nKfR2UIiWDRc4ZVCBovoBszjyHOxuPqR7+uQwOsNpVjhnj4fUhs2mw=="],
+
+    "@raiton/vault": ["@raiton/vault@0.0.1", "http://69.62.113.10:4873/@raiton/vault/-/vault-0.0.1.tgz", { "dependencies": { "commander": "^14.0.2", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "peerDependencies": { "@raiton/auth": "^0.1.1", "@raiton/compliance": "^0.1.0", "raiton": "^6.20.0-beta.41" }, "optionalPeers": ["@raiton/auth", "@raiton/compliance"], "bin": { "raiton-vault": "source/bin/index.ts" } }, "sha512-R8ICE5cta0iuvNh3q1RsYGhTBaFDEFJoUwrmg4vypKm3dppS7HdsDTD8A/dfBvVe5flA1kMYn1x7cuCeJtYDDQ=="],
 
     "@sinclair/typebox": ["@sinclair/typebox@0.34.52", "http://69.62.113.10:4873/@sinclair/typebox/-/typebox-0.34.52.tgz", {}, "sha512-XiMQh7qqVlxZzcVD+kkGMNGMzcTrDMLWI7S4x7z1MkCkbDPrekpZXEUK0eZqZFMuHQg2a2DZOcDIh9o5v3Gonw=="],
 

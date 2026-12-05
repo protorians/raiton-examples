@@ -7,7 +7,30 @@ import {
     McpServer,
     McpTool,
 } from "raiton/framework"
-import {CatalogService} from "../catalog/catalog.service.ts"
+import {t} from "raiton/contracts"
+import {CatalogService, SEARCH_MAX_LIMIT} from "../catalog/catalog.service.ts"
+
+/**
+ * Schémas d'entrée publiés dans `tools/list`.
+ *
+ * Quand un outil déclare `inputSchema`, ce contrat devient la source de vérité :
+ * il est publié tel quel et les arguments sont validés contre lui **avant**
+ * l'exécution du handler (`MCP_INVALID_ARGUMENTS`). Les `@McpArg` restent
+ * nécessaires pour l'ordre positionnel et la coercition des valeurs.
+ */
+const searchProductsInput = t.object({
+    query: t.string({minLength: 1, maxLength: 80, description: "Terme de recherche"}),
+    limit: t.optional(t.integer({
+        minimum: 1,
+        maximum: SEARCH_MAX_LIMIT,
+        description: "Nombre maximum de résultats (1 à 20)",
+    })),
+}, {title: "SearchProductsInput"})
+
+const addStockInput = t.object({
+    id: t.string({minLength: 1, description: "Identifiant produit"}),
+    amount: t.number({exclusiveMinimum: 0, description: "Quantité strictement positive"}),
+}, {title: "AddStockInput"})
 
 /**
  * Serveur MCP exposé en Streamable HTTP sur `POST /api/mcp`.
@@ -32,6 +55,7 @@ export class CatalogMcpServer {
     @McpTool({
         name: "search_products",
         description: "Recherche des produits par nom ou identifiant",
+        inputSchema: searchProductsInput,
         annotations: {readOnlyHint: true},
     })
     searchProducts(
@@ -58,6 +82,7 @@ export class CatalogMcpServer {
     @McpTool({
         name: "add_stock",
         description: "Ajoute du stock à un produit (scope catalog:write)",
+        inputSchema: addStockInput,
         scopes: ["catalog:write"],
         annotations: {idempotentHint: true},
     })

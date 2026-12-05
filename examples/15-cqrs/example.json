@@ -1,7 +1,25 @@
 {
   "title": "CQRS",
-  "description": "Commandes, requêtes, handlers, validation, idempotence et reçus asynchrones.",
-  "features": ["defineCommand", "defineQuery", "CommandHandler", "QueryHandler", "CommandBus", "QueryBus"],
+  "description": "Commandes et requêtes versionnées, un handler par contrat, validation TypeBox avant exécution, machine à états gardée (assign/close/reopen), idempotence via middleware, agrégat de statistiques et reçus asynchrones exposés en HTTP.",
+  "features": [
+    "defineCommand",
+    "defineQuery",
+    "CommandHandler",
+    "QueryHandler",
+    "CommandBus",
+    "QueryBus",
+    "CqrsError",
+    "createCqrsHarness",
+    "idempotencyMiddleware",
+    "MemoryIdempotencyStore",
+    "CqrsRegistry",
+    "executeCqrsAsync",
+    "getCqrsAsyncResult",
+    "state transitions (TICKET_NOT_ASSIGNABLE / TICKET_NOT_REOPENABLE)",
+    "COMMAND_VALIDATION_ERROR / QUERY_VALIDATION_ERROR",
+    "CQRS_IDEMPOTENCY_CONFLICT"
+  ],
+  "tags": ["cqrs", "idempotency", "validation", "state-machine"],
   "port": 5725,
   "status": "ready"
 }

@@ -1,0 +1,29 @@
+{
+  "title": "Agent runtime (framework)",
+  "description": "Runtime d'agents du framework : provider IA déterministe hors ligne, agent de classe (@Agent / @AgentTool / @AgentGuardrail), guardrails ordonnés avec borne de 280 caractères, budget d'étapes maxSteps, traces rejouables, comptabilité d'usage et surface HTTP complète.",
+  "features": [
+    "defineProvider",
+    "Agent",
+    "AgentTool",
+    "AgentGuardrail",
+    "agentFromConstruct",
+    "AgentRuntime",
+    "AgentRegistry",
+    "AgentError",
+    "defineAgent",
+    "createAgentHarness",
+    "createScriptedProvider",
+    "MemoryAgentMemory",
+    "MemoryAiUsageStore",
+    "AGENT_GUARDRAIL_BLOCKED → 422",
+    "AGENT_MAX_STEPS → 422",
+    "maxSteps guard 1..8",
+    "input-budget 280 chars",
+    "usageSummary",
+    "trace ordering",
+    "405 envelopes"
+  ],
+  "tags": ["agents", "runtime", "guardrails", "traces"],
+  "port": 5727,
+  "status": "ready"
+}

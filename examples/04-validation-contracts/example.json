@@ -1,7 +1,8 @@
 {
   "title": "Validation & contrats",
-  "description": "Validation schema-first, sorties typées, exemples OpenAPI et erreurs stables.",
-  "features": ["Input", "Output", "Example", "TypeBox", "VALIDATION_ERROR"],
+  "description": "Validation schema-first : contrats TypeBox partagés entre type, runtime et OpenAPI, contrôles de query/params, PATCH permissif vs PUT strict et erreurs VALIDATION_ERROR détaillées.",
+  "features": ["Input", "Output", "Example", "TypeBox t.object/t.union/t.optional", "validateContract", "VALIDATION_ERROR details", "strict PUT additionalProperties", "OpenAPI x-raiton-examples"],
+  "tags": ["validation", "contracts", "openapi", "types"],
   "port": 5714,
   "status": "ready"
 }

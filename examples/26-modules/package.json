@@ -1,0 +1,21 @@
+{
+  "name": "@raiton-examples/modules",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Exemple Raiton : modules à capacités, adaptateurs, dépendances et santé.",
+  "scripts": {
+    "dev": "bun raiton dev",
+    "build": "bun raiton build",
+    "start": "bun raiton start",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "raiton": "6.20.1-beta.42",
+    "reflect-metadata": "^0.2.2"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "typescript": "^5.9.3"
+  }
+}

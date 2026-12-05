@@ -1,0 +1,27 @@
+{
+  "title": "Compliance",
+  "description": "Conformité exécutable avec @raiton/compliance : classification PII et masquage, hooks de modules CRM, DSR vérifiée avec export et preuve, politiques de conservation sous gel juridique et décisions de résidence des données.",
+  "features": [
+    "@raiton/compliance",
+    "ComplianceRuntime",
+    "createComplianceKernel",
+    "MemoryComplianceAdapter",
+    "kernel.classification.classify",
+    "kernel.classification.mask",
+    "kernel.dsr.open",
+    "kernel.dsr.verifyIdentity",
+    "kernel.dsr.process",
+    "kernel.retention.declare",
+    "kernel.retention.track",
+    "kernel.retention.execute",
+    "kernel.retention.placeHold",
+    "kernel.retention.releaseHold",
+    "kernel.residency.declareRule",
+    "kernel.residency.transfer",
+    "kernel.health",
+    "module hooks"
+  ],
+  "tags": ["compliance", "privacy", "dsr", "retention"],
+  "port": 5742,
+  "status": "ready"
+}

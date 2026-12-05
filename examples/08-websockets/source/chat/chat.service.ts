@@ -5,6 +5,13 @@ import type {ChatMessage} from "./chat.types.ts"
 const MAX_MESSAGES_PER_ROOM = 100
 
 /**
+ * Longest accepted message text, in characters, after trimming (the socket
+ * handler trims before it calls `append`). Exported so the socket guards and
+ * the tests share a single boundary instead of duplicating the number.
+ */
+export const MAX_MESSAGE_LENGTH = 500
+
+/**
  * État partagé entre toutes les connexions socket (singleton) et les routes
  * HTTP de snapshot. C'est ce service qui rend l'exemple « temps réel » : chaque
  * instance transiente de socket écrit dans le même historique.
@@ -45,6 +52,29 @@ export class ChatService {
 
     history(room: string): ChatMessage[] {
         return [...(this.rooms.get(room) ?? [])]
+    }
+
+    /**
+     * Look up a single message. Returning `undefined` instead of throwing keeps
+     * the transport layer in charge of the HTTP/socket error (404 vs 403).
+     */
+    find(room: string, id: string): ChatMessage | undefined {
+        return this.rooms.get(room)?.find((message) => message.id === id)
+    }
+
+    /**
+     * Remove a message from the shared history. The caller must have checked
+     * authorship first; this method only mutates the store.
+     */
+    remove(room: string, id: string): boolean {
+        const messages = this.rooms.get(room)
+        if (!messages) return false
+
+        const index = messages.findIndex((message) => message.id === id)
+        if (index === -1) return false
+
+        messages.splice(index, 1)
+        return true
     }
 
     roomNames(): string[] {

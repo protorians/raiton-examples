@@ -3,8 +3,8 @@ import {Injectable} from "raiton/framework"
 import type {Task} from "./task.types.ts"
 
 /**
- * Dépôt en mémoire. `SINGLETON` garantit une seule instance partagée par le
- * scope par défaut : les données survivent entre les requêtes.
+ * In-memory repository. `SINGLETON` guarantees one instance per scope, so the
+ * data and the lifecycle flags survive across requests.
  */
 @Injectable(LifetimeEnum.SINGLETON)
 export class TasksRepository {
@@ -13,15 +13,21 @@ export class TasksRepository {
     initializedAt?: Date
     mounted = false
 
+    /** Ordered trace used by the tests to prove the hook order. */
+    readonly lifecycle: string[] = []
+
     onInit(): void {
+        this.lifecycle.push("onInit")
         this.initializedAt = new Date()
     }
 
     onMount(): void {
+        this.lifecycle.push("onMount")
         this.mounted = true
     }
 
     onUnmount(): void {
+        this.lifecycle.push("onUnmount")
         this.mounted = false
         this.tasks.clear()
     }

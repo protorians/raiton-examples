@@ -1,0 +1,20 @@
+{
+  "title": "Kits métier",
+  "description": "Kits de classe @Kit() et fonctionnels defineKit() : capacités par défaut ou sélectionnées, ressources, conformité, installation avec machine d'état et scaffold pur, exposés en HTTP avec des codes 400/404/500 stables.",
+  "features": [
+    "Kit",
+    "defineKit",
+    "kitFromConstruct",
+    "KitRegistry",
+    "installKit",
+    "scaffoldKit",
+    "resolveKitCapabilities",
+    "normalizeKitCapabilities",
+    "KitError",
+    "KitState",
+    "HttpException"
+  ],
+  "tags": ["kits", "capabilities", "scaffold", "http-errors"],
+  "port": 5729,
+  "status": "ready"
+}

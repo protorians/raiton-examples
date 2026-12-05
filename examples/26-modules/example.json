@@ -1,0 +1,21 @@
+{
+  "title": "Modules (framework)",
+  "description": "Modules à capacités : defineModule et @Module, adaptateurs mémoire, dépendances et prérequis, cycle de vie install/stop, locator de services, états ok/degraded/down et installation depuis raiton.config.ts.",
+  "features": [
+    "defineModule",
+    "Module",
+    "ModuleManager",
+    "ModuleRegistry",
+    "createModuleHarness",
+    "moduleFromConstruct",
+    "ModuleError",
+    "ModuleAdapter",
+    "ModuleContext",
+    "ModuleHealth",
+    "resolveCapabilities",
+    "ModuleManager.current"
+  ],
+  "tags": ["modules", "capabilities", "lifecycle", "services"],
+  "port": 5726,
+  "status": "ready"
+}

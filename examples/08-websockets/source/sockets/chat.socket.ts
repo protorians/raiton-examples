@@ -8,8 +8,13 @@ import {
     RaitonResponses,
     Socket,
 } from "raiton/framework"
-import {ChatService} from "../chat/chat.service.ts"
-import type {JoinRoomInput, RoomInput, SendMessageInput} from "../chat/chat.types.ts"
+import {ChatService, MAX_MESSAGE_LENGTH} from "../chat/chat.service.ts"
+import type {
+    JoinRoomInput,
+    RetractMessageInput,
+    RoomInput,
+    SendMessageInput,
+} from "../chat/chat.types.ts"
 
 /**
  * Namespace `/chat`, joignable via `ws://host/api/chat` (préfixe applicatif)
@@ -81,6 +86,17 @@ export class ChatSocket {
             return RaitonResponses("room, author and text are required", null, HttpStatus.BAD_REQUEST)
         }
 
+        // Length is checked on the trimmed text, before the room membership:
+        // an oversized frame is a payload error even for a joined room, and
+        // the boundary is inclusive (`MAX_MESSAGE_LENGTH` is accepted).
+        if (text.length > MAX_MESSAGE_LENGTH) {
+            return RaitonResponses(
+                `text is too long (max ${MAX_MESSAGE_LENGTH} characters)`,
+                null,
+                HttpStatus.BAD_REQUEST,
+            )
+        }
+
         if (!this.joinedRooms.has(room)) {
             return RaitonResponses(`Join ${room} before writing`, null, HttpStatus.FORBIDDEN)
         }
@@ -91,6 +107,45 @@ export class ChatSocket {
             message,
             historySize: this.chat.history(room).length,
         }, HttpStatus.CREATED)
+    }
+
+    /**
+     * `retract` shows a per-message authorization check: joining a room is not
+     * enough, the caller must be the author. The instance state protects the
+     * room membership; the shared history protects the message ownership.
+     */
+    @OnSocketEvent("retract")
+    retract(payload: RetractMessageInput = {}) {
+        const room = readText(payload.room)
+        const id = readText(payload.id)
+        const author = readText(payload.author)
+
+        if (!room || !id || !author) {
+            return RaitonResponses("room, id and author are required", null, HttpStatus.BAD_REQUEST)
+        }
+
+        if (!this.joinedRooms.has(room)) {
+            return RaitonResponses(`Join ${room} before retracting`, null, HttpStatus.FORBIDDEN)
+        }
+
+        const message = this.chat.find(room, id)
+        if (!message) {
+            return RaitonResponses(`Message ${id} not found`, null, HttpStatus.NOT_FOUND)
+        }
+
+        // Author names are the identity used by this demo. A real application
+        // would compare a verified user id, never a client-provided name.
+        if (message.author !== author) {
+            return RaitonResponses("Only the author can retract this message", null, HttpStatus.FORBIDDEN)
+        }
+
+        this.chat.remove(room, id)
+
+        return RaitonResponses("Message retracted", {
+            room,
+            id,
+            historySize: this.chat.history(room).length,
+        }, HttpStatus.OK)
     }
 
     @OnSocketEvent("history")

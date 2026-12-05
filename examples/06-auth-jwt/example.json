@@ -1,7 +1,8 @@
 {
   "title": "Auth JWT",
-  "description": "Authentification JWT, rôles, scopes, route publique et principal courant.",
-  "features": ["Authenticate", "Public", "Roles", "Scopes", "CurrentUser", "JWT"],
+  "description": "Authentification JWT HS256 : erreurs 401 distinctes (required / malformed / invalid / expired), rôles et scopes exacts combinés en ET, routes publique et optionnelle, claims vérifiés.",
+  "features": ["Authenticate", "Public", "Roles", "Scopes", "CurrentUser", "JWT HS256", "WWW-Authenticate challenge", "401 vs 403", "audit AND policy", "claims view"],
+  "tags": ["auth", "jwt", "security", "roles"],
   "port": 5716,
   "status": "ready"
 }

@@ -1,7 +1,8 @@
 {
   "title": "Middleware & guards",
-  "description": "Middleware global, authentification simulée et guard nommé.",
-  "features": ["app.use", "Middleware", "createGuardDecoration", "context.state", "request id"],
+  "description": "Middleware global d'observabilité, authentification simulée (UNAUTHORIZED / INVALID_TOKEN), middleware de classe ou de méthode et guard admin avec liste blanche de rôle.",
+  "features": ["app.use", "Middleware", "createGuardDecoration", "context.state", "x-request-id / x-response-time", "UNAUTHORIZED / INVALID_TOKEN", "role whitelist"],
+  "tags": ["middleware", "guards", "headers", "security"],
   "port": 5715,
   "status": "ready"
 }

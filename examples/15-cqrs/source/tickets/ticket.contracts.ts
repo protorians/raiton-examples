@@ -35,6 +35,18 @@ export const closeTicketPayload = t.object({
     id: t.string({format: "uuid"}),
 })
 
+export const reopenTicketPayload = t.object({
+    id: t.string({format: "uuid"}),
+})
+
+export const ticketStatsSchema = t.object({
+    total: t.integer({minimum: 0}),
+    open: t.integer({minimum: 0}),
+    assigned: t.integer({minimum: 0}),
+    closed: t.integer({minimum: 0}),
+    highPriority: t.integer({minimum: 0}),
+}, {title: "TicketStats"})
+
 export const getTicketPayload = t.object({
     id: t.string({format: "uuid"}),
 })
@@ -47,8 +59,10 @@ export type Ticket = Infer<typeof ticketSchema>
 export type CreateTicketPayload = Infer<typeof createTicketPayload>
 export type AssignTicketPayload = Infer<typeof assignTicketPayload>
 export type CloseTicketPayload = Infer<typeof closeTicketPayload>
+export type ReopenTicketPayload = Infer<typeof reopenTicketPayload>
 export type GetTicketPayload = Infer<typeof getTicketPayload>
 export type ListTicketsPayload = Infer<typeof listTicketsPayload>
+export type TicketStats = Infer<typeof ticketStatsSchema>
 
 /** Une commande a exactement un handler. */
 export const CreateTicket = defineCommand({
@@ -75,6 +89,18 @@ export const CloseTicket = defineCommand({
     result: ticketSchema,
 })
 
+/**
+ * Reopening is the inverse of closing: only a closed ticket can be reopened,
+ * and the assignee is dropped so the ticket returns to its initial state.
+ */
+export const ReopenTicket = defineCommand({
+    name: "tickets.reopen",
+    version: 1,
+    description: "Réouvre un ticket fermé",
+    payload: reopenTicketPayload,
+    result: ticketSchema,
+})
+
 /** Une requête a exactement un handler et ne modifie pas l'état. */
 export const GetTicket = defineQuery({
     name: "tickets.get",
@@ -90,4 +116,12 @@ export const ListTickets = defineQuery({
     description: "Liste les tickets, avec filtre de statut",
     payload: listTicketsPayload,
     result: t.array(ticketSchema),
+})
+
+export const GetTicketStats = defineQuery({
+    name: "tickets.stats",
+    version: 1,
+    description: "Agrège les tickets par statut et par priorité",
+    payload: t.object({}),
+    result: ticketStatsSchema,
 })

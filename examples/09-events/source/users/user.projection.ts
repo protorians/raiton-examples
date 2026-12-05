@@ -31,6 +31,19 @@ export class UserProjection {
         return this.users.get(id)
     }
 
+    /**
+     * Email lookup used to enforce uniqueness before a new event is published.
+     * The comparison is case-insensitive, so `Ada@Example.com` and
+     * `ada@example.com` designate the same inbox.
+     */
+    findByEmail(email: string): UserView | undefined {
+        const needle = email.trim().toLowerCase()
+        for (const user of this.users.values()) {
+            if (user.email.toLowerCase() === needle) return user
+        }
+        return undefined
+    }
+
     all(): UserView[] {
         return [...this.users.values()].sort((left, right) => left.registeredAt.localeCompare(right.registeredAt))
     }

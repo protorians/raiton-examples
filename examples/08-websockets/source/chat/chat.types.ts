@@ -20,3 +20,9 @@ export interface SendMessageInput {
 export interface RoomInput {
     room?: string
 }
+
+export interface RetractMessageInput {
+    room?: string
+    id?: string
+    author?: string
+}

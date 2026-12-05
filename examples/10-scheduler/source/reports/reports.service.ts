@@ -26,6 +26,18 @@ export class ReportsService {
         return report
     }
 
+    find(id: string): Report | undefined {
+        return this.reports.find((report) => report.id === id)
+    }
+
+    remove(id: string): boolean {
+        const index = this.reports.findIndex((report) => report.id === id)
+        if (index === -1) return false
+
+        this.reports.splice(index, 1)
+        return true
+    }
+
     list(): Report[] {
         return [...this.reports].reverse()
     }

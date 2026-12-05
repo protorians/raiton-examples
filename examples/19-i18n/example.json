@@ -1,0 +1,24 @@
+{
+  "title": "Internationalisation",
+  "description": "Internationalisation typée avec @raiton/i18n : catalogues versionnés, messages ICU pluriels, chaîne de fallback, négociation Accept-Language, surcharges par tenant, formatage Intl et publication avec détection de conflits.",
+  "features": [
+    "@raiton/i18n",
+    "I18nRuntime",
+    "createI18nKernel",
+    "MemoryI18nAdapter",
+    "kernel.translations.translate",
+    "kernel.translations.format",
+    "kernel.catalog.publish",
+    "kernel.catalog.listLocales",
+    "kernel.catalog.fallbackChain",
+    "kernel.negotiation.negotiate",
+    "kernel.overrides.declare",
+    "kernel.icu.analyze",
+    "kernel.health",
+    "ICU plurals",
+    "versioned catalogs"
+  ],
+  "tags": ["i18n", "icu", "locales", "catalogs"],
+  "port": 5743,
+  "status": "ready"
+}

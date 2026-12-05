@@ -1,90 +1,205 @@
 # 12 — MCP
 
-Serveur **Model Context Protocol** en Streamable HTTP : outils, prompts,
-ressources, scopes, masquage des outils destructifs et audit.
+**English** | [Français](./README.fr.md)
 
-## Lancer l'exemple
+A **Model Context Protocol** server exposed over Streamable HTTP: JSON-RPC tools,
+prompts, resources, resource templates, scopes, default-deny destructive tools
+and per-call audit logging.
+
+- Framework: `raiton` `6.20.1-beta.42`
+- Runtime: **Bun** (`>= 1.4`)
+- Port: `5722`, global prefix `/api`
+- Endpoint: `POST /api/mcp` (JSON-RPC) and `GET /api/mcp` (session handshake)
 
 ```bash
-bun run dev:mcp
+bun install            # from the repository root
+bun run dev:mcp        # from the repository root
+# or
+cd examples/12-mcp && bun run dev
 ```
 
-Serveur : **http://localhost:5722**, préfixe `/api`.
+`source/mcp/catalog.mcp.ts` is a `*.mcp.ts` artifact: the scanner registers the
+server and mounts the POST (`path: "/mcp"`) and GET routes. Nothing is wired by
+hand in `source/main.ts`. In tests, `mcpPlugin({path: "/mcp", enableGet: true})`
+mounts the same endpoint on an in-memory `Application`.
 
-Endpoint MCP : `POST http://localhost:5722/api/mcp` (et `GET` pour le handshake
-de session).
+## HTTP transport
 
-Le fichier `source/mcp/catalog.mcp.ts` est un artifact `*.mcp.ts` : le scanner
-l'enregistre et ajoute automatiquement les routes POST/GET. Aucun montage dans
-`source/main.ts` n'est nécessaire.
+| Method | Path | Body | Statuses | Notes |
+| --- | --- | --- | --- | --- |
+| `POST` | `/api/mcp` | JSON-RPC object or batch array | `200`, `202`, `406` | Body that is not JSON-RPC → `200` with `-32700` |
+| `GET` | `/api/mcp` | — | `200` | Handshake: `{status: "connected", sessionId}` |
 
-## Éléments exposés
+Every response carries an `mcp-session-id` header. A client may send its own
+`mcp-session-id` and the server echoes it back; otherwise a new id is generated.
 
-| Type | Nom | Détail |
+| Situation | Status | Body |
 | --- | --- | --- |
-| Tool | `search_products` | Recherche par nom/id, annotations `readOnlyHint` |
-| Tool | `get_product` | Détail d'un produit |
-| Tool | `add_stock` | Scope `catalog:write`, `idempotentHint` |
-| Tool | `delete_product` | **Destructif**, masqué par défaut |
-| Prompt | `product-brief` | Brief produit pour un agent |
-| Ressource | `catalog://summary` | Produits, unités et valeur du stock |
-| Template | `product://{id}` | Lecture d'un produit par identifiant |
+| Successful request | `200` | `{jsonrpc, id, result}` |
+| Batch of requests | `200` | array of responses, one per request, in order |
+| Notification (no `id`) | `202` | empty string `""` |
+| Unsupported `protocolVersion` | `406` | `{error: {code: -32600, …}}` |
+| Not a JSON-RPC envelope | `200` | `{error: {code: -32700, message: "Invalid JSON-RPC request"}}` |
 
-Le service `CatalogService` est injecté dans le serveur MCP et partage son état
-avec un éventuel contrôleur HTTP.
+## Protocol operations
 
-## Protocole
+| Method | Params | Result |
+| --- | --- | --- |
+| `initialize` | `protocolVersion` | `protocolVersion`, `serverInfo`, `capabilities`, `instructions` |
+| `ping` | — | `{}` |
+| `tools/list` | — | `{tools: [{name, description, inputSchema, annotations}]}` |
+| `tools/call` | `{name, arguments}` | tool result envelope (see below) |
+| `prompts/list` | — | `{prompts: [{name, description, arguments}]}` |
+| `prompts/get` | `{name, arguments}` | `{messages: [{role, content: {type: "text", text}}]}` |
+| `resources/list` | — | `{resources: [{uri, name, description, mimeType}]}` |
+| `resources/templates/list` | — | `{resourceTemplates: [{uriTemplate, name, description, mimeType}]}` |
+| `resources/read` | `{uri}` | `{contents: [{uri, mimeType, text}]}` |
+| `notifications/initialized` | — | no response, status `202` |
 
-Le endpoint parle JSON-RPC 2.0 :
+`initialize` declares `{tools: {listChanged: false}, prompts: {listChanged: false},
+resources: {subscribe: false, listChanged: false}}` and echoes the negotiated
+version. The supported versions are `2024-11-05` (default), `2025-03-26`,
+`2025-06-18` and `2025-11-25`; anything else is rejected with `406`.
+
+### JSON-RPC error codes
+
+| Code | Meaning | Example |
+| --- | --- | --- |
+| `-32700` | Not a JSON-RPC envelope | body without `method` |
+| `-32600` | Unsupported protocol version | `initialize` with `1999-01-01` (`406`) |
+| `-32601` | Unknown method, tool, prompt or resource | `Method not found: foo` |
+| `-32602` | Missing required parameter | `Tool name required`, `Resource URI required` |
+| `-32603` | Unhandled internal error | handler crash |
+
+## Tools
+
+| Tool | Arguments (`inputSchema`) | Scopes | Annotations |
+| --- | --- | --- | --- |
+| `search_products` | `query` string, 1–80 chars, required · `limit` integer, 1–20, optional | — | `readOnlyHint: true` |
+| `get_product` | `id` string, required | — | `readOnlyHint: true` |
+| `add_stock` | `id` string, required · `amount` number `> 0`, required | `catalog:write` | `idempotentHint: true` |
+| `delete_product` | `id` string, required | — | `destructiveHint: true` — **hidden by default** |
+
+`search_products` and `add_stock` publish an explicit TypeBox `inputSchema`
+(title `SearchProductsInput` / `AddStockInput`). That contract is authoritative:
+it is returned verbatim by `tools/list` and arguments are validated against it
+**before** the handler runs. `get_product` and `delete_product` publish a schema
+derived from their `@McpArg` declarations.
+
+### Tool result envelope
+
+Success (`isError: false`), with `structuredContent` mirrored as JSON text:
+
+```json
+{
+  "content": [{"type": "text", "text": "{\"items\":[…],\"count\":1}"}],
+  "structuredContent": {"items": [{"id": "p-keyboard", "name": "Clavier mécanique", "price": 129.9, "stock": 12}], "count": 1},
+  "isError": false
+}
+```
+
+Failure — validation (`MCP_INVALID_ARGUMENTS`) or scope (`MCP_FORBIDDEN`). Note
+the stable `code`, the machine-readable `details`, and the offending `schema`:
+
+```json
+{
+  "content": [{"type": "text", "text": "Invalid arguments for tool: search_products"}],
+  "structuredContent": {
+    "error": true,
+    "code": "MCP_INVALID_ARGUMENTS",
+    "message": "Invalid arguments for tool: search_products",
+    "details": [{"path": "limit", "code": "invalid_number", "expected": "integer (>= 1, <= 20)", "received": "21", "message": "Expected integer to be less or equal to 20"}],
+    "schema": {"title": "SearchProductsInput", "type": "object", "required": ["query"], "properties": {"…": "…"}}
+  },
+  "isError": true
+}
+```
+
+A handler that throws produces a text-only error — no `structuredContent`:
+
+```json
+{"content": [{"type": "text", "text": "Error: Produit introuvable : ghost"}], "isError": true}
+```
+
+## Prompts, resources and templates
+
+| Kind | Name | Arguments | Content |
+| --- | --- | --- | --- |
+| Prompt | `product-brief` | `id` (required) | French product brief: name, id, price, stock |
+| Resource | `catalog://summary` | — | `{products: 3, units: 18, value: 4152.8}` |
+| Template | `product://{id}` | `id` | The product, or `{id, error: "not found"}` |
+
+## Try it
 
 ```bash
-# Initialisation
+# Initialize
 curl -s http://localhost:5722/api/mcp \
   -H 'content-type: application/json' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05"}}'
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}'
 
-# Liste des outils
+# List tools (delete_product stays hidden)
 curl -s http://localhost:5722/api/mcp \
   -H 'content-type: application/json' \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
 
-# Appel d'un outil
+# Call a read-only tool
 curl -s http://localhost:5722/api/mcp \
   -H 'content-type: application/json' \
-  -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"search_products","arguments":{"query":"clavier"}}}'
+  -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"search_products","arguments":{"query":"clavier","limit":3}}}'
 
-# Outil protégé par scope
+# Scope-protected tool: without the header, the call is refused and stock is untouched
 curl -s http://localhost:5722/api/mcp \
   -H 'content-type: application/json' \
   -H 'x-mcp-scopes: catalog:write' \
   -H 'x-mcp-actor: demo-agent' \
   -d '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"add_stock","arguments":{"id":"p-keyboard","amount":3}}}'
 
-# Ressource
+# Resource and template
 curl -s http://localhost:5722/api/mcp \
   -H 'content-type: application/json' \
   -d '{"jsonrpc":"2.0","id":5,"method":"resources/read","params":{"uri":"catalog://summary"}}'
+curl -s http://localhost:5722/api/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":6,"method":"resources/read","params":{"uri":"product://p-monitor"}}'
+
+# Session handshake
+curl -si http://localhost:5722/api/mcp | head -5
 ```
 
-Un appel réussi renvoie `content` (texte JSON) et `structuredContent` (objet
-exploitable par l'agent). Une erreur métier ou de validation renvoie
-`isError: true` avec un code stable (`MCP_INVALID_ARGUMENTS`, `MCP_FORBIDDEN`,
-`MCP_RATE_LIMITED`, `MCP_OUTPUT_VALIDATION_ERROR`).
+## What this example shows
 
-## Sûreté
+| File | Role |
+| --- | --- |
+| `source/catalog/product.types.ts` | `Product` shape: `id`, `name`, `price`, `stock` |
+| `source/catalog/catalog.service.ts` | `CatalogService` (singleton): `search`, `get`, `addStock`, `remove`, `summary`, `reset`; exports `SEARCH_DEFAULT_LIMIT` (5) and `SEARCH_MAX_LIMIT` (20) |
+| `source/mcp/catalog.mcp.ts` | `@McpServer` + `@McpTool` / `@McpPrompt` / `@McpResource` / `@McpResourceTemplate` declarations and the TypeBox `inputSchema` contracts |
+| `source/main.ts` | Bootstraps the `Application`; no MCP route is declared by hand |
+| `tests/mcp.test.ts` | 27 integration tests over `Application.handle` with a `MockReply` |
 
-- **Default-deny destructif** : `delete_product` porte
-  `annotations.destructiveHint: true`. Il n'apparaît pas dans `tools/list` et
-  `tools/call` renvoie `Tool not found` tant que `mcp.exposeDestructive` n'est
-  pas activé.
-- **Scopes** : `add_stock` exige `catalog:write`. Le scope est lu depuis
-  `x-mcp-scopes` (HTTP) ou le contexte du transport stdio. Sans scope, l'appel
-  renvoie `MCP_FORBIDDEN` et ne modifie rien.
-- **Validation** : `@McpArg` construit le schéma JSON des arguments ; les
-  arguments requis sont refusés avant l'exécution du handler.
-- **Rate limit** : `mcp.rateLimitPerMinute` borne les appels par outil.
-- **Audit** : chaque appel produit une entrée `[mcp:audit]` (serveur, outil,
-  acteur, durée, succès) sur stderr, sans exposer les secrets.
+The service keeps the catalog in memory: 3 products (`p-keyboard` 129.9 × 12,
+`p-monitor` 349 × 4, `p-desk` 599 × 2), so `summary()` always reports `18` units
+and `4152.8` of stock value. `search()` is case-insensitive, matches both `name`
+and `id`, sorts by name with `localeCompare`, defaults to 5 results and clamps
+`limit` to `[1, 20]`. `addStock()` rejects a non-finite or non-positive amount and
+never goes below zero.
+
+## Safety
+
+- **Default-deny destructive tools.** `delete_product` carries
+  `annotations.destructiveHint: true`. It is absent from `tools/list` and calling
+  it returns `-32601 Tool not found` until `mcp.exposeDestructive` is enabled in
+  `raiton.config.ts` (or `RaitonConfig.current.set("mcp", {exposeDestructive: true})`
+  in tests).
+- **Scopes.** `add_stock` requires `catalog:write`, read from `x-mcp-scopes`
+  (HTTP) or the stdio transport context. Without it the call returns
+  `MCP_FORBIDDEN` with `details.required` and mutates nothing.
+- **Validation before side effects.** Arguments are checked against the published
+  `inputSchema`; `limit: 0`, `limit: 21` or a negative `amount` never reach a
+  handler.
+- **Rate limiting.** `mcp.rateLimitPerMinute` (120 here) bounds calls per tool and
+  answers `MCP_RATE_LIMITED`.
+- **Audit.** Each call logs `[mcp:audit]` (server, tool, actor, transport,
+  duration, success) without leaking payloads.
 
 ## CLI
 
@@ -97,13 +212,13 @@ bun raiton mcp serve catalog --http --port 5722 --token demo
 bun raiton mcp conformance catalog --json
 ```
 
-`serve --stdio` permet à un client local de lancer le même serveur comme
-sous-processus. `conformance` exécute la même suite sur les deux transports.
+`serve --stdio` lets a local client launch the same server as a subprocess;
+`conformance` runs the same suite on both transports.
 
-## Intégration dans un client MCP
+## Client integration
 
-Déclarez le serveur HTTP `http://localhost:5722/api/mcp` dans votre client
-(Claude Desktop, IDE, agent), ou le transport stdio :
+Declare the HTTP endpoint `http://localhost:5722/api/mcp` in your client
+(Claude Desktop, IDE, agent), or the stdio transport:
 
 ```json
 {
@@ -123,12 +238,23 @@ Déclarez le serveur HTTP `http://localhost:5722/api/mcp` dans votre client
 bun run test
 ```
 
-Les tests montent `mcpPlugin({path: "/mcp", enableGet: true})` sur une
-`Application` en mémoire et couvrent :
+The suite mounts `mcpPlugin` on an in-memory `Application` (no port) and covers:
 
-- métadonnées du serveur et de ses éléments ;
-- `initialize` et refus d'une version non supportée (`406`) ;
-- `tools/list` avec masquage du destructif et schéma d'arguments ;
-- `tools/call` réussi, validation, scopes et audit ;
-- prompts, ressources et templates ;
-- handshake `GET` et header `mcp-session-id`.
+- decorator metadata: server identity, tool names, scopes, annotations;
+- `initialize` capabilities and version echo, unsupported version → `406`;
+- `ping`, invalid envelope → `-32700`, notification → `202` + `""`, batches;
+- `tools/list` order, hidden destructive tool, published `inputSchema` bounds;
+- `tools/call`: exact payloads, case-insensitive search, name sorting, default
+  and explicit limits, `MCP_INVALID_ARGUMENTS` for `limit`/`amount`/missing args,
+  `MCP_FORBIDDEN` without scope, `add_stock` with scope, throw → text-only error;
+- `delete_product` refused when hidden, exposed through `RaitonConfig`;
+- unknown tool → `-32601`, missing tool name → `-32602`;
+- prompts (exact text, unknown prompt), resources (`catalog://summary` numbers),
+  template resolution (`product://ghost`), unknown URI and missing URI;
+- `GET /api/mcp` handshake, session id generation and echo.
+
+## Next steps
+
+- [13-graphql](../13-graphql) — another protocol surface over the same services
+- [11-plugins](../11-plugins) — how a plugin such as `mcpPlugin` mounts routes
+- [01-hello-world](../01-hello-world) — the minimal `Application`

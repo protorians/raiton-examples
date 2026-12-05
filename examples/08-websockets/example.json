@@ -1,7 +1,18 @@
 {
   "title": "WebSockets",
-  "description": "Chat temps réel : namespaces socket, messages, événements et état par connexion.",
-  "features": ["Socket", "OnSocketConnect", "OnSocketDisconnect", "OnSocketMessage", "OnSocketEvent", "RaitonResponses"],
+  "description": "Chat temps réel : deux namespaces socket, état par connexion, historique partagé par singleton, autorisation auteur, limites de texte (500 caractères) et plafond d'historique (100 messages), plus un snapshot HTTP du même état.",
+  "features": [
+    "@Socket",
+    "@OnSocketConnect / @OnSocketDisconnect",
+    "@OnSocketMessage",
+    "@OnSocketEvent",
+    "RaitonResponses",
+    "Namespaces /chat et /notifications",
+    "Per-connection state",
+    "Shared history singleton",
+    "HTTP snapshot"
+  ],
   "port": 5718,
-  "status": "ready"
+  "status": "ready",
+  "tags": ["websocket", "realtime", "chat", "state"]
 }

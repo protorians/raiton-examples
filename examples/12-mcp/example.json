@@ -1,7 +1,19 @@
 {
   "title": "MCP",
-  "description": "Serveur Model Context Protocol : outils, prompts, ressources et sûreté.",
-  "features": ["McpServer", "McpTool", "McpPrompt", "McpResource", "McpResourceTemplate", "McpArg", "mcpPlugin"],
+  "description": "Serveur Model Context Protocol (JSON-RPC 2.0 sur Streamable HTTP) : outils, prompts, ressources et templates, contrat inputSchema TypeBox, scopes, outils destructifs masqués par défaut et journal d'audit.",
+  "features": [
+    "McpServer",
+    "McpTool",
+    "McpPrompt",
+    "McpResource",
+    "McpResourceTemplate",
+    "McpArg",
+    "mcpPlugin",
+    "inputSchema",
+    "scopes",
+    "exposeDestructive"
+  ],
+  "tags": ["mcp", "json-rpc", "tools", "streamable-http"],
   "port": 5722,
   "status": "ready"
 }

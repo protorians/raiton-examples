@@ -34,6 +34,24 @@ export class AnalyticsService {
         if (this.visits.length > 100) this.visits.shift()
     }
 
+    /**
+     * Journal read used by `GET /analytics/events`. `name` keeps a single event
+     * type, `limit` caps the page; `total` counts the matches before the cap so
+     * a client can detect that more events exist. Entries are newest first.
+     */
+    list(name?: string, limit?: number): {events: AnalyticsEvent[]; total: number} {
+        const matches = name
+            ? this.events.filter((event) => event.name === name)
+            : [...this.events]
+
+        const newestFirst = matches.reverse()
+
+        return {
+            events: limit === undefined ? newestFirst : newestFirst.slice(0, limit),
+            total: matches.length,
+        }
+    }
+
     summary() {
         const names: Record<string, number> = {}
         for (const event of this.events) names[event.name] = (names[event.name] ?? 0) + 1

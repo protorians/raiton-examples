@@ -1,0 +1,19 @@
+{
+  "title": "Hooks",
+  "description": "Hooks de cycle de vie (onRequest/onResponse) et hooks d'artefacts Before/Around/After/OnError : priorités par phase et par classe, manifeste, diagnostics et observation des 404/405.",
+  "features": [
+    "Hookable",
+    "HookFor",
+    "Before",
+    "Around",
+    "After",
+    "OnError",
+    "addHook",
+    "artifactHooks.manifest",
+    "artifactHooks.diagnosticsList",
+    "artifactHooks.chainFor"
+  ],
+  "tags": ["hooks", "lifecycle", "priorities", "diagnostics"],
+  "port": 5730,
+  "status": "ready"
+}

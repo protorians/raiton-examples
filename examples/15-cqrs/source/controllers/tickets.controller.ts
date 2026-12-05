@@ -14,9 +14,12 @@ import {
     CloseTicket,
     CreateTicket,
     GetTicket,
+    GetTicketStats,
     ListTickets,
+    ReopenTicket,
     type CreateTicketPayload,
     type Ticket,
+    type TicketStats,
 } from "../tickets/ticket.contracts.ts"
 
 async function translate<T>(action: () => Promise<T>): Promise<T> {
@@ -32,14 +35,24 @@ async function translate<T>(action: () => Promise<T>): Promise<T> {
 
 @Controllable("/tickets")
 export class TicketsController {
+    /**
+     * When the body carries an `idempotencyKey`, it is forwarded to the bus:
+     * the pipeline rejects a replay with `CQRS_IDEMPOTENCY_CONFLICT` (409)
+     * instead of creating a second ticket.
+     */
     @Post("/")
-    async create(@Body() input: Partial<CreateTicketPayload> = {}) {
+    async create(@Body() input: Partial<CreateTicketPayload> & {idempotencyKey?: string} = {}) {
         const payload: CreateTicketPayload = {
             title: String(input.title ?? ""),
             ...(input.priority ? {priority: input.priority} : {}),
         }
+        const idempotencyKey = String(input.idempotencyKey ?? "").trim()
 
-        const ticket = await translate(() => CommandBus.current.execute<Ticket>(CreateTicket, payload))
+        const ticket = await translate(() => CommandBus.current.execute<Ticket>(
+            CreateTicket,
+            payload,
+            idempotencyKey ? {idempotencyKey} : {},
+        ))
         return {statusCode: HttpStatus.CREATED, data: ticket}
     }
 
@@ -50,6 +63,15 @@ export class TicketsController {
             status ? {status} : {},
         ))
         return {tickets}
+    }
+
+    /**
+     * Declared before `GET /:id` so the static segment wins over the parameter.
+     * The aggregate is read through the query bus like any other read.
+     */
+    @Get("/stats")
+    stats() {
+        return translate(() => QueryBus.current.execute<TicketStats>(GetTicketStats, {}))
     }
 
     @Get("/:id")
@@ -68,5 +90,10 @@ export class TicketsController {
     @Post("/:id/close")
     close(@Param("id") id: string) {
         return translate(() => CommandBus.current.execute<Ticket>(CloseTicket, {id}))
+    }
+
+    @Post("/:id/reopen")
+    reopen(@Param("id") id: string) {
+        return translate(() => CommandBus.current.execute<Ticket>(ReopenTicket, {id}))
     }
 }

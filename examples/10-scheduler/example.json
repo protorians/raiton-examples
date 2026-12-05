@@ -1,7 +1,16 @@
 {
   "title": "Scheduler",
-  "description": "Cron, intervalles, timeout, tâches nommées et file mémoire.",
-  "features": ["Scheduler", "Cron", "Every", "Timeout", "Task", "SchedulerManager"],
+  "description": "Cron, intervalles, timeout et tâches nommées : file mémoire, worker consume, retries, singleton, journal d'exécutions filtrable et contrôle HTTP à chaud (pause, resume, trigger, cancel).",
+  "features": [
+    "@Scheduler",
+    "@Cron / @Every / @Timeout",
+    "@Task (queue, consume, retries, timeout)",
+    "SchedulerManager",
+    "dispatch / enqueue / trigger / cancel",
+    "pause / resume",
+    "Run journal filtering"
+  ],
   "port": 5720,
-  "status": "ready"
+  "status": "ready",
+  "tags": ["scheduler", "cron", "tasks", "queue"]
 }

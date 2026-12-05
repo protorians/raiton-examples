@@ -1,0 +1,22 @@
+{
+  "title": "Agent runtime module",
+  "description": "Module @raiton/agents : artefacts @Agent versionnés, tools validés par JSON Schema, planning borné, approbation humaine (awaiting_approval → approve), idempotence des runs, traces et modèle factice déterministe.",
+  "features": [
+    "@raiton/agents",
+    "Agent",
+    "Tool",
+    "AgentRuntime",
+    "createAgentKernel",
+    "MemoryAgentsAdapter",
+    "FakeAgentModel",
+    "defineArtifact",
+    "kernel.run",
+    "kernel.approve",
+    "kernel.listAgents",
+    "AgentError",
+    "kernel.health"
+  ],
+  "tags": ["agents", "tools", "approvals", "traces"],
+  "port": 5748,
+  "status": "ready"
+}
