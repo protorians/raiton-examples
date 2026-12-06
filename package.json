@@ -73,6 +73,12 @@
     "dev:hooks": "bun --cwd=examples/30-hooks run dev",
     "test:hooks": "bun --cwd=examples/30-hooks run test",
 
+    "dev:studio": "bun --cwd=examples/31-studio run dev",
+    "test:studio": "bun --cwd=examples/31-studio run test",
+    "cli:studio": "bun --cwd=examples/31-studio run studio",
+    "studio:doctor": "bun --cwd=examples/31-studio run studio:doctor",
+    "studio:serve": "bun --cwd=examples/31-studio run studio:serve",
+
     "dev:ai": "bun --cwd=examples/16-ai run dev",
     "test:ai": "bun --cwd=examples/16-ai run test",
 

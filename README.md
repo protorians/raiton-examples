@@ -11,13 +11,14 @@ HTTP routing, dependency injection, contracts, middleware, authentication, then
 the advanced runtime modules (events, queues, sockets, GraphQL, MCP, AI, vault,
 agents, hooks…).
 
-- Framework: [`raiton`](https://www.npmjs.com/package/raiton) `6.20.1-beta.42`
+- Framework: [`raiton`](https://www.npmjs.com/package/raiton) `6.21.2-beta.46`
 - Runtime: **Bun** (`>= 1.4`)
 - Bolts used: `raiton-bolts` — `@raiton/auth` (`07-auth-module`),
   `@raiton/ai` (`16-ai`), `@raiton/agents` (`25-agents-module`),
   `@raiton/compliance` (`18-compliance`), `@raiton/i18n` (`19-i18n`),
   `@raiton/knowledge` (`20-knowledge`), `@raiton/notify` (`21-notify`),
-  `@raiton/storage` (`22-storage`) and `@raiton/vault` (`24-vault-module`)
+  `@raiton/storage` (`22-storage`), `@raiton/studio` (`31-studio`) and
+  `@raiton/vault` (`24-vault-module`)
 
 ## Contents
 
@@ -102,12 +103,14 @@ bun run catalog -- --json
 | [`28-vault-runtime`](./examples/28-vault-runtime) | Framework vault: envelope, encrypted fields and crypto-shredding | `VaultRuntime`, `@Encrypted`, `encryptEntity`, `rotate`, `shred` | 5728 | ready |
 | [`29-kits`](./examples/29-kits) | Framework business kits: capabilities, resources and scaffold | `@Kit`, `defineKit`, `installKit`, `scaffoldKit` | 5729 | ready |
 | [`30-hooks`](./examples/30-hooks) | Lifecycle hooks and observable-object hooks | `@Hookable`, `@HookFor`, `@Before`, `@Around`, `@After`, `@OnError` | 5730 | ready |
+| [`31-studio`](./examples/31-studio) | Contract-driven developer console: capabilities, health, events and CLI | `@raiton/studio`, `StudioPlugin`, `StudioKernel`, `StudioRuntime`, `StudioCliService` | 5731 | ready |
 
 > Examples `16-ai` to `25-agents-module` integrate the published Bolts
 > (`@raiton/ai`, `@raiton/compliance`, `@raiton/i18n`, `@raiton/knowledge`,
 > `@raiton/notify`, `@raiton/storage`, `@raiton/vault`, `@raiton/agents`).
 > Examples `26-modules` to `30-hooks` cover the framework runtimes
 > (`modules`, `agents`, `vault`, `kits`, `hooks`) without a Bolt dependency.
+> `31-studio` integrates the published `@raiton/studio` console.
 
 ## Anatomy of an example
 
@@ -220,7 +223,7 @@ adding an example.
 
 ## Roadmap
 
-All 28 catalogue examples are covered:
+All 29 catalogue examples are covered:
 
 - `01` → `07`: HTTP foundation, injection, contracts, auth and `@raiton/auth`;
 - `08`: WebSockets and per-connection state;
@@ -243,7 +246,8 @@ All 28 catalogue examples are covered:
 - `27-agent-runtime`: provider, tooled agent, guardrails and traces;
 - `28-vault-runtime`: envelope, encrypted fields, signatures and crypto-shredding;
 - `29-kits`: business kits, resources, compliance and scaffold;
-- `30-hooks`: lifecycle hooks and observable-object hooks.
+- `30-hooks`: lifecycle hooks and observable-object hooks;
+- `31-studio`: capability-gated developer console, audit events and CLI.
 
 Future contributions can add focused examples (cache/ETag, observability, CSRF,
 HTTPS, SSE, federation, ORM) without changing the catalogue structure.

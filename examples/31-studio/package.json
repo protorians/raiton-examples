@@ -1,0 +1,26 @@
+{
+  "name": "@raiton-examples/studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Exemple Raiton : @raiton/studio — console de développement pilotée par les contrats.",
+  "scripts": {
+    "dev": "bun raiton dev",
+    "build": "bun raiton build",
+    "start": "bun raiton start",
+    "test": "bun test",
+    "studio": "bun raiton studio",
+    "studio:doctor": "bun raiton studio doctor",
+    "studio:serve": "bun raiton studio serve --port 5732"
+  },
+  "dependencies": {
+    "@protorians/core": "^0.6.13",
+    "@raiton/studio": "^0.1.0",
+    "raiton": "6.21.2-beta.46",
+    "reflect-metadata": "^0.2.2"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "typescript": "^5.9.3"
+  }
+}

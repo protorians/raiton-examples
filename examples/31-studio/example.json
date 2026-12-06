@@ -1,0 +1,28 @@
+{
+  "title": "Studio",
+  "description": "Console de développement @raiton/studio : configuration fail-closed, capacités activables, noyau et health-check, plugin idempotent, événements StudioAction, piste d'audit, CLI init/doctor/capabilities/serve et UI React servie sous /studio.",
+  "features": [
+    "@raiton/studio",
+    "StudioPlugin",
+    "StudioKernel",
+    "StudioRuntime",
+    "createStudioKernel",
+    "resolveStudioConfig",
+    "loadStudioConfig",
+    "enabledCapabilities",
+    "capabilityEnabled",
+    "CAPABILITY_DEFINITIONS",
+    "studioHealth",
+    "StudioCliService",
+    "STUDIO_EVENTS.ACTION",
+    "STUDIO_CAPABILITY_DISABLED → 403",
+    "STUDIO_CAPABILITY_UNKNOWN → 422",
+    "STUDIO_CAPABILITY_DEPENDENCY",
+    "studio basePath",
+    "doctor --json",
+    "serve --port 5732"
+  ],
+  "tags": ["studio", "back-office", "dx", "capabilities", "health"],
+  "port": 5731,
+  "status": "ready"
+}

@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `31-studio` example for `@raiton/studio`: fail-closed configuration,
+  capability gating, kernel health, typed `StudioAction` events, an in-memory
+  audit trail, the `raiton studio` CLI and the built React UI preview.
+- `dev:studio`, `test:studio`, `cli:studio`, `studio:doctor` and `studio:serve`
+  root scripts.
+
+### Fixed
+
+- `31-studio`: `raiton-studio.config.json` now points `assets.directory` at
+  `node_modules/@raiton/studio/dist/ui`, matching `raiton.config.ts`. The CLI
+  preview (`bun run studio:serve`) serves the shipped SPA on `5732` instead of
+  returning the `503` missing-assets page.
+- `31-studio`: the README documents the preview port (`--port 5732` vs the CLI
+  default `5711`) and clarifies that `bun run build:ui` only exists in the
+  `@raiton/studio` package repository.
+
 ## [0.2.0] - 2026-12-05
 
 ### Added

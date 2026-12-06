@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "studio": {
+    "enabled": true,
+    "basePath": "/studio",
+    "auth": {
+      "mode": "bearer"
+    },
+    "capabilities": {
+      "crud": true,
+      "dataExplorer": true,
+      "inspectors": true,
+      "playground": true,
+      "agentConsole": false,
+      "seeds": true,
+      "pipelines": false,
+      "debugTools": false,
+      "observability": false,
+      "database": false,
+      "hub": false
+    },
+    "observability": {
+      "scrapeIntervalMs": 5000,
+      "historyMinutes": 15
+    },
+    "database": {
+      "source": "project-orm",
+      "readOnly": true,
+      "allowWrite": false,
+      "maxRows": 1000,
+      "timeoutMs": 5000
+    },
+    "debug": {
+      "baseUrl": null
+    },
+    "ui": {
+      "defaultLocale": "en",
+      "locales": [
+        "en",
+        "fr"
+      ]
+    },
+    "assets": {
+      "directory": "./node_modules/@raiton/studio/dist/ui"
+    }
+  }
+}
