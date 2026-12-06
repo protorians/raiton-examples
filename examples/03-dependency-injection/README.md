@@ -6,7 +6,7 @@ A thin controller, a business service, an in-memory repository and a
 cross-cutting audit service: a complete injection chain with singletons,
 transient instances and lifecycle hooks.
 
-- Framework: `raiton` `6.20.1-beta.42`
+- Framework: `raiton` `6.21.2-beta.46`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5713`, global prefix `/api`
 

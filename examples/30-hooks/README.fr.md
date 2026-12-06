@@ -7,7 +7,7 @@ Les hooks Raiton existent en deux familles : les hooks de cycle de vie
 d'artefacts (`Before`, `Around`, `After`, `OnError`) qui observent une méthode
 d'une classe `@Hookable` sans modifier ses arguments ni son résultat.
 
-- Framework : `raiton` `6.20.1-beta.42`
+- Framework : `raiton` `6.21.2-beta.46`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5730`, préfixe global `/api`
 
@@ -154,7 +154,7 @@ quand `@HookFor()` vise une classe sans `@Hookable()` :
   "severity": "error",
   "message": "@HookFor(PlainService) cannot be mounted because PlainService is not decorated with @Hookable()",
   "action": "Decorate the target class with @Hookable() or remove the @HookFor() hook.",
-  "docsUrl": "…/user-guide/hooks.md",
+  "docsUrl": "https://protorians.github.io/raiton.docs/en/docs/6.x/hooks/",
   "target": "PlainService",
   "origin": "scan"
 }

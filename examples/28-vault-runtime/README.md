@@ -10,7 +10,7 @@ translation of every `VaultError` code.
 For the `@raiton/vault` module (secret storage, HTTP management, policies), see
 [`24-vault-module`](../24-vault-module).
 
-- Framework: `raiton` `6.20.1-beta.42`
+- Framework: `raiton` `6.21.2-beta.46`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5728`, global prefix `/api`
 - Provider: `local` (in-memory key provider, development and tests only)
@@ -119,7 +119,7 @@ cryptographic contracts stay transport-agnostic:
   "errorCode": "VAULT_DECRYPT_FAILED",
   "statusCode": 422,
   "message": "Unable to decrypt the envelope",
-  "docsUrl": "https://github.com/protorians/raiton/blob/main/docs/…",
+  "docsUrl": "https://protorians.github.io/raiton.docs/en/docs/6.x/vault/",
   "requestId": "…"
 }
 ```

@@ -5,7 +5,7 @@
 Temps réel avec les décorateurs socket de Raiton : namespaces, handlers de
 connexion/déconnexion, messages bruts, événements nommés et état par connexion.
 
-- Framework : `raiton` `6.20.1-beta.42`
+- Framework : `raiton` `6.21.2-beta.46`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5718`, préfixe global `/api`
 

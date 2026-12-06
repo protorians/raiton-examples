@@ -6,7 +6,7 @@ Validation **schema-first** avec la façade TypeBox de `raiton/contracts`. Un
 seul schéma produit le type TypeScript, la validation runtime, la documentation
 OpenAPI et les exemples consommés par les outils.
 
-- Framework : `raiton` `6.20.1-beta.42`
+- Framework : `raiton` `6.21.2-beta.46`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5714`, préfixe global `/api`
 
@@ -134,7 +134,7 @@ verbes.
   "message": "Invalid request",
   "statusCode": 400,
   "details": [{"path": "query.email", "code": "invalid_format", "message": "Expected string to match 'email' format"}],
-  "docsUrl": "https://github.com/protorians/raiton/blob/main/docs/user-guide/recipes/contracts.md",
+  "docsUrl": "https://protorians.github.io/raiton.docs/en/docs/6.x/contracts/",
   "requestId": "…",
   "hint": "The handler was not executed. Fix the listed fields and retry."
 }

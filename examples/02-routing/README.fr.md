@@ -6,7 +6,7 @@ Tour d'horizon du routeur Raiton : paramètres d'URL, query string, corps de
 requête, verbes HTTP, codes de statut, priorité des routes statiques et routes
 manuelles.
 
-- Framework : `raiton` `6.20.1-beta.42`
+- Framework : `raiton` `6.21.2-beta.46`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5712`, préfixe global `/api`
 
@@ -151,7 +151,7 @@ des alias.
   "message": "Method not allowed",
   "allowed": ["GET"],
   "hint": "Use one of: GET.",
-  "docsUrl": "https://github.com/protorians/raiton/…",
+  "docsUrl": "https://protorians.github.io/raiton.docs/en/docs/6.x/routing/",
   "requestId": "…"
 }
 ```

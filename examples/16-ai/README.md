@@ -6,7 +6,7 @@ Integration of the **`@raiton/ai`** module: a provider-agnostic gateway with
 routing, cache, guardrails, usage accounting and a deterministic offline
 provider. No API key and no network access are required.
 
-- Framework: `raiton` `6.20.1-beta.42`
+- Framework: `raiton` `6.21.2-beta.46`
 - Module: `@raiton/ai` `^0.3.0`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5740`, global prefix `/api`
@@ -94,7 +94,7 @@ module `errorCode`:
   "statusCode": 422,
   "errorCode": "AI-5004_INJECTION_DETECTED",
   "message": "Une tentative d'injection de prompt a été détectée.",
-  "docsUrl": "https://github.com/protorians/raiton/blob/main/docs/…",
+  "docsUrl": "https://protorians.github.io/raiton.docs/en/docs/6.x/agents/",
   "requestId": "…"
 }
 ```

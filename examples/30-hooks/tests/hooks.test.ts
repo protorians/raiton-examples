@@ -263,7 +263,7 @@ describe("30 — hooks", () => {
             target: "PlainService",
             origin: "scan",
         })
-        expect(diagnostics[0].docsUrl).toContain("user-guide/hooks.md")
+        expect(diagnostics[0].docsUrl).toBe("https://protorians.github.io/raiton.docs/en/docs/6.x/hooks/")
     })
 
     it("observe une route inconnue avec le hook de cycle de vie, sans hook d'artefact", async () => {

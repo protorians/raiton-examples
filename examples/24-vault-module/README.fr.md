@@ -6,7 +6,7 @@ Coffre cryptographique avec **`@raiton/vault`** : clés par tenant, chiffrement
 d'enveloppe AES-256-GCM, liaison AAD, rotation compatible avec le déchiffrement
 des anciens chiffrés et piste d'audit.
 
-- Framework : `raiton` `6.20.1-beta.42`
+- Framework : `raiton` `6.21.2-beta.46`
 - Bolt : `@raiton/vault` (`LocalKmsProvider`, `MemoryVaultAdapter`)
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5747`, préfixe global `/api`

@@ -6,7 +6,7 @@ Intégration du module **`@raiton/ai`** : passerelle indépendante du fournisseu
 avec routage, cache, guardrails, comptage d'usage et provider hors-ligne
 déterministe. Aucune clé API ni accès réseau n'est nécessaire.
 
-- Framework : `raiton` `6.20.1-beta.42`
+- Framework : `raiton` `6.21.2-beta.46`
 - Module : `@raiton/ai` `^0.3.0`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5740`, préfixe global `/api`
@@ -94,7 +94,7 @@ Raiton et l'`errorCode` du module :
   "statusCode": 422,
   "errorCode": "AI-5004_INJECTION_DETECTED",
   "message": "Une tentative d'injection de prompt a été détectée.",
-  "docsUrl": "https://github.com/protorians/raiton/blob/main/docs/…",
+  "docsUrl": "https://protorians.github.io/raiton.docs/en/docs/6.x/agents/",
   "requestId": "…"
 }
 ```

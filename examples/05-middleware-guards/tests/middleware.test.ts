@@ -147,7 +147,7 @@ describe("05 — middleware & guards", () => {
 
             expectFailure(reply, 401, "UNAUTHORIZED")
             expect(reply.body.message).toBe("Authentification requise")
-            expect(reply.body.docsUrl).toStartWith("https://github.com/protorians/raiton")
+            expect(reply.body.docsUrl).toStartWith("https://protorians.github.io/raiton.docs/en/docs/6.x/")
         })
 
         it("refuse un schéma inconnu ou un jeton vide", async () => {

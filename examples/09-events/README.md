@@ -5,7 +5,7 @@
 Event runtime: versioned contract, validation, subscriber, derived event,
 idempotency and a read projection exposed over HTTP.
 
-- Framework: `raiton` `6.20.1-beta.42`
+- Framework: `raiton` `6.21.2-beta.46`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5719`, global prefix `/api`
 

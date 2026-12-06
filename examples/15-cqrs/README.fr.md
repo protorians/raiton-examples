@@ -6,7 +6,7 @@ Commandes, requêtes, handlers uniques, validation TypeBox, idempotence, machine
 à états explicite, reçus asynchrones et contrôleurs HTTP fins. Le contrôleur ne
 touche jamais le domaine : il passe uniquement par `CommandBus` et `QueryBus`.
 
-- Framework : `raiton` `6.20.1-beta.42`
+- Framework : `raiton` `6.21.2-beta.46`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5725`, préfixe global `/api`
 
@@ -135,7 +135,7 @@ Toute erreur utilise l'enveloppe du framework ; les codes CQRS sont traduits par
   "statusCode": 404,
   "message": "Ticket introuvable : 6f1…",
   "errorCode": "TICKET_NOT_FOUND",
-  "docsUrl": "https://github.com/protorians/raiton/blob/main/docs/…",
+  "docsUrl": "https://protorians.github.io/raiton.docs/en/docs/6.x/cqrs/",
   "requestId": "…"
 }
 ```

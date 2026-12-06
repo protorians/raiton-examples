@@ -10,7 +10,7 @@ a token ledger. Everything is exposed over HTTP and asserted offline.
 For the `@raiton/agents` module (sessions, persistence, MCP bridging), see
 [`25-agents-module`](../25-agents-module).
 
-- Framework: `raiton` `6.20.1-beta.42`
+- Framework: `raiton` `6.21.2-beta.46`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5727`, global prefix `/api`
 - No API key, no outbound call: the `demo` provider answers in-process.
@@ -104,7 +104,7 @@ Controller errors use the framework envelope and repeat the stable code in both
   "errorCode": "AGENT_MAX_STEPS",
   "statusCode": 422,
   "message": "Agent \"support\" did not produce a final answer after 1 step(s)",
-  "docsUrl": "https://github.com/protorians/raiton/blob/main/docs/…",
+  "docsUrl": "https://protorians.github.io/raiton.docs/en/docs/6.x/agents/",
   "hint": "Run `raiton explain <requestId>` to inspect the failing step.",
   "requestId": "…"
 }

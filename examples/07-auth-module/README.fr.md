@@ -10,7 +10,7 @@ package Raiton.
 > les modules `@raiton/*`. Aucun chemin local (`file:`, `link:`, `workspace:`)
 > n'est utilisé. Voir [`AGENTS.md`](../../../AGENTS.md).
 
-- Framework : `raiton` `6.20.1-beta.42`
+- Framework : `raiton` `6.21.2-beta.46`
 - Module : `@raiton/auth` `^0.1.0`, adaptateur mémoire
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5717`, préfixe global `/api`
@@ -123,7 +123,7 @@ lire `code` (module) ou `errorCode` (`HttpException`) avec la même valeur :
   "error": true,
   "schemaVersion": "1.0.0",
   "code": "AUTH_PERMISSION_DENIED",
-  "docsUrl": "https://github.com/protorians/raiton/blob/main/docs/user-guide/security.md",
+  "docsUrl": "https://protorians.github.io/raiton.docs/en/docs/6.x/security/",
   "hint": "Run `raiton explain <requestId>` to inspect the failing step.",
   "requestId": "mxav79oy-a-sah5e41b",
   "details": {"permission": "member:read"}

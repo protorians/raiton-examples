@@ -10,7 +10,7 @@ un registre de tokens. Tout est exposé en HTTP et vérifié hors ligne.
 Pour le module `@raiton/agents` (sessions, persistance, pont MCP), voir
 [`25-agents-module`](../25-agents-module).
 
-- Framework : `raiton` `6.20.1-beta.42`
+- Framework : `raiton` `6.21.2-beta.46`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5727`, préfixe global `/api`
 - Aucune clé d'API, aucun appel sortant : le provider `demo` répond en process.
@@ -104,7 +104,7 @@ stable dans `code` et `errorCode` :
   "errorCode": "AGENT_MAX_STEPS",
   "statusCode": 422,
   "message": "Agent \"support\" did not produce a final answer after 1 step(s)",
-  "docsUrl": "https://github.com/protorians/raiton/blob/main/docs/…",
+  "docsUrl": "https://protorians.github.io/raiton.docs/en/docs/6.x/agents/",
   "hint": "Run `raiton explain <requestId>` to inspect the failing step.",
   "requestId": "…"
 }

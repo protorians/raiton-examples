@@ -123,7 +123,7 @@ function expectUnauthenticated(reply: MockReply, message: string) {
         statusCode: 401,
         message,
     })
-    expect(reply.body.docsUrl).toEndWith("/docs/user-guide/recipes/authentication.md")
+    expect(reply.body.docsUrl).toEndWith("/6.x/authentication/")
     expect(reply.headers.get("www-authenticate")).toBe('Bearer realm="raiton"')
 }
 

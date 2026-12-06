@@ -5,7 +5,7 @@
 A tour of the Raiton router: URL parameters, query strings, request bodies, HTTP
 verbs, status codes, static-versus-dynamic precedence, and manual routes.
 
-- Framework: `raiton` `6.20.1-beta.42`
+- Framework: `raiton` `6.21.2-beta.46`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5712`, global prefix `/api`
 
@@ -146,7 +146,7 @@ semantically different instead of aliases.
   "message": "Method not allowed",
   "allowed": ["GET"],
   "hint": "Use one of: GET.",
-  "docsUrl": "https://github.com/protorians/raiton/…",
+  "docsUrl": "https://protorians.github.io/raiton.docs/en/docs/6.x/routing/",
   "requestId": "…"
 }
 ```

@@ -7,7 +7,7 @@ automatiquement et quelques routes déclarées manuellement. Utilisez-le comme
 test de fumée de votre chaîne d'outils avant de passer au routing, à la
 validation ou à l'injection de dépendances.
 
-- Framework : `raiton` `6.20.1-beta.42`
+- Framework : `raiton` `6.21.2-beta.46`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5711`, préfixe global `/api`
 
@@ -57,7 +57,7 @@ Toute erreur du framework utilise la même enveloppe :
   "code": "NOT_FOUND",
   "statusCode": 404,
   "message": "Not Found",
-  "docsUrl": "https://github.com/protorians/raiton/blob/main/docs/…",
+  "docsUrl": "https://protorians.github.io/raiton.docs/en/docs/6.x/routing/",
   "requestId": "…"
 }
 ```

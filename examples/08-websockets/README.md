@@ -5,7 +5,7 @@
 Real time with the Raiton socket decorators: namespaces, connect/disconnect
 handlers, raw messages, named events and per-connection state.
 
-- Framework: `raiton` `6.20.1-beta.42`
+- Framework: `raiton` `6.21.2-beta.46`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5718`, global prefix `/api`
 

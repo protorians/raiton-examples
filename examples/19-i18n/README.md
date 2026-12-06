@@ -7,7 +7,7 @@ plurals, a real fallback chain, `Accept-Language` negotiation, tenant-scoped
 overrides, locale-aware value formatting and catalog publication.
 
 - Module: `@raiton/i18n` `0.0.1`
-- Framework: `raiton` `6.20.1-beta.42`
+- Framework: `raiton` `6.21.2-beta.46`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5743`, global prefix `/api`
 

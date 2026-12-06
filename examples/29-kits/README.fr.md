@@ -6,7 +6,7 @@ Kits Raiton : assemblage vertical de modules génériques, plus ses capacités,
 ressources, conformité, installation et scaffold. L'exemple expose le registre
 de kits en HTTP et traduit chaque échec de kit en code de statut stable.
 
-- Framework : `raiton` `6.20.1-beta.42`
+- Framework : `raiton` `6.21.2-beta.46`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5729`, préfixe global `/api`
 
@@ -136,7 +136,7 @@ Chaque `HttpException` levée par le contrôleur est rendue par le routeur :
   "errorCode": "KIT_NOT_FOUND",
   "statusCode": 404,
   "message": "Kit inconnu : unknown",
-  "docsUrl": "https://github.com/protorians/raiton/blob/main/docs/…",
+  "docsUrl": "https://protorians.github.io/raiton.docs/en/docs/6.x/kits/",
   "hint": "…",
   "requestId": "…"
 }

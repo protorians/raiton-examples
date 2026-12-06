@@ -63,7 +63,7 @@ function expectEnvelope(reply: MockReply, statusCode: number, code: string) {
         statusCode,
     })
     expect(reply.body.errorCode).toBe(code)
-    expect(reply.body.docsUrl).toStartWith("https://github.com/protorians/raiton")
+    expect(reply.body.docsUrl).toStartWith("https://protorians.github.io/raiton.docs/en/docs/6.x/")
     expect(reply.body.requestId).toBeString()
 }
 

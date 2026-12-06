@@ -6,7 +6,7 @@ Un contrôleur mince, un service métier, un dépôt en mémoire et un service
 d'audit transversal : une chaîne d'injection complète avec des singletons, des
 instances transient et des hooks de cycle de vie.
 
-- Framework : `raiton` `6.20.1-beta.42`
+- Framework : `raiton` `6.21.2-beta.46`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5713`, préfixe global `/api`
 

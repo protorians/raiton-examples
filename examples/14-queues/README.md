@@ -5,7 +5,7 @@
 Job queues with decorated processors, workers, retries, worker events and
 operations routes. The default backend is **in-memory**: no Redis required.
 
-- Framework: `raiton` `6.20.1-beta.42`
+- Framework: `raiton` `6.21.2-beta.46`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5724`, global prefix `/api`
 

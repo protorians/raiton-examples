@@ -5,7 +5,7 @@
 Decorated plugins, request lifecycle hooks, a global middleware, plugin-owned
 routes and scope composition with a sub-plugin.
 
-- Framework: `raiton` `6.20.1-beta.42`
+- Framework: `raiton` `6.21.2-beta.46`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5721`, global prefix `/api`
 
@@ -81,7 +81,7 @@ plugin envelope `{statusCode, error, message, errorCode}`. Framework errors
   "code": "NOT_FOUND",
   "statusCode": 404,
   "message": "Not Found",
-  "docsUrl": "https://github.com/protorians/raiton/blob/main/docs/…",
+  "docsUrl": "https://protorians.github.io/raiton.docs/en/docs/6.x/routing/",
   "requestId": "…"
 }
 ```

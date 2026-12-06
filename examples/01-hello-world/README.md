@@ -6,7 +6,7 @@ The smallest useful Raiton project: one `Application`, one controller discovered
 by the scanner, and a couple of manually declared routes. Use it as a smoke test
 for your toolchain before moving to routing, validation or dependency injection.
 
-- Framework: `raiton` `6.20.1-beta.42`
+- Framework: `raiton` `6.21.2-beta.46`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5711`, global prefix `/api`
 
@@ -56,7 +56,7 @@ Every framework error uses the same envelope:
   "code": "NOT_FOUND",
   "statusCode": 404,
   "message": "Not Found",
-  "docsUrl": "https://github.com/protorians/raiton/blob/main/docs/…",
+  "docsUrl": "https://protorians.github.io/raiton.docs/en/docs/6.x/routing/",
   "requestId": "…"
 }
 ```

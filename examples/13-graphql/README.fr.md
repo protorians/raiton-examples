@@ -6,7 +6,7 @@ Une API GraphQL isolée : contrats TypeBox titrés, queries, mutations, validati
 des arguments, génération du SDL et endpoint HTTP. Le routeur REST n'est pas
 modifié.
 
-- Framework : `raiton` `6.20.1-beta.42`
+- Framework : `raiton` `6.21.2-beta.46`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5723`, préfixe global `/api`
 - Endpoint : `POST /api/graphql`

@@ -6,7 +6,7 @@ Cryptographic vault with **`@raiton/vault`**: tenant keys, AES-256-GCM envelope
 encryption, AAD binding, rotation with backwards-compatible decryption, and an
 audit trail.
 
-- Framework: `raiton` `6.20.1-beta.42`
+- Framework: `raiton` `6.21.2-beta.46`
 - Bolt: `@raiton/vault` (`LocalKmsProvider`, `MemoryVaultAdapter`)
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5747`, global prefix `/api`

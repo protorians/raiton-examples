@@ -7,7 +7,7 @@ Raiton hooks come in two flavours: lifecycle hooks (`onRequest`, `onResponse`,
 `OnError`) that observe one method of one `@Hookable` class without changing its
 arguments or its result.
 
-- Framework: `raiton` `6.20.1-beta.42`
+- Framework: `raiton` `6.21.2-beta.46`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5730`, global prefix `/api`
 
@@ -153,7 +153,7 @@ points to a class without `@Hookable()`:
   "severity": "error",
   "message": "@HookFor(PlainService) cannot be mounted because PlainService is not decorated with @Hookable()",
   "action": "Decorate the target class with @Hookable() or remove the @HookFor() hook.",
-  "docsUrl": "…/user-guide/hooks.md",
+  "docsUrl": "https://protorians.github.io/raiton.docs/en/docs/6.x/hooks/",
   "target": "PlainService",
   "origin": "scan"
 }

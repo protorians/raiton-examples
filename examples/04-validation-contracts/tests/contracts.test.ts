@@ -271,7 +271,7 @@ describe("04 — validation & contrats", () => {
                 code: "invalid_format",
                 message: "Expected string to match 'email' format",
             }])
-            expect(reply.body.docsUrl).toEndWith("/docs/user-guide/recipes/contracts.md")
+            expect(reply.body.docsUrl).toEndWith("/6.x/contracts/")
         })
 
         it("préfixe les erreurs des paramètres composites", async () => {

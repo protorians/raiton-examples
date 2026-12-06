@@ -7,7 +7,7 @@ PII masking, module hooks, a complete DSR (access request) with evidence,
 retention policies under legal hold, and data-residency transfer decisions.
 
 - Module: `@raiton/compliance` `0.0.1`
-- Framework: `raiton` `6.20.1-beta.42`
+- Framework: `raiton` `6.21.2-beta.46`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5742`, global prefix `/api`
 
