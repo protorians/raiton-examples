@@ -79,6 +79,9 @@
     "studio:doctor": "bun --cwd=examples/31-studio run studio:doctor",
     "studio:serve": "bun --cwd=examples/31-studio run studio:serve",
 
+    "dev:artifact-bridge": "bun --cwd=examples/32-artifact-bridge run dev",
+    "test:artifact-bridge": "bun --cwd=examples/32-artifact-bridge run test",
+
     "dev:ai": "bun --cwd=examples/16-ai run dev",
     "test:ai": "bun --cwd=examples/16-ai run test",
 

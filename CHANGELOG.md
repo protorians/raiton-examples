@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `32-artifact-bridge` example: local `source/artifacts.bridge.ts`
+  (out-of-convention controller, middleware, lifecycle hooks, artifact hook and
+  plugin descriptors), package bridge discovery through
+  `package.json#raiton.artifacts` with `@raiton/i18n`, bridge inventory endpoint
+  and stable diagnostics.
+- `dev:artifact-bridge` and `test:artifact-bridge` root scripts.
 - `31-studio` example for `@raiton/studio`: fail-closed configuration,
   capability gating, kernel health, typed `StudioAction` events, an in-memory
   audit trail, the `raiton studio` CLI and the built React UI preview.

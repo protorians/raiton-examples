@@ -104,6 +104,7 @@ bun run catalog -- --json
 | [`29-kits`](./examples/29-kits) | Framework business kits: capabilities, resources and scaffold | `@Kit`, `defineKit`, `installKit`, `scaffoldKit` | 5729 | ready |
 | [`30-hooks`](./examples/30-hooks) | Lifecycle hooks and observable-object hooks | `@Hookable`, `@HookFor`, `@Before`, `@Around`, `@After`, `@OnError` | 5730 | ready |
 | [`31-studio`](./examples/31-studio) | Contract-driven developer console: capabilities, health, events and CLI | `@raiton/studio`, `StudioPlugin`, `StudioKernel`, `StudioRuntime`, `StudioCliService` | 5731 | ready |
+| [`32-artifact-bridge`](./examples/32-artifact-bridge) | Local and package Artifact Bridge: out-of-convention artifacts, middleware, hooks and Bolt discovery | `defineArtifactBridge`, `BridgeLoader`, `raiton.artifacts`, `{middleware}`, `{hook}`, `{artifactHook}`, `{plugin}` | 5734 | ready |
 
 > Examples `16-ai` to `25-agents-module` integrate the published Bolts
 > (`@raiton/ai`, `@raiton/compliance`, `@raiton/i18n`, `@raiton/knowledge`,
@@ -111,6 +112,8 @@ bun run catalog -- --json
 > Examples `26-modules` to `30-hooks` cover the framework runtimes
 > (`modules`, `agents`, `vault`, `kits`, `hooks`) without a Bolt dependency.
 > `31-studio` integrates the published `@raiton/studio` console.
+> `32-artifact-bridge` mounts a Bolt through `package.json#raiton.artifacts`
+> and adds a local `source/artifacts.bridge.ts` for non-conventional artifacts.
 
 ## Anatomy of an example
 
@@ -141,6 +144,10 @@ examples/01-hello-world/
 - The scanner discovers files by suffix: `.controller.ts`, `.service.ts`,
   `.repository.ts`, `.dto.ts`, `.plugin.ts`, `.socket.ts`, `.scheduler.ts`,
   `.event.ts`, `.subscriber.ts`, `.mcp.ts`, etc.
+- Everything the scanner cannot discover — out-of-convention classes,
+  middleware, lifecycle hooks, artifact hooks and bridged plugins — goes through
+  `source/artifacts.bridge.ts`. Bolts are mounted through
+  `package.json#raiton.artifacts`; `source/main.ts` never mounts them by hand.
 
 ## Running and testing
 

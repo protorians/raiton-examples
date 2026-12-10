@@ -1,0 +1,28 @@
+{
+  "title": "Artifact Bridge",
+  "description": "Artifact Bridge Raiton : bridge local (source/artifacts.bridge.ts) pour les classes hors convention, middleware, hooks et plugins, et bridge de package (package.json#raiton.artifacts) pour monter un Bolt sans enregistrement manuel.",
+  "features": [
+    "defineArtifactBridge",
+    "source/artifacts.bridge.ts",
+    "BridgeLoader",
+    "BridgeLoader.load",
+    "BridgeLoader.mountHooks",
+    "BridgeLoader.mount",
+    "BridgeLoader.diagnose",
+    "package.json#raiton.artifacts",
+    "@raiton/i18n",
+    "packageAllowlist",
+    "middleware descriptor",
+    "{hook: onRequest}",
+    "{hook: onResponse}",
+    "{artifactHook}",
+    "{plugin}",
+    "origin: bridge",
+    "origin: package",
+    "raiton artifact --dump --json",
+    "raiton doctor"
+  ],
+  "tags": ["artifact-bridge", "bridge", "artifacts", "packages", "diagnostics"],
+  "port": 5734,
+  "status": "ready"
+}

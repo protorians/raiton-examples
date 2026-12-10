@@ -1,0 +1,22 @@
+{
+  "name": "@raiton-examples/artifact-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Exemple Raiton : Artifact Bridge local et bridge de package.",
+  "scripts": {
+    "dev": "bun raiton dev",
+    "build": "bun raiton build",
+    "start": "bun raiton start",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@raiton/i18n": "^0.1.0-beta.1",
+    "raiton": "6.21.2-beta.46",
+    "reflect-metadata": "^0.2.2"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "typescript": "^5.9.3"
+  }
+}

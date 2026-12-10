@@ -381,6 +381,19 @@
         "typescript": "^5.9.3",
       },
     },
+    "examples/32-artifact-bridge": {
+      "name": "@raiton-examples/artifact-bridge",
+      "version": "0.1.0",
+      "dependencies": {
+        "@raiton/i18n": "^0.1.0-beta.1",
+        "raiton": "6.21.2-beta.46",
+        "reflect-metadata": "^0.2.2",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.4.2",
+        "typescript": "^5.9.3",
+      },
+    },
   },
   "packages": {
     "@babel/runtime": ["@babel/runtime@7.29.16", "", {}, "sha512-LKBjGopxrQE0aFucNL69OyyyF143MOWUULEOftU3oCgyD35Sy84UUpVnt/sNvTb7ZmCyALSt7om+fojlW35zYQ=="],
@@ -530,6 +543,8 @@
     "@raiton-examples/agents-module": ["@raiton-examples/agents-module@workspace:examples/25-agents-module"],
 
     "@raiton-examples/ai": ["@raiton-examples/ai@workspace:examples/16-ai"],
+
+    "@raiton-examples/artifact-bridge": ["@raiton-examples/artifact-bridge@workspace:examples/32-artifact-bridge"],
 
     "@raiton-examples/auth-jwt": ["@raiton-examples/auth-jwt@workspace:examples/06-auth-jwt"],
 
@@ -811,23 +826,7 @@
 
     "@raiton/agents/raiton": ["raiton@6.20.1-beta.42", "", { "dependencies": { "@protorians/core": "^0.6.13", "@protorians/events-bus": "^0.0.1", "@protorians/logger": "^0.0.10", "@protorians/parameters": "^0.0.5", "@sinclair/typebox": "^0.34.41", "@types/node": "^25.0.3", "argon2": "^0.44.0", "bcrypt": "^6.0.0", "class-validator": "^0.14.3", "commander": "^14.0.2", "dotenv": "^17.2.3", "esbuild": "^0.28.0", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "bin": { "raiton": "source/bin/index.ts" } }, "sha512-/yTfg21m99TyWtmSs7Xj9wnGWQ7yleU4b4hJgWtmH6/GLbN8Al7INqA8Hen8kKKZcNnN+rht8TPAhzTWJSud1g=="],
 
-    "@raiton/ai/raiton": ["raiton@6.20.1-beta.42", "", { "dependencies": { "@protorians/core": "^0.6.13", "@protorians/events-bus": "^0.0.1", "@protorians/logger": "^0.0.10", "@protorians/parameters": "^0.0.5", "@sinclair/typebox": "^0.34.41", "@types/node": "^25.0.3", "argon2": "^0.44.0", "bcrypt": "^6.0.0", "class-validator": "^0.14.3", "commander": "^14.0.2", "dotenv": "^17.2.3", "esbuild": "^0.28.0", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "bin": { "raiton": "source/bin/index.ts" } }, "sha512-/yTfg21m99TyWtmSs7Xj9wnGWQ7yleU4b4hJgWtmH6/GLbN8Al7INqA8Hen8kKKZcNnN+rht8TPAhzTWJSud1g=="],
-
-    "@raiton/auth/raiton": ["raiton@6.20.1-beta.42", "", { "dependencies": { "@protorians/core": "^0.6.13", "@protorians/events-bus": "^0.0.1", "@protorians/logger": "^0.0.10", "@protorians/parameters": "^0.0.5", "@sinclair/typebox": "^0.34.41", "@types/node": "^25.0.3", "argon2": "^0.44.0", "bcrypt": "^6.0.0", "class-validator": "^0.14.3", "commander": "^14.0.2", "dotenv": "^17.2.3", "esbuild": "^0.28.0", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "bin": { "raiton": "source/bin/index.ts" } }, "sha512-/yTfg21m99TyWtmSs7Xj9wnGWQ7yleU4b4hJgWtmH6/GLbN8Al7INqA8Hen8kKKZcNnN+rht8TPAhzTWJSud1g=="],
-
-    "@raiton/compliance/raiton": ["raiton@6.20.1-beta.42", "", { "dependencies": { "@protorians/core": "^0.6.13", "@protorians/events-bus": "^0.0.1", "@protorians/logger": "^0.0.10", "@protorians/parameters": "^0.0.5", "@sinclair/typebox": "^0.34.41", "@types/node": "^25.0.3", "argon2": "^0.44.0", "bcrypt": "^6.0.0", "class-validator": "^0.14.3", "commander": "^14.0.2", "dotenv": "^17.2.3", "esbuild": "^0.28.0", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "bin": { "raiton": "source/bin/index.ts" } }, "sha512-/yTfg21m99TyWtmSs7Xj9wnGWQ7yleU4b4hJgWtmH6/GLbN8Al7INqA8Hen8kKKZcNnN+rht8TPAhzTWJSud1g=="],
-
-    "@raiton/i18n/raiton": ["raiton@6.20.1-beta.42", "", { "dependencies": { "@protorians/core": "^0.6.13", "@protorians/events-bus": "^0.0.1", "@protorians/logger": "^0.0.10", "@protorians/parameters": "^0.0.5", "@sinclair/typebox": "^0.34.41", "@types/node": "^25.0.3", "argon2": "^0.44.0", "bcrypt": "^6.0.0", "class-validator": "^0.14.3", "commander": "^14.0.2", "dotenv": "^17.2.3", "esbuild": "^0.28.0", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "bin": { "raiton": "source/bin/index.ts" } }, "sha512-/yTfg21m99TyWtmSs7Xj9wnGWQ7yleU4b4hJgWtmH6/GLbN8Al7INqA8Hen8kKKZcNnN+rht8TPAhzTWJSud1g=="],
-
-    "@raiton/knowledge/raiton": ["raiton@6.20.1-beta.42", "", { "dependencies": { "@protorians/core": "^0.6.13", "@protorians/events-bus": "^0.0.1", "@protorians/logger": "^0.0.10", "@protorians/parameters": "^0.0.5", "@sinclair/typebox": "^0.34.41", "@types/node": "^25.0.3", "argon2": "^0.44.0", "bcrypt": "^6.0.0", "class-validator": "^0.14.3", "commander": "^14.0.2", "dotenv": "^17.2.3", "esbuild": "^0.28.0", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "bin": { "raiton": "source/bin/index.ts" } }, "sha512-/yTfg21m99TyWtmSs7Xj9wnGWQ7yleU4b4hJgWtmH6/GLbN8Al7INqA8Hen8kKKZcNnN+rht8TPAhzTWJSud1g=="],
-
-    "@raiton/notify/raiton": ["raiton@6.20.1-beta.42", "", { "dependencies": { "@protorians/core": "^0.6.13", "@protorians/events-bus": "^0.0.1", "@protorians/logger": "^0.0.10", "@protorians/parameters": "^0.0.5", "@sinclair/typebox": "^0.34.41", "@types/node": "^25.0.3", "argon2": "^0.44.0", "bcrypt": "^6.0.0", "class-validator": "^0.14.3", "commander": "^14.0.2", "dotenv": "^17.2.3", "esbuild": "^0.28.0", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "bin": { "raiton": "source/bin/index.ts" } }, "sha512-/yTfg21m99TyWtmSs7Xj9wnGWQ7yleU4b4hJgWtmH6/GLbN8Al7INqA8Hen8kKKZcNnN+rht8TPAhzTWJSud1g=="],
-
-    "@raiton/storage/raiton": ["raiton@6.20.1-beta.42", "", { "dependencies": { "@protorians/core": "^0.6.13", "@protorians/events-bus": "^0.0.1", "@protorians/logger": "^0.0.10", "@protorians/parameters": "^0.0.5", "@sinclair/typebox": "^0.34.41", "@types/node": "^25.0.3", "argon2": "^0.44.0", "bcrypt": "^6.0.0", "class-validator": "^0.14.3", "commander": "^14.0.2", "dotenv": "^17.2.3", "esbuild": "^0.28.0", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "bin": { "raiton": "source/bin/index.ts" } }, "sha512-/yTfg21m99TyWtmSs7Xj9wnGWQ7yleU4b4hJgWtmH6/GLbN8Al7INqA8Hen8kKKZcNnN+rht8TPAhzTWJSud1g=="],
-
     "@raiton/studio/raiton": ["raiton@6.20.1-beta.42", "", { "dependencies": { "@protorians/core": "^0.6.13", "@protorians/events-bus": "^0.0.1", "@protorians/logger": "^0.0.10", "@protorians/parameters": "^0.0.5", "@sinclair/typebox": "^0.34.41", "@types/node": "^25.0.3", "argon2": "^0.44.0", "bcrypt": "^6.0.0", "class-validator": "^0.14.3", "commander": "^14.0.2", "dotenv": "^17.2.3", "esbuild": "^0.28.0", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "bin": { "raiton": "source/bin/index.ts" } }, "sha512-/yTfg21m99TyWtmSs7Xj9wnGWQ7yleU4b4hJgWtmH6/GLbN8Al7INqA8Hen8kKKZcNnN+rht8TPAhzTWJSud1g=="],
-
-    "@raiton/vault/raiton": ["raiton@6.20.1-beta.42", "", { "dependencies": { "@protorians/core": "^0.6.13", "@protorians/events-bus": "^0.0.1", "@protorians/logger": "^0.0.10", "@protorians/parameters": "^0.0.5", "@sinclair/typebox": "^0.34.41", "@types/node": "^25.0.3", "argon2": "^0.44.0", "bcrypt": "^6.0.0", "class-validator": "^0.14.3", "commander": "^14.0.2", "dotenv": "^17.2.3", "esbuild": "^0.28.0", "inquirer": "^14.3.1", "reflect-metadata": "^0.2.2" }, "bin": { "raiton": "source/bin/index.ts" } }, "sha512-/yTfg21m99TyWtmSs7Xj9wnGWQ7yleU4b4hJgWtmH6/GLbN8Al7INqA8Hen8kKKZcNnN+rht8TPAhzTWJSud1g=="],
 
     "@types/node/undici-types": ["undici-types@7.24.6", "", {}, "sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg=="],
 

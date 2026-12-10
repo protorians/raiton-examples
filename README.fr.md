@@ -104,6 +104,7 @@ bun run catalog -- --json
 | [`29-kits`](./examples/29-kits) | Kits métier du framework : capacités, ressources et scaffold | `@Kit`, `defineKit`, `installKit`, `scaffoldKit` | 5729 | prêt |
 | [`30-hooks`](./examples/30-hooks) | Hooks de cycle de vie et hooks d'objets observables | `@Hookable`, `@HookFor`, `@Before`, `@Around`, `@After`, `@OnError` | 5730 | prêt |
 | [`31-studio`](./examples/31-studio) | Console de développement pilotée par les contrats : capacités, santé, événements et CLI | `@raiton/studio`, `StudioPlugin`, `StudioKernel`, `StudioRuntime`, `StudioCliService` | 5731 | prêt |
+| [`32-artifact-bridge`](./examples/32-artifact-bridge) | Artifact Bridge local et de package : artefacts hors convention, middleware, hooks et découverte des Bolts | `defineArtifactBridge`, `BridgeLoader`, `raiton.artifacts`, `{middleware}`, `{hook}`, `{artifactHook}`, `{plugin}` | 5734 | prêt |
 
 > Les exemples `16-ai` à `25-agents-module` intègrent les Bolts publiés
 > (`@raiton/ai`, `@raiton/compliance`, `@raiton/i18n`, `@raiton/knowledge`,
@@ -111,6 +112,9 @@ bun run catalog -- --json
 > exemples `26-modules` à `30-hooks` couvrent les runtimes du framework
 > (`modules`, `agents`, `vault`, `kits`, `hooks`), sans dépendance à un Bolt.
 > `31-studio` intègre la console publiée `@raiton/studio`.
+> `32-artifact-bridge` monte un Bolt via `package.json#raiton.artifacts` et
+> ajoute un `source/artifacts.bridge.ts` local pour les artefacts hors
+> convention.
 
 ## Anatomie d'un exemple
 
@@ -143,6 +147,11 @@ examples/01-hello-world/
 - Le scanner découvre les fichiers par suffixe : `.controller.ts`,
   `.service.ts`, `.repository.ts`, `.dto.ts`, `.plugin.ts`, `.socket.ts`,
   `.scheduler.ts`, `.event.ts`, `.subscriber.ts`, `.mcp.ts`, etc.
+- Tout ce que le scanner ne peut pas découvrir — classes hors convention,
+  middleware, hooks de cycle de vie, hooks d'artefacts et plugins pontés —
+  passe par `source/artifacts.bridge.ts`. Les Bolts sont montés via
+  `package.json#raiton.artifacts` ; `source/main.ts` ne les monte jamais à la
+  main.
 
 ## Lancer et tester
 

@@ -11,13 +11,13 @@
       "dataExplorer": true,
       "inspectors": true,
       "playground": true,
-      "agentConsole": false,
+      "agentConsole": true,
       "seeds": true,
-      "pipelines": false,
-      "debugTools": false,
-      "observability": false,
-      "database": false,
-      "hub": false
+      "pipelines": true,
+      "debugTools": true,
+      "observability": true,
+      "database": true,
+      "hub": true
     },
     "observability": {
       "scrapeIntervalMs": 5000,
