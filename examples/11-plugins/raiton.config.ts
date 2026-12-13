@@ -9,6 +9,8 @@ export default defineConfigSync({
     pathname: "/",
     artifacts: {
         types: ["controller", "service", "repository", "dto", "mcp", "plugin"],
+        // Functional plugins that do not use the `.plugin.ts` suffix.
+        bridge: "./artifacts.bridge.ts",
     },
     observability: {
         mode: "off",

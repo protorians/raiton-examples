@@ -27,13 +27,14 @@ The server listens on **http://localhost:5721** with the `/api` prefix.
 | `TelemetryPlugin` | `@Plugin({name: "telemetry"})` | `*.plugin.ts` scan | `onRequest`/`onResponse` hooks, `x-telemetry` middleware, `GET /telemetry/summary` |
 | `AnalyticsPlugin` | `@Plugin({name: "analytics"})` | `*.plugin.ts` scan | `onRequest` hook, composes `AnalyticsRoutesPlugin` |
 | `AnalyticsRoutesPlugin` | `@Plugin({name: "analytics-routes"})` | `scope.register()` | `GET /analytics/summary`, `GET /analytics/events`, `POST /analytics/events` |
-| `internalPlugin` | `definePlugin(setup, "internal")` | `app.register()` in `main.ts` | `GET /internal/ping` |
-| `secureInternalPlugin` | `definePlugin(setup, "internal-secure")` | `app.register()` in `main.ts` | Blocking middleware + `GET /internal/secure` |
+| `internalPlugin` | `definePlugin(setup, "internal")` | `artifacts.bridge.ts` (`{plugin}`) | `GET /internal/ping` |
+| `secureInternalPlugin` | `definePlugin(setup, "internal-secure")` | `artifacts.bridge.ts` (`{plugin}`) | Blocking middleware + `GET /internal/secure` |
 
 Two decorated plugins are discovered by the scanner because their file name ends
 with `.plugin.ts`. `internal-routes.ts` deliberately does not use that suffix:
-those two functional plugins are mounted explicitly in `source/main.ts`, which
-shows both registration paths side by side.
+those two functional plugins are declared in `source/artifacts.bridge.ts`, which
+shows how out-of-convention plugins reach the application without a single
+`app.register(...)` in `main.ts`.
 
 `analytics-routes.ts` is also suffix-free: it is mounted only through
 `AnalyticsPlugin` → `scope.register(AnalyticsRoutesPlugin)`, so it cannot be
@@ -48,7 +49,7 @@ mounted twice.
 | `GET` | `/api/analytics/summary` | Visit count, event count, per-name counters, recent events |
 | `GET` | `/api/analytics/events` | Event journal, optional `name` filter and `limit` page |
 | `POST` | `/api/analytics/events` | Records `{name, props}` |
-| `GET` | `/api/internal/ping` | Route of the explicitly registered functional plugin |
+| `GET` | `/api/internal/ping` | Route of the bridged functional plugin |
 | `GET` | `/api/internal/secure` | Route guarded by a blocking middleware (`x-internal-token`) |
 | `GET` | `/api/docs`, `/api/docs/json` | OpenAPI page and document (non-production only) |
 
@@ -126,9 +127,13 @@ curl -i http://localhost:5721/api/internal/secure -H 'x-internal-token: internal
 
 ## What this example shows
 
-- `source/main.ts` — builds the `Application` from `raiton.config.ts`, registers
-  the two functional plugins explicitly, then mounts the OpenAPI plugin outside
-  production. Decorated plugins are not listed here: the scanner mounts them.
+- `source/main.ts` — builds the `Application` from `raiton.config.ts`, then
+  mounts the OpenAPI plugin outside production. It registers no plugin by hand:
+  decorated plugins are scanned and functional plugins are bridged.
+- `source/artifacts.bridge.ts` — the local bridge. Its `{plugin: internalPlugin}`
+  and `{plugin: secureInternalPlugin}` descriptors delegate to
+  `application.register(...)`, so `internal-routes.ts` is mounted once even
+  though it has no `.plugin.ts` suffix.
 - `source/plugins/telemetry.plugin.ts` — a `@Plugin` with the three
   `PluginScope` surfaces: `addHook("onRequest" | "onResponse")`, `use(middleware)`
   and `get(path, handler)`. The service is injected with `@Inject`.
@@ -156,8 +161,9 @@ curl -i http://localhost:5721/api/internal/secure -H 'x-internal-token: internal
 ### Discovery by suffix
 
 `raiton.config.ts` lists `"plugin"` in `artifacts.types`. Any `*.plugin.ts`
-file under `source/` is mounted at boot. A plain `.ts` file is not: that is how
-`analytics-routes.ts` and `internal-routes.ts` stay under explicit control.
+file under `source/` is mounted at boot. A plain `.ts` file is not: that is why
+`internal-routes.ts` relies on the local bridge and `analytics-routes.ts` on
+composition through `scope.register`.
 
 ### `setup(scope)` is the only entry point
 
@@ -220,6 +226,9 @@ bun run test
 
 The 11 integration tests mount everything on an in-memory `Application`:
 
+- **Bridge** — `createApp()` syncs `raiton.config.ts`, loads
+  `source/artifacts.bridge.ts`, registers the decorated plugins and the
+  controller, then mounts the bridge.
 - **Identity** — metadata names of the decorated plugins and of the functional
   plugin.
 - **Telemetry** — `x-telemetry` header, observed request recorded with its
@@ -227,7 +236,7 @@ The 11 integration tests mount everything on an in-memory `Application`:
 - **Analytics** — `201` creation with exact props, summary counters, visit
   counting.
 - **Validation** — missing `name` rejected without recording anything.
-- **Explicit mount** — `/internal/ping` payload shape.
+- **Bridged mount** — `/internal/ping` payload shape, mounted by the bridge.
 - **No double mount** — a second `register` produces one observation only.
 - **Event journal** — newest-first ordering, `name` filter, blank name ignored,
   `limit` cap with `total` preserved, `400` for `0`, `101`, `abc`, `1.5`.
@@ -251,7 +260,7 @@ bun raiton hooks check --json
 
 | Symptom | Likely cause |
 | --- | --- |
-| A plugin route answers `404` | The file does not end with `.plugin.ts` and is not passed to `app.register` |
+| A plugin route answers `404` | The file does not end with `.plugin.ts` and is not declared in `artifacts.bridge.ts` |
 | A middleware blocks unrelated routes | `scope.use` is global to the scope: filter the pathname and call `next()` |
 | `x-telemetry` missing | The telemetry plugin was not mounted, or the response never went through the pipeline |
 | `limit must be an integer between 1 and 100` | Query values are strings: pass an integer in `1..100` |

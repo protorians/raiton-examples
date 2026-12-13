@@ -1,6 +1,6 @@
 {
   "title": "Plugins",
-  "description": "Plugins décorés auto-découverts (*.plugin.ts), plugins fonctionnels montés explicitement, hooks onRequest/onResponse, middleware global filtrant son chemin, routes propres aux plugins et sous-plugin composé via scope.register.",
+  "description": "Plugins décorés auto-découverts (*.plugin.ts), plugins fonctionnels montés par le bridge local (source/artifacts.bridge.ts), hooks onRequest/onResponse, middleware global filtrant son chemin, routes propres aux plugins et sous-plugin composé via scope.register.",
   "features": [
     "Plugin",
     "definePlugin",
@@ -11,7 +11,9 @@
     "scope.route",
     "scope.register",
     "onRequest/onResponse",
-    "app.register",
+    "artifacts.bridge.ts",
+    "{plugin: internalPlugin}",
+    "{plugin: secureInternalPlugin}",
     "plugin discovery (*.plugin.ts)",
     "blocking middleware",
     "bounded in-memory journals"

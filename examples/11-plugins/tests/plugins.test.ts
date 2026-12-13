@@ -1,12 +1,22 @@
 import "reflect-metadata"
-import {beforeEach, describe, expect, it} from "bun:test"
-import {Application, compileController, getPluginMetadata} from "raiton/core"
+import {afterEach, beforeEach, describe, expect, it} from "bun:test"
+import path from "node:path"
+import {
+    Application,
+    ArtifactRegistry,
+    BridgeLoader,
+    compileController,
+    getPluginMetadata,
+    RaitonConfig,
+} from "raiton/core"
 import {AnalyticsService} from "../source/analytics/analytics.service.ts"
 import {StatusController} from "../source/controllers/status.controller.ts"
-import {internalPlugin, secureInternalPlugin} from "../source/plugins/internal-routes.ts"
+import {internalPlugin} from "../source/plugins/internal-routes.ts"
 import {AnalyticsPlugin} from "../source/plugins/analytics.plugin.ts"
 import {TelemetryPlugin} from "../source/plugins/telemetry.plugin.ts"
 import {TelemetryService} from "../source/telemetry/telemetry.service.ts"
+
+const projectRoot = path.resolve(import.meta.dir, "..")
 
 class MockReply {
     statusCode = 200
@@ -37,13 +47,21 @@ function analytics(): AnalyticsService {
     return Application.container.get<AnalyticsService>("AnalyticsService")!
 }
 
-function createApp() {
+/**
+ * Monte la même pile que le runtime : les plugins décorés remplacent le scan
+ * (`*.plugin.ts`), puis le bridge local ajoute `internalPlugin` et
+ * `secureInternalPlugin` depuis `source/artifacts.bridge.ts`.
+ */
+async function createApp() {
+    await RaitonConfig.sync(projectRoot, {force: true})
+    await BridgeLoader.load({workdir: projectRoot, development: true})
+
     const app = new Application({prefix: "/api"})
+    await BridgeLoader.mountHooks(app)
     app.register(TelemetryPlugin)
     app.register(AnalyticsPlugin)
-    app.register(internalPlugin)
-    app.register(secureInternalPlugin)
     compileController(StatusController, app)
+    await BridgeLoader.mount(app)
     return app
 }
 
@@ -66,6 +84,12 @@ beforeEach(() => {
     analytics().clear()
 })
 
+afterEach(async () => {
+    await BridgeLoader.reset()
+    ArtifactRegistry.clear()
+    RaitonConfig.reset()
+})
+
 describe("11 — plugins", () => {
     it("déclare les plugins et leurs identités stables", () => {
         expect(getPluginMetadata(TelemetryPlugin.prototype).name).toBe("telemetry")
@@ -74,7 +98,7 @@ describe("11 — plugins", () => {
     })
 
     it("expose les hooks et le middleware du plugin de télémétrie", async () => {
-        const app = createApp()
+        const app = await createApp()
 
         const status = await request(app, "GET", "/api/status")
         expect(status.statusCode).toBe(200)
@@ -89,7 +113,7 @@ describe("11 — plugins", () => {
     })
 
     it("monte un sous-plugin avec ses propres routes", async () => {
-        const app = createApp()
+        const app = await createApp()
 
         const created = await request(app, "POST", "/api/analytics/events", {
             name: "signup",
@@ -109,7 +133,7 @@ describe("11 — plugins", () => {
     })
 
     it("valide le corps du sous-plugin sans fuite d'erreur", async () => {
-        const app = createApp()
+        const app = await createApp()
 
         const reply = await request(app, "POST", "/api/analytics/events", {props: {}})
 
@@ -119,7 +143,7 @@ describe("11 — plugins", () => {
     })
 
     it("monte un plugin fonctionnel enregistré explicitement", async () => {
-        const app = createApp()
+        const app = await createApp()
 
         const reply = await request(app, "GET", "/api/internal/ping")
 
@@ -130,7 +154,7 @@ describe("11 — plugins", () => {
     })
 
     it("ne monte pas deux fois un plugin déjà enregistré", async () => {
-        const app = createApp()
+        const app = await createApp()
         app.register(TelemetryPlugin)
 
         const status = await request(app, "GET", "/api/status")
@@ -141,7 +165,7 @@ describe("11 — plugins", () => {
     })
 
     it("filtre et plafonne le journal d'événements analytics", async () => {
-        const app = createApp()
+        const app = await createApp()
 
         await request(app, "POST", "/api/analytics/events", {name: "signup", props: {plan: "pro"}})
         await request(app, "POST", "/api/analytics/events", {name: "login"})
@@ -182,7 +206,7 @@ describe("11 — plugins", () => {
     })
 
     it("bloque une route protégée par un middleware sans appeler next", async () => {
-        const app = createApp()
+        const app = await createApp()
 
         const denied = await request(app, "GET", "/api/internal/secure")
         expect(denied.statusCode).toBe(401)
@@ -211,7 +235,7 @@ describe("11 — plugins", () => {
     })
 
     it("observe le statut réel des réponses, y compris les 404 du framework", async () => {
-        const app = createApp()
+        const app = await createApp()
 
         const status = await request(app, "GET", "/api/status")
         expect(status.statusCode).toBe(200)
@@ -235,7 +259,7 @@ describe("11 — plugins", () => {
     })
 
     it("ne duplique pas les visites quand un plugin est réenregistré", async () => {
-        const app = createApp()
+        const app = await createApp()
         app.register(AnalyticsPlugin)
 
         await request(app, "GET", "/api/status")
@@ -245,7 +269,7 @@ describe("11 — plugins", () => {
     })
 
     it("sert la route du contrôleur avec la liste des plugins attendus", async () => {
-        const reply = await request(createApp(), "GET", "/api/status")
+        const reply = await request(await createApp(), "GET", "/api/status")
 
         expect(reply.statusCode).toBe(200)
         expect(reply.body.status).toBe("ok")
