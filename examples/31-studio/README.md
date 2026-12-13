@@ -182,9 +182,13 @@ runtime failure. JSON output never contains a token or a connection string.
 
 ## Plugin and artifacts
 
-`main.ts` registers `StudioPlugin` explicitly. The plugin is idempotent and is
-also exported through the package `raiton.artifacts` bridge, so the artifact
-harvester and an explicit `app.register(StudioPlugin)` cannot double-mount it.
+`main.ts` registers nothing: `@raiton/studio` declares
+`package.json#raiton.artifacts`, so the package bridge discovers `StudioPlugin`
+and the thread mounts it before the server opens. `raiton.config.ts` keeps
+`artifacts.packages: true` with `packageAllowlist: ["@raiton/studio"]` to bound
+discovery to this Bolt. The plugin is idempotent, so an explicit
+`app.register(StudioPlugin)` — used by the tests for isolation — cannot
+double-mount it.
 
 The plugin:
 
@@ -204,6 +208,8 @@ The suite covers:
 - configuration defaults, base-path normalization, environment overrides,
   fail-closed capability dependencies and configuration round-trips;
 - kernel health in `healthy`, `degraded` and `unhealthy` states;
+- package-bridge discovery: `BridgeLoader` finds `@raiton/studio` and mounts
+  `StudioPlugin` without `app.register`;
 - health, capabilities, configuration and action routes through
   `Application.handle`;
 - `StudioAction` emission, audit proof, tenant filtering and capability refusal;

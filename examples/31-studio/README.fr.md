@@ -184,10 +184,13 @@ chaîne de connexion.
 
 ## Plugin et artefacts
 
-`main.ts` enregistre `StudioPlugin` explicitement. Le plugin est idempotent et
-est aussi exporté via le pont `raiton.artifacts` du package : le harvester
-d'artefacts et un `app.register(StudioPlugin)` explicite ne peuvent donc pas le
-monter deux fois.
+`main.ts` n'enregistre rien : `@raiton/studio` déclare
+`package.json#raiton.artifacts`, donc le pont de package découvre `StudioPlugin`
+et le thread le monte avant l'ouverture du serveur. `raiton.config.ts` garde
+`artifacts.packages: true` avec `packageAllowlist: ["@raiton/studio"]` pour
+borner la découverte à ce Bolt. Le plugin est idempotent : un
+`app.register(StudioPlugin)` explicite — utilisé par les tests pour l'isolation —
+ne peut pas le monter deux fois.
 
 Le plugin :
 
@@ -208,6 +211,8 @@ La suite couvre :
   d'environnement, les dépendances de capacités fail-closed et les
   allers-retours de configuration ;
 - la santé du noyau dans les états `healthy`, `degraded` et `unhealthy` ;
+- la découverte par le pont de package : `BridgeLoader` trouve `@raiton/studio`
+  et monte `StudioPlugin` sans `app.register` ;
 - les routes de santé, de capacités, de configuration et d'action via
   `Application.handle` ;
 - l'émission de `StudioAction`, la preuve d'audit, le filtrage par tenant et le

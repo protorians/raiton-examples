@@ -2,7 +2,6 @@ import "reflect-metadata"
 import {Application, RaitonConfig} from "raiton/core"
 import {openApiPlugin, RuntimeType} from "raiton/framework"
 import type {ThreadInterface} from "raiton/types"
-import {StudioPlugin} from "@raiton/studio"
 
 export default async (thread: ThreadInterface) => {
     const project = RaitonConfig.toObject()
@@ -13,10 +12,10 @@ export default async (thread: ThreadInterface) => {
         pathname: project.pathname,
     })
 
-    // StudioPlugin is idempotent and is also exposed through the package
-    // `raiton.artifacts` bridge. Registering it here keeps the kernel available
-    // even when the example is booted outside the artifact harvester.
-    app.register(StudioPlugin)
+    // Aucun `app.register(StudioPlugin)` manuel : `@raiton/studio` déclare
+    // `raiton.artifacts` dans son package.json. Le bridge de package découvre
+    // StudioPlugin (idempotent) et le thread le monte avant l'ouverture du
+    // serveur. `packageAllowlist` limite la découverte à ce Bolt.
 
     if (process.env.NODE_ENV !== "production") {
         app.register(openApiPlugin({

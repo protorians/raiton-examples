@@ -1,9 +1,11 @@
 {
   "title": "Studio",
-  "description": "Console de développement @raiton/studio : configuration fail-closed, capacités activables, noyau et health-check, plugin idempotent, événements StudioAction, piste d'audit, CLI init/doctor/capabilities/serve et UI React servie sous /studio.",
+  "description": "Console de développement @raiton/studio : configuration fail-closed, capacités activables, noyau et health-check, plugin idempotent découvert via package.json#raiton.artifacts, événements StudioAction, piste d'audit, CLI init/doctor/capabilities/serve et UI React servie sous /studio.",
   "features": [
     "@raiton/studio",
     "StudioPlugin",
+    "package.json#raiton.artifacts",
+    "artifacts.packageAllowlist",
     "StudioKernel",
     "StudioRuntime",
     "createStudioKernel",

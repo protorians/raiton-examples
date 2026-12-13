@@ -3,7 +3,7 @@ import {afterEach, beforeEach, describe, expect, it} from "bun:test"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import {Application, compileController, RaitonConfig} from "raiton/core"
+import {Application, ArtifactRegistry, BridgeLoader, compileController, RaitonConfig} from "raiton/core"
 import {
     CAPABILITY_DEFINITIONS,
     createStudioKernel,
@@ -115,9 +115,11 @@ beforeEach(() => {
     studioAuditLog.clear()
 })
 
-afterEach(() => {
+afterEach(async () => {
     StudioRuntime.reset()
     RaitonConfig.reset()
+    ArtifactRegistry.clear()
+    await BridgeLoader.reset()
     studioAuditLog.clear()
     for (const directory of tempDirectories.splice(0)) {
         fs.rmSync(directory, {recursive: true, force: true})
@@ -212,6 +214,18 @@ describe("31 — studio", () => {
             const first = StudioRuntime.current
             app.register(StudioPlugin)
             expect(StudioRuntime.current).toBe(first)
+        })
+
+        it("discovers StudioPlugin through package.json#raiton.artifacts", async () => {
+            await RaitonConfig.sync(projectRoot, {force: true})
+            await BridgeLoader.load({workdir: projectRoot, development: true})
+
+            const app = new Application({prefix: "/api"})
+            await BridgeLoader.mountHooks(app)
+            await BridgeLoader.mount(app)
+
+            expect(BridgeLoader.state.packages).toContain("@raiton/studio")
+            expect(app.plugins.map((plugin) => plugin.name)).toContain("raiton-studio")
         })
 
         it("reports a healthy kernel with the resolved capabilities", async () => {

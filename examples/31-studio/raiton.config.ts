@@ -9,6 +9,10 @@ export default defineConfigSync({
     pathname: "/",
     artifacts: {
         types: ["controller", "service", "dto"],
+        // Package bridge: `@raiton/studio` exposes `package.json#raiton.artifacts`,
+        // so StudioPlugin is discovered instead of registered by hand.
+        packages: true,
+        packageAllowlist: ["@raiton/studio"],
     },
     observability: {
         mode: "off",
