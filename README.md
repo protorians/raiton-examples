@@ -79,13 +79,13 @@ bun run catalog -- --json
 | [`02-routing`](./examples/02-routing) | URL parameters, query strings, bodies, HTTP statuses and manual routes | `@Param`, `@Query`, `@Body`, `HttpException`, HTTP methods | 5712 | ready |
 | [`03-dependency-injection`](./examples/03-dependency-injection) | Services, repositories and instance lifecycle | `@Injectable`, `@Inject`, `LifetimeEnum`, `onMount`/`onUnmount` | 5713 | ready |
 | [`04-validation-contracts`](./examples/04-validation-contracts) | Schema-first input/output validation and stable errors | `@Input`, `@Output`, `@Example`, TypeBox, `VALIDATION_ERROR` | 5714 | ready |
-| [`05-middleware-guards`](./examples/05-middleware-guards) | Global middleware, controller middleware and a named guard | `app.use`, `@Middleware`, `createGuardDecoration`, `context.state` | 5715 | ready |
+| [`05-middleware-guards`](./examples/05-middleware-guards) | Global middleware bridged locally, controller middleware and a named guard | `artifacts.bridge.ts`, `{middleware}`, `@Middleware`, `createGuardDecoration`, `context.state` | 5715 | ready |
 | [`06-auth-jwt`](./examples/06-auth-jwt) | JWT authentication, roles, scopes and public routes | `@Authenticate`, `@Public`, `@Roles`, `@Scopes`, `@CurrentUser` | 5716 | ready |
 | [`07-auth-module`](./examples/07-auth-module) | `@raiton/auth`: identities, sessions, organisations and RBAC | `AuthPlugin`, memory adapter, `@Tenant`, `@Can`, `auth` CLI | 5717 | ready |
 | [`08-websockets`](./examples/08-websockets) | Real-time chat: namespaces, events and shared state | `@Socket`, `@OnSocketMessage`, `@OnSocketEvent`, `RaitonResponses` | 5718 | ready |
 | [`09-events`](./examples/09-events) | Event contracts, subscribers, derived events and projections | `defineEvent`, `@EventSubscriber`, `@OnEvent`, `EventBus`, idempotency | 5719 | ready |
 | [`10-scheduler`](./examples/10-scheduler) | Cron, intervals, timeouts, named jobs and a memory queue | `@Scheduler`, `@Cron`, `@Every`, `@Timeout`, `@Task`, `SchedulerManager` | 5720 | ready |
-| [`11-plugins`](./examples/11-plugins) | Hooks, middleware, plugin routes and scope composition | `@Plugin`, `PluginScope`, `definePlugin`, `scope.register` | 5721 | ready |
+| [`11-plugins`](./examples/11-plugins) | Hooks, middleware, plugin routes, bridged functional plugins and scope composition | `@Plugin`, `PluginScope`, `definePlugin`, `artifacts.bridge.ts`, `{plugin}` | 5721 | ready |
 | [`12-mcp`](./examples/12-mcp) | MCP server: tools, prompts, resources and scopes | `@McpServer`, `@McpTool`, `@McpArg`, `@McpResource`, `mcpPlugin` | 5722 | ready |
 | [`13-graphql`](./examples/13-graphql) | GraphQL API: types, queries, mutations and validation | `@Resolver`, `@Query`, `@Mutation`, `@Arg`, TypeBox | 5723 | ready |
 | [`14-queues`](./examples/14-queues) | Job queues: processors, workers, retries and operations | `@Processor`, `@Process`, `@InjectQueue`, `QueueService` | 5724 | ready |
@@ -103,7 +103,7 @@ bun run catalog -- --json
 | [`28-vault-runtime`](./examples/28-vault-runtime) | Framework vault: envelope, encrypted fields and crypto-shredding | `VaultRuntime`, `@Encrypted`, `encryptEntity`, `rotate`, `shred` | 5728 | ready |
 | [`29-kits`](./examples/29-kits) | Framework business kits: capabilities, resources and scaffold | `@Kit`, `defineKit`, `installKit`, `scaffoldKit` | 5729 | ready |
 | [`30-hooks`](./examples/30-hooks) | Lifecycle hooks and observable-object hooks | `@Hookable`, `@HookFor`, `@Before`, `@Around`, `@After`, `@OnError` | 5730 | ready |
-| [`31-studio`](./examples/31-studio) | Contract-driven developer console: capabilities, health, events and CLI | `@raiton/studio`, `StudioPlugin`, `StudioKernel`, `StudioRuntime`, `StudioCliService` | 5731 | ready |
+| [`31-studio`](./examples/31-studio) | Contract-driven developer console: capabilities, health, events and CLI | `@raiton/studio`, `StudioPlugin`, `package.json#raiton.artifacts`, `StudioKernel`, `StudioRuntime`, `StudioCliService` | 5731 | ready |
 | [`32-artifact-bridge`](./examples/32-artifact-bridge) | Local and package Artifact Bridge: out-of-convention artifacts, middleware, hooks and Bolt discovery | `defineArtifactBridge`, `BridgeLoader`, `raiton.artifacts`, `{middleware}`, `{hook}`, `{artifactHook}`, `{plugin}` | 5734 | ready |
 
 > Examples `16-ai` to `25-agents-module` integrate the published Bolts
@@ -111,9 +111,13 @@ bun run catalog -- --json
 > `@raiton/notify`, `@raiton/storage`, `@raiton/vault`, `@raiton/agents`).
 > Examples `26-modules` to `30-hooks` cover the framework runtimes
 > (`modules`, `agents`, `vault`, `kits`, `hooks`) without a Bolt dependency.
-> `31-studio` integrates the published `@raiton/studio` console.
+> `31-studio` integrates the published `@raiton/studio` console, discovered
+> through `package.json#raiton.artifacts` without a manual `app.register`.
 > `32-artifact-bridge` mounts a Bolt through `package.json#raiton.artifacts`
 > and adds a local `source/artifacts.bridge.ts` for non-conventional artifacts.
+> The same mechanism replaces the manual `app.use` of `05-middleware-guards`
+> and the manual `app.register` of `11-plugins` with a local
+> `source/artifacts.bridge.ts`.
 
 ## Anatomy of an example
 

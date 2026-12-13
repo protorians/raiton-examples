@@ -21,7 +21,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `dev:studio`, `test:studio`, `cli:studio`, `studio:doctor` and `studio:serve`
   root scripts.
 
+### Changed
+
+- `05-middleware-guards`: the global `requestContext` middleware is declared in
+  `source/artifacts.bridge.ts` with the `{middleware}` descriptor instead of
+  `app.use(...)` in `main.ts`; `raiton.config.ts` points `artifacts.bridge` at
+  the file and the tests boot through `BridgeLoader`.
+- `11-plugins`: the functional plugins `internalPlugin` and
+  `secureInternalPlugin` are declared in `source/artifacts.bridge.ts` with the
+  `{plugin}` descriptor instead of `app.register(...)` in `main.ts`.
+- `31-studio`: `StudioPlugin` is discovered through
+  `package.json#raiton.artifacts`; `main.ts` no longer registers it by hand and
+  `raiton.config.ts` pins `artifacts.packageAllowlist` to `@raiton/studio`.
+
 ### Fixed
+
+- `31-studio`: `raiton-studio.config.json` enables the same capabilities as
+  `raiton.config.ts` and the README (`crud`, `data-explorer`, `inspectors`,
+  `playground`, `seeds`); the generated file no longer enables the planned
+  capabilities, so `STUDIO_CAPABILITY_DISABLED` is honoured again.
 
 - `31-studio`: `raiton-studio.config.json` now points `assets.directory` at
   `node_modules/@raiton/studio/dist/ui`, matching `raiton.config.ts`. The CLI
