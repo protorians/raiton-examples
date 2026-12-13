@@ -1,9 +1,17 @@
 import "reflect-metadata"
-import {describe, expect, it} from "bun:test"
-import {Application, compileController} from "raiton/core"
+import {afterEach, describe, expect, it} from "bun:test"
+import path from "node:path"
+import {
+    Application,
+    ArtifactRegistry,
+    BridgeLoader,
+    compileController,
+    RaitonConfig,
+} from "raiton/core"
 import {AdminController} from "../source/controllers/admin.controller.ts"
 import {PublicController} from "../source/controllers/public.controller.ts"
-import {registerGlobalMiddleware} from "../source/middleware/index.ts"
+
+const projectRoot = path.resolve(import.meta.dir, "..")
 
 class MockReply {
     statusCode = 200
@@ -26,13 +34,27 @@ class MockReply {
     }
 }
 
-function createApp() {
+/**
+ * Monte la même pile que le runtime : le bridge local d'abord (middleware
+ * global `requestContext`), puis les contrôleurs découverts par suffixe.
+ */
+async function createApp() {
+    await RaitonConfig.sync(projectRoot, {force: true})
+    await BridgeLoader.load({workdir: projectRoot, development: true})
+
     const app = new Application({prefix: "/api"})
-    registerGlobalMiddleware(app)
+    await BridgeLoader.mountHooks(app)
     compileController(PublicController, app)
     compileController(AdminController, app)
+    await BridgeLoader.mount(app)
     return app
 }
+
+afterEach(async () => {
+    await BridgeLoader.reset()
+    ArtifactRegistry.clear()
+    RaitonConfig.reset()
+})
 
 async function request(
     app: Application,
@@ -67,7 +89,7 @@ function expectFailure(reply: MockReply, statusCode: number, errorCode: string) 
 describe("05 — middleware & guards", () => {
     describe("contexte de requête (middleware global)", () => {
         it("ajoute un identifiant et un temps de réponse aux routes publiques", async () => {
-            const reply = await request(createApp(), "GET", "/api/public")
+            const reply = await request(await createApp(), "GET", "/api/public")
 
             expect(reply.statusCode).toBe(200)
             expect(reply.body).toEqual({message: "Accessible sans authentification"})
@@ -75,7 +97,7 @@ describe("05 — middleware & guards", () => {
         })
 
         it("réutilise un x-request-id client valide", async () => {
-            const app = createApp()
+            const app = await createApp()
 
             const trace = await request(app, "GET", "/api/public", {
                 "x-request-id": "trace-123",
@@ -91,7 +113,7 @@ describe("05 — middleware & guards", () => {
         })
 
         it("remplace un x-request-id client invalide", async () => {
-            const app = createApp()
+            const app = await createApp()
 
             // Spaces are outside the accepted character set.
             const spaced = await request(app, "GET", "/api/public", {
@@ -109,7 +131,7 @@ describe("05 — middleware & guards", () => {
         })
 
         it("génère un identifiant différent pour chaque requête", async () => {
-            const app = createApp()
+            const app = await createApp()
 
             const first = await request(app, "GET", "/api/public")
             const second = await request(app, "GET", "/api/public")
@@ -119,7 +141,7 @@ describe("05 — middleware & guards", () => {
         })
 
         it("écrit les en-têtes même quand un middleware ou un guard refuse", async () => {
-            const app = createApp()
+            const app = await createApp()
 
             const unauthenticated = await request(app, "GET", "/api/public/protected")
             expectFailure(unauthenticated, 401, "UNAUTHORIZED")
@@ -143,7 +165,7 @@ describe("05 — middleware & guards", () => {
 
     describe("middleware d'authentification", () => {
         it("refuse une route protégée sans en-tête Authorization", async () => {
-            const reply = await request(createApp(), "GET", "/api/admin/profile")
+            const reply = await request(await createApp(), "GET", "/api/admin/profile")
 
             expectFailure(reply, 401, "UNAUTHORIZED")
             expect(reply.body.message).toBe("Authentification requise")
@@ -151,7 +173,7 @@ describe("05 — middleware & guards", () => {
         })
 
         it("refuse un schéma inconnu ou un jeton vide", async () => {
-            const app = createApp()
+            const app = await createApp()
 
             for (const authorization of [
                 "Basic demo",
@@ -167,7 +189,7 @@ describe("05 — middleware & guards", () => {
         })
 
         it("refuse un jeton inconnu avec un code distinct", async () => {
-            const reply = await request(createApp(), "GET", "/api/public/protected", {
+            const reply = await request(await createApp(), "GET", "/api/public/protected", {
                 authorization: "Bearer nope",
             })
 
@@ -176,7 +198,7 @@ describe("05 — middleware & guards", () => {
         })
 
         it("accepte le jeton de démonstration et normalise les espaces", async () => {
-            const app = createApp()
+            const app = await createApp()
 
             const exact = await request(app, "GET", "/api/public/protected", {
                 authorization: "Bearer demo",
@@ -194,7 +216,7 @@ describe("05 — middleware & guards", () => {
         })
 
         it("applique un middleware de méthode à une seule route", async () => {
-            const app = createApp()
+            const app = await createApp()
 
             // `/public` stays open, even with a bogus Authorization header.
             const open = await request(app, "GET", "/api/public", {
@@ -217,7 +239,7 @@ describe("05 — middleware & guards", () => {
 
     describe("guards", () => {
         it("réserve le dashboard aux administrateurs", async () => {
-            const app = createApp()
+            const app = await createApp()
 
             const member = await request(app, "GET", "/api/admin/dashboard", {
                 authorization: "Bearer demo",
@@ -238,7 +260,7 @@ describe("05 — middleware & guards", () => {
         })
 
         it("traite x-user-role comme une liste blanche stricte", async () => {
-            const app = createApp()
+            const app = await createApp()
 
             for (const headerValue of ["Admin", "ADMIN", "administrator", ""]) {
                 const reply = await request(app, "GET", "/api/admin/profile", {
@@ -257,7 +279,7 @@ describe("05 — middleware & guards", () => {
         })
 
         it("exécute le middleware d'authentification avant le guard", async () => {
-            const app = createApp()
+            const app = await createApp()
 
             // A forged role does not bypass authentication.
             const anonymous = await request(app, "GET", "/api/admin/dashboard", {

@@ -35,10 +35,10 @@ Le serveur écoute sur **http://localhost:5715** avec le préfixe `/api`.
 
 ### En-têtes d'observabilité
 
-`requestContext` (enregistré avec `app.use`) mesure la requête et résout un
-identifiant avant de passer la main à `next()`. Un `try/finally` écrit les deux
-en-têtes **quel que soit le résultat** : succès, `401`, `403`, `404` ou `405` du
-framework.
+`requestContext` (monté par le bridge local `source/artifacts.bridge.ts`) mesure
+la requête et résout un identifiant avant de passer la main à `next()`. Un
+`try/finally` écrit les deux en-têtes **quel que soit le résultat** : succès,
+`401`, `403`, `404` ou `405` du framework.
 
 | En-tête | Valeur |
 | --- | --- |
@@ -151,11 +151,12 @@ curl -i -H 'x-user-role: admin' http://localhost:5715/api/admin/dashboard
 ## Ce que montre l'exemple
 
 - `source/main.ts` — bootstrap : `Application` depuis `raiton.config.ts`
-  (port `5715`, préfixe `/api`), `registerGlobalMiddleware(app)`, puis le
-  plugin OpenAPI hors production.
-- `source/middleware/index.ts` — racine de composition :
-  `registerGlobalMiddleware` est partagé entre `main.ts` et les tests, donc les
-  deux exécutent la même pile de middlewares.
+  (port `5715`, préfixe `/api`), puis le plugin OpenAPI hors production. Aucun
+  middleware n'est enregistré à la main.
+- `source/artifacts.bridge.ts` — bridge local : le descripteur
+  `{middleware: requestContext}` ajoute le middleware global. `raiton.config.ts`
+  pointe `artifacts.bridge` vers ce fichier ; les tests montent le même bridge
+  via `BridgeLoader`.
 - `source/middleware/request-context.middleware.ts` — middleware global :
   réutilise `context.state.requestId` quand le framework en a déjà résolu un,
   chronomètre la requête et écrit `x-request-id` / `x-response-time` dans un
@@ -177,9 +178,9 @@ curl -i -H 'x-user-role: admin' http://localhost:5715/api/admin/dashboard
 
 ### Middleware global, de classe, de méthode
 
-`app.use` s'exécute sur chaque requête. `@Middleware` sur un contrôleur
-s'applique à toutes ses routes ; sur une méthode, à cette route seule.
-`demoAuth` est utilisé des deux manières sans duplication.
+Le middleware `requestContext` monté par le bridge s'exécute sur chaque requête.
+`@Middleware` sur un contrôleur s'applique à toutes ses routes ; sur une méthode,
+à cette route seule. `demoAuth` est utilisé des deux manières sans duplication.
 
 ### `context.state`
 
@@ -213,6 +214,9 @@ bun run test
 
 La suite est volontairement granulaire :
 
+- **Bridge** — `createApp()` synchronise `raiton.config.ts`, charge
+  `source/artifacts.bridge.ts`, monte les hooks, compile les contrôleurs puis
+  monte le bridge, exactement comme le runtime.
 - **Contexte de requête** — payload exact, formes des en-têtes, réutilisation
   d'un id client valide (simple et complexe), ids invalides ou trop longs
   remplacés, ids uniques par requête, en-têtes présents sur `401`, `403`, `404`

@@ -2,7 +2,6 @@ import "reflect-metadata"
 import {Application, RaitonConfig} from "raiton/core"
 import {openApiPlugin, RuntimeType} from "raiton/framework"
 import type {ThreadInterface} from "raiton/types"
-import {registerGlobalMiddleware} from "./middleware/index.ts"
 
 export default async (thread: ThreadInterface) => {
     const project = RaitonConfig.toObject()
@@ -13,7 +12,8 @@ export default async (thread: ThreadInterface) => {
         pathname: project.pathname,
     })
 
-    registerGlobalMiddleware(app)
+    // Aucun `app.use` manuel : le middleware global `requestContext` est
+    // déclaré dans `source/artifacts.bridge.ts` et monté par le thread.
 
     if (process.env.NODE_ENV !== "production") {
         app.register(openApiPlugin({

@@ -9,6 +9,8 @@ export default defineConfigSync({
     pathname: "/",
     artifacts: {
         types: ["controller", "service", "repository", "dto", "mcp"],
+        // Global middleware lives in `source/artifacts.bridge.ts`.
+        bridge: "./artifacts.bridge.ts",
     },
     observability: {
         mode: "off",
