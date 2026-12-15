@@ -11,7 +11,7 @@ application réelle : routing HTTP, injection de dépendances, contrats,
 middlewares, authentification, puis les modules avancés (events, queues,
 sockets, GraphQL, MCP, IA, vault, agents, hooks…).
 
-- Framework : [`raiton`](https://www.npmjs.com/package/raiton) `6.21.2-beta.46`
+- Framework : [`raiton`](https://www.npmjs.com/package/raiton) `6.22.0-beta.48`
 - Runtime : **Bun** (`>= 1.4`)
 - Bolts utilisés : `raiton-bolts` — `@raiton/auth` (`07-auth-module`),
   `@raiton/ai` (`16-ai`), `@raiton/agents` (`25-agents-module`),
@@ -103,7 +103,7 @@ bun run catalog -- --json
 | [`28-vault-runtime`](./examples/28-vault-runtime) | Vault du framework : enveloppe, champs chiffrés et crypto-shredding | `VaultRuntime`, `@Encrypted`, `encryptEntity`, `rotate`, `shred` | 5728 | prêt |
 | [`29-kits`](./examples/29-kits) | Kits métier du framework : capacités, ressources et scaffold | `@Kit`, `defineKit`, `installKit`, `scaffoldKit` | 5729 | prêt |
 | [`30-hooks`](./examples/30-hooks) | Hooks de cycle de vie et hooks d'objets observables | `@Hookable`, `@HookFor`, `@Before`, `@Around`, `@After`, `@OnError` | 5730 | prêt |
-| [`31-studio`](./examples/31-studio) | Console de développement pilotée par les contrats : capacités, santé, événements et CLI | `@raiton/studio`, `StudioPlugin`, `package.json#raiton.artifacts`, `StudioKernel`, `StudioRuntime`, `StudioCliService` | 5731 | prêt |
+| [`31-studio`](./examples/31-studio) | Console complète pilotée par les contrats, préchargée pour les douze capacités : SPA/API embarquées, tenants, écritures gardées, seeds, hub et cartes d'architecture | `@raiton/studio`, `StudioWorkspacePlugin`, `createStudioFetchHandler`, `package.json#raiton.artifacts`, REST, GraphQL, MCP | 5731 | prêt |
 | [`32-artifact-bridge`](./examples/32-artifact-bridge) | Artifact Bridge local et de package : artefacts hors convention, middleware, hooks et découverte des Bolts | `defineArtifactBridge`, `BridgeLoader`, `raiton.artifacts`, `{middleware}`, `{hook}`, `{artifactHook}`, `{plugin}` | 5734 | prêt |
 
 > Les exemples `16-ai` à `25-agents-module` intègrent les Bolts publiés
@@ -112,7 +112,8 @@ bun run catalog -- --json
 > exemples `26-modules` à `30-hooks` couvrent les runtimes du framework
 > (`modules`, `agents`, `vault`, `kits`, `hooks`), sans dépendance à un Bolt.
 > `31-studio` intègre la console publiée `@raiton/studio`, découverte via
-> `package.json#raiton.artifacts` sans `app.register` manuel.
+> `package.json#raiton.artifacts` sans `app.register` manuel, et monte un
+> workspace préchargé qui sert la SPA et l'API complètes sous `/studio`.
 > `32-artifact-bridge` monte un Bolt via `package.json#raiton.artifacts` et
 > ajoute un `source/artifacts.bridge.ts` local pour les artefacts hors
 > convention. Le même mécanisme remplace l'`app.use` manuel de
@@ -261,7 +262,7 @@ Les 29 exemples du catalogue sont couverts :
 - `28-vault-runtime` : enveloppe, champs chiffrés, signature et crypto-shredding ;
 - `29-kits` : kits métier, ressources, conformité et scaffold ;
 - `30-hooks` : hooks de cycle de vie et hooks d'objets observables ;
-- `31-studio` : console de développement pilotée par les capacités, événements d'audit et CLI.
+- `31-studio` : console complète pilotée par les capacités avec workspace préchargé, SPA/API embarquées, tenants, écritures de base de données gardées, seeds, hub et cartes d'architecture.
 
 Les prochaines contributions peuvent ajouter des exemples ciblés (cache/ETag,
 observabilité, CSRF, HTTPS, SSE, fédération, ORM) sans modifier la structure du
