@@ -5,7 +5,7 @@
 Scheduled jobs and named tasks: cron, interval, timeout, in-memory queue, HTTP
 producer, `consume` worker and hot control.
 
-- Framework: `raiton` `6.21.2-beta.46`
+- Framework: `raiton` `6.22.0-beta.48`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5720`, global prefix `/api`
 

@@ -7,7 +7,7 @@ ICU, chaîne de fallback réelle, négociation `Accept-Language`, surcharges par
 tenant, formatage localisé des valeurs et publication de catalogues.
 
 - Module : `@raiton/i18n` `0.0.1`
-- Framework : `raiton` `6.21.2-beta.46`
+- Framework : `raiton` `6.22.0-beta.48`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5743`, préfixe global `/api`
 

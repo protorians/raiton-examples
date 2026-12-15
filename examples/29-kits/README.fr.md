@@ -6,7 +6,7 @@ Kits Raiton : assemblage vertical de modules génériques, plus ses capacités,
 ressources, conformité, installation et scaffold. L'exemple expose le registre
 de kits en HTTP et traduit chaque échec de kit en code de statut stable.
 
-- Framework : `raiton` `6.21.2-beta.46`
+- Framework : `raiton` `6.22.0-beta.48`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5729`, préfixe global `/api`
 

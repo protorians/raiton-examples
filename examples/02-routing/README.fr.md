@@ -6,7 +6,7 @@ Tour d'horizon du routeur Raiton : paramètres d'URL, query string, corps de
 requête, verbes HTTP, codes de statut, priorité des routes statiques et routes
 manuelles.
 
-- Framework : `raiton` `6.21.2-beta.46`
+- Framework : `raiton` `6.22.0-beta.48`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5712`, préfixe global `/api`
 

@@ -9,7 +9,7 @@ multi-tenant organisations and RBAC, mounted through the Raiton package bridge.
 > `@raiton/*` module. No local path (`file:`, `link:`, `workspace:`) is used.
 > See [`AGENTS.md`](../../../AGENTS.md).
 
-- Framework: `raiton` `6.21.2-beta.46`
+- Framework: `raiton` `6.22.0-beta.48`
 - Module: `@raiton/auth` `^0.1.0`, in-memory adapter
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5717`, global prefix `/api`

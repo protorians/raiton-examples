@@ -6,7 +6,7 @@ Files de jobs avec processors décorés, workers, retries, événements de worke
 routes d'exploitation. Le backend par défaut est **mémoire** : aucun Redis n'est
 requis.
 
-- Framework : `raiton` `6.21.2-beta.46`
+- Framework : `raiton` `6.22.0-beta.48`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5724`, préfixe global `/api`
 

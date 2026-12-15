@@ -5,7 +5,7 @@
 Runtime événementiel : contrat versionné, validation, subscriber, événement
 dérivé, idempotence et projection de lecture exposée en HTTP.
 
-- Framework : `raiton` `6.21.2-beta.46`
+- Framework : `raiton` `6.22.0-beta.48`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5719`, préfixe global `/api`
 

@@ -5,7 +5,7 @@
 Plugins décorés, hooks de cycle de vie de la requête, middleware global, routes
 propres aux plugins et composition de scopes avec un sous-plugin.
 
-- Framework : `raiton` `6.21.2-beta.46`
+- Framework : `raiton` `6.22.0-beta.48`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5721`, préfixe global `/api`
 

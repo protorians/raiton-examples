@@ -10,7 +10,7 @@ un registre de tokens. Tout est exposé en HTTP et vérifié hors ligne.
 Pour le module `@raiton/agents` (sessions, persistance, pont MCP), voir
 [`25-agents-module`](../25-agents-module).
 
-- Framework : `raiton` `6.21.2-beta.46`
+- Framework : `raiton` `6.22.0-beta.48`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5727`, préfixe global `/api`
 - Aucune clé d'API, aucun appel sortant : le provider `demo` répond en process.

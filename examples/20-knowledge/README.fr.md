@@ -7,7 +7,7 @@ ingestion, retrieval hybride sur un corpus contrôlé par ACL, citations, filtre
 de classification et rapport de fraîcheur par source.
 
 - Module : `@raiton/knowledge` `0.0.1`
-- Framework : `raiton` `6.21.2-beta.46`
+- Framework : `raiton` `6.22.0-beta.48`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5744`, préfixe global `/api`
 

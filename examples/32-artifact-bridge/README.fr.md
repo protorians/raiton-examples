@@ -18,7 +18,7 @@ Le bridge reste optionnel : les fichiers conventionnels (`*.controller.ts`,
 allowlist explicite pour tout le reste.
 
 - Package : `@raiton/i18n` `^0.1.0-beta.1`
-- Framework : `raiton` `6.21.2-beta.46`
+- Framework : `raiton` `6.22.0-beta.48`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5734`, préfixe global `/api`
 

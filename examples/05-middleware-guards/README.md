@@ -6,7 +6,7 @@ Intercept requests, share state through `context.state`, protect a whole
 controller with a middleware and a single route with a named guard — while
 keeping observability headers on every response, including failures.
 
-- Framework: `raiton` `6.21.2-beta.46`
+- Framework: `raiton` `6.22.0-beta.48`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5715`, global prefix `/api`
 

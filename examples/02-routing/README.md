@@ -5,7 +5,7 @@
 A tour of the Raiton router: URL parameters, query strings, request bodies, HTTP
 verbs, status codes, static-versus-dynamic precedence, and manual routes.
 
-- Framework: `raiton` `6.21.2-beta.46`
+- Framework: `raiton` `6.22.0-beta.48`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5712`, global prefix `/api`
 
