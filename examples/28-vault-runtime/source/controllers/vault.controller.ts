@@ -43,7 +43,10 @@ interface RotateInput {
  *
  * - `VAULT_INVALID_ENVELOPE` → `400` : l'enveloppe n'est pas au format v1/AES-GCM.
  * - `VAULT_KEY_NOT_FOUND` → `404` : la clé ou la version demandée n'existe pas.
- * - `VAULT_KEY_REVOKED` → `410` : la matière a été détruite (crypto-shredding).
+ * - `VAULT_KEY_REVOKED` → `410` : la version de clé a été révoquée.
+ * - `VAULT_KEY_DESTROYED` → `410` : la matière a été détruite (crypto-shredding).
+ * - `VAULT_KEY_USAGE_MISMATCH` → `422` : la clé n'est pas une clé AES-GCM.
+ * - `VAULT_INVALID_KEY_MATERIAL` → `422` : la matière de clé est invalide.
  * - `VAULT_DECRYPT_FAILED` → `422` : AAD erroné ou ciphertext altéré.
  * - `VAULT_DISABLED` → `503` : le coffre n'est pas configuré dans ce processus.
  */
@@ -51,6 +54,9 @@ const VAULT_ERROR_STATUS: Record<VaultError["code"], HttpStatus> = {
     VAULT_INVALID_ENVELOPE: HttpStatus.BAD_REQUEST,
     VAULT_KEY_NOT_FOUND: HttpStatus.NOT_FOUND,
     VAULT_KEY_REVOKED: HttpStatus.GONE,
+    VAULT_KEY_DESTROYED: HttpStatus.GONE,
+    VAULT_KEY_USAGE_MISMATCH: HttpStatus.UNPROCESSABLE_ENTITY,
+    VAULT_INVALID_KEY_MATERIAL: HttpStatus.UNPROCESSABLE_ENTITY,
     VAULT_DECRYPT_FAILED: HttpStatus.UNPROCESSABLE_ENTITY,
     VAULT_DISABLED: HttpStatus.SERVICE_UNAVAILABLE,
 }

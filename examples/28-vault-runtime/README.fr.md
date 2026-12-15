@@ -10,7 +10,7 @@ crypto-shredding et traduction HTTP de chaque code `VaultError`.
 Pour le module `@raiton/vault` (stockage de secrets, routes d'administration,
 politiques), voir [`24-vault-module`](../24-vault-module).
 
-- Framework : `raiton` `6.21.2-beta.46`
+- Framework : `raiton` `6.22.0-beta.48`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5728`, préfixe global `/api`
 - Provider : `local` (provider de clés en mémoire, développement et tests
@@ -64,7 +64,7 @@ différent de `local`.
 | `POST /api/vault/open` `{"envelope":{"v":2,…}}` | `400` | `VAULT_INVALID_ENVELOPE` | Seuls `v: 1` + `aes-256-gcm` sont acceptés |
 | `POST /api/vault/open` AAD erroné | `422` | `VAULT_DECRYPT_FAILED` | Un AAD explicite remplace celui de l'enveloppe |
 | `POST /api/vault/open` `keyId` / `keyVersion` inconnu | `404` | `VAULT_KEY_NOT_FOUND` | `Key "<id>" version <n> was not found` |
-| `POST /api/vault/open` après `shred()` | `410` | `VAULT_KEY_REVOKED` | Le crypto-shredding est définitif |
+| `POST /api/vault/open` après `shred()` | `410` | `VAULT_KEY_DESTROYED` | Le crypto-shredding est définitif |
 | `POST /api/vault/sign` `{"payload":"contrat"}` | `200` | `{"signature":"<base64url>"}` | Déterministe pour la version de clé courante |
 | `POST /api/vault/verify` paire correcte | `200` | `{"valid":true}` | Comparaison avec contrôle de longueur puis `timingSafeEqual` |
 | `POST /api/vault/verify` signature erronée ou vide | `200` | `{"valid":false}` | Une signature refusée n'est pas une erreur |
@@ -106,7 +106,10 @@ paresseusement.
 | `VALIDATION_ERROR` | `400` | Gardes de `VaultController` | `envelope`/`keyId` manquant, `plaintext`/`aad` non chaîne |
 | `VAULT_INVALID_ENVELOPE` | `400` | `Vault.decrypt()` | `v !== 1`, algorithme incorrect ou enveloppe `null` |
 | `VAULT_KEY_NOT_FOUND` | `404` | `Vault.resolveKey()` / `Vault.decrypt()` / `rotate()` | Identifiant ou version inconnu, rotation d'une clé absente |
-| `VAULT_KEY_REVOKED` | `410` | `LocalKeyProvider.getKey()` / `unwrap()` | Version révoquée ou matière détruite |
+| `VAULT_KEY_REVOKED` | `410` | `LocalKeyProvider.getKey()` | Version de clé révoquée |
+| `VAULT_KEY_DESTROYED` | `410` | `LocalKeyProvider.getKey()` / `unwrap()` | Matière de clé détruite (crypto-shredding) |
+| `VAULT_KEY_USAGE_MISMATCH` | `422` | `Vault.decrypt()` | La clé n'est pas une clé AES-GCM |
+| `VAULT_INVALID_KEY_MATERIAL` | `422` | `LocalKeyProvider` | Matière de clé invalide pour l'opération demandée |
 | `VAULT_DECRYPT_FAILED` | `422` | `Vault.decrypt()` | AAD différent ou ciphertext/tag altéré |
 | `VAULT_DISABLED` | `503` | Provider enregistré mais désactivé | Le coffre n'est pas configuré dans ce process |
 | `METHOD_NOT_ALLOWED` | `405` | Routeur | Verbe incorrect ; `allowed` liste les verbes supportés |
@@ -230,7 +233,7 @@ version 2 `active`. Conséquences vérifiées par la suite :
 ### Crypto-shredding
 
 `shred(keyId)` révoque toutes les versions de la clé et détruit la matière
-emballée. Le déchiffrement échoue alors avec `VAULT_KEY_REVOKED` (`410`).
+emballée. Le déchiffrement échoue alors avec `VAULT_KEY_DESTROYED` (`410`).
 `shred()` est idempotent (`true` au second appel), renvoie `false` pour une clé
 inconnue, et laisse `health()` à `degraded` car aucune version active ne
 subsiste. Un `encrypt()` ultérieur crée la version suivante, mais les enveloppes
@@ -300,7 +303,7 @@ bun raiton routes
 | `422 VAULT_DECRYPT_FAILED` sur une enveloppe intacte | Un `aad` explicite diffère de celui du scellement |
 | `400 VAULT_INVALID_ENVELOPE` | L'enveloppe a été modifiée (`v`, `algorithm`) ou n'est pas un objet |
 | `404 VAULT_KEY_NOT_FOUND` | `keyId`/`keyVersion` inconnu, ou `rotate()` sur une clé jamais créée |
-| `410 VAULT_KEY_REVOKED` | `shred()` est passé ; la matière a disparu par conception |
+| `410 VAULT_KEY_DESTROYED` | `shred()` est passé ; la matière a disparu par conception |
 | `health` bloqué sur `degraded` | Aucune clé active : scellez quelque chose, ou tournez après un shred |
 | Une signature ne se vérifie plus | La clé a été tournée ; le HMAC est lié à la version |
 | Erreur de métadonnée au déchiffrement de compte | Un objet JSON brut a été passé au lieu d'un `Account` reconstruit |

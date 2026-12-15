@@ -10,7 +10,7 @@ translation of every `VaultError` code.
 For the `@raiton/vault` module (secret storage, HTTP management, policies), see
 [`24-vault-module`](../24-vault-module).
 
-- Framework: `raiton` `6.21.2-beta.46`
+- Framework: `raiton` `6.22.0-beta.48`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5728`, global prefix `/api`
 - Provider: `local` (in-memory key provider, development and tests only)
@@ -62,7 +62,7 @@ and keep `vault.provider` off `local`.
 | `POST /api/vault/open` `{"envelope":{"v":2,…}}` | `400` | `VAULT_INVALID_ENVELOPE` | Only `v: 1` + `aes-256-gcm` are accepted |
 | `POST /api/vault/open` wrong `aad` | `422` | `VAULT_DECRYPT_FAILED` | Explicit AAD overrides the envelope's |
 | `POST /api/vault/open` unknown `keyId` / `keyVersion` | `404` | `VAULT_KEY_NOT_FOUND` | `Key "<id>" version <n> was not found` |
-| `POST /api/vault/open` after `shred()` | `410` | `VAULT_KEY_REVOKED` | Crypto-shredding is terminal |
+| `POST /api/vault/open` after `shred()` | `410` | `VAULT_KEY_DESTROYED` | Crypto-shredding is terminal |
 | `POST /api/vault/sign` `{"payload":"contrat"}` | `200` | `{"signature":"<base64url>"}` | Deterministic for the current key version |
 | `POST /api/vault/verify` matching pair | `200` | `{"valid":true}` | Comparison is length-checked + `timingSafeEqual` |
 | `POST /api/vault/verify` mismatched / empty signature | `200` | `{"valid":false}` | A rejected signature is not an error |
@@ -103,7 +103,10 @@ instead; both names denote the same lazily created version 1.
 | `VALIDATION_ERROR` | `400` | `VaultController` guards | Missing `envelope`/`keyId`, non-string `plaintext`/`aad` |
 | `VAULT_INVALID_ENVELOPE` | `400` | `Vault.decrypt()` | `v !== 1`, wrong algorithm, or `null` envelope |
 | `VAULT_KEY_NOT_FOUND` | `404` | `Vault.resolveKey()` / `Vault.decrypt()` / `rotate()` | Unknown key id, unknown version, rotation of a missing key |
-| `VAULT_KEY_REVOKED` | `410` | `LocalKeyProvider.getKey()` / `unwrap()` | Version revoked or material shredded |
+| `VAULT_KEY_REVOKED` | `410` | `LocalKeyProvider.getKey()` | Key version revoked |
+| `VAULT_KEY_DESTROYED` | `410` | `LocalKeyProvider.getKey()` / `unwrap()` | Key material destroyed (crypto-shredding) |
+| `VAULT_KEY_USAGE_MISMATCH` | `422` | `Vault.decrypt()` | Key is not an AES-GCM key |
+| `VAULT_INVALID_KEY_MATERIAL` | `422` | `LocalKeyProvider` | Invalid key material for the requested operation |
 | `VAULT_DECRYPT_FAILED` | `422` | `Vault.decrypt()` | AAD mismatch or tampered ciphertext/tag |
 | `VAULT_DISABLED` | `503` | Registered but disabled provider | The vault is not configured in this process |
 | `METHOD_NOT_ALLOWED` | `405` | Router | Wrong verb; `allowed` lists the supported ones |
@@ -226,7 +229,7 @@ version 2 `active`. Consequences asserted by the suite:
 ### Crypto-shredding
 
 `shred(keyId)` revokes every version of the key and destroys the wrapped key
-material. Decryption then fails with `VAULT_KEY_REVOKED` (`410`). `shred()` is
+material. Decryption then fails with `VAULT_KEY_DESTROYED` (`410`). `shred()` is
 idempotent (`true` on repeat), returns `false` for an unknown key, and leaves
 `health()` at `degraded` because no active version remains. A subsequent
 `encrypt()` creates the next version, but the shredded envelopes stay unreadable
@@ -294,7 +297,7 @@ bun raiton routes
 | `422 VAULT_DECRYPT_FAILED` on an untouched envelope | An explicit `aad` differs from the one used at seal time |
 | `400 VAULT_INVALID_ENVELOPE` | The envelope was edited (`v`, `algorithm`) or is not an object |
 | `404 VAULT_KEY_NOT_FOUND` | `keyId`/`keyVersion` unknown, or `rotate()` on a key that was never created |
-| `410 VAULT_KEY_REVOKED` | `shred()` ran; the material is gone by design |
+| `410 VAULT_KEY_DESTROYED` | `shred()` ran; the material is gone by design |
 | `health` stuck on `degraded` | No active key: seal something, or rotate after a shred |
 | Signature stops verifying | The key was rotated; HMAC is bound to the key version |
 | Account metadata error on decrypt | A raw JSON object was passed instead of a rebuilt `Account` |

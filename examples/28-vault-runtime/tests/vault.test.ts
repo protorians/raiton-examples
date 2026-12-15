@@ -214,7 +214,7 @@ describe("28 — vault runtime (framework)", () => {
             expect(await harness.vault.shred("missing")).toBe(false)
             expect(await harness.vault.shred("default")).toBe(true)
             await expect(harness.vault.decryptText(envelope)).rejects.toMatchObject({
-                code: "VAULT_KEY_REVOKED",
+                code: "VAULT_KEY_DESTROYED",
             })
 
             // Idempotent : la révocation répétée reste un succès.
@@ -231,7 +231,7 @@ describe("28 — vault runtime (framework)", () => {
             expect(revived.keyVersion).toBe(2)
             expect(await harness.vault.decryptText(revived)).toBe("nouveau")
             await expect(harness.vault.decryptText(envelope)).rejects.toMatchObject({
-                code: "VAULT_KEY_REVOKED",
+                code: "VAULT_KEY_DESTROYED",
             })
         })
 
@@ -421,7 +421,7 @@ describe("28 — vault runtime (framework)", () => {
             expect(shredded.statusCode).toBe(410)
             expect(shredded.body).toMatchObject({
                 error: true,
-                code: "VAULT_KEY_REVOKED",
+                code: "VAULT_KEY_DESTROYED",
                 statusCode: 410,
             })
         })
