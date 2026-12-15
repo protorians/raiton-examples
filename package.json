@@ -1,6 +1,6 @@
 {
   "name": "@raiton/examples",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Catalogue d'exemples d'intégration du framework Raiton.",
@@ -11,98 +11,68 @@
     "catalog": "bun run scripts/catalog.ts",
     "test": "bun run scripts/test.ts",
     "typecheck": "bun run scripts/typecheck.ts",
-
     "dev:hello": "bun --cwd=examples/01-hello-world run dev",
     "test:hello": "bun --cwd=examples/01-hello-world run test",
-
     "dev:routing": "bun --cwd=examples/02-routing run dev",
     "test:routing": "bun --cwd=examples/02-routing run test",
-
     "dev:di": "bun --cwd=examples/03-dependency-injection run dev",
     "test:di": "bun --cwd=examples/03-dependency-injection run test",
-
     "dev:contracts": "bun --cwd=examples/04-validation-contracts run dev",
     "test:contracts": "bun --cwd=examples/04-validation-contracts run test",
-
     "dev:middleware": "bun --cwd=examples/05-middleware-guards run dev",
     "test:middleware": "bun --cwd=examples/05-middleware-guards run test",
-
     "dev:auth": "bun --cwd=examples/06-auth-jwt run dev",
     "test:auth": "bun --cwd=examples/06-auth-jwt run test",
-
     "dev:auth-module": "bun --cwd=examples/07-auth-module run dev",
     "test:auth-module": "bun --cwd=examples/07-auth-module run test",
     "cli:auth-module": "bun --cwd=examples/07-auth-module run auth",
-
     "dev:websockets": "bun --cwd=examples/08-websockets run dev",
     "test:websockets": "bun --cwd=examples/08-websockets run test",
-
     "dev:events": "bun --cwd=examples/09-events run dev",
     "test:events": "bun --cwd=examples/09-events run test",
-
     "dev:scheduler": "bun --cwd=examples/10-scheduler run dev",
     "test:scheduler": "bun --cwd=examples/10-scheduler run test",
-
     "dev:plugins": "bun --cwd=examples/11-plugins run dev",
     "test:plugins": "bun --cwd=examples/11-plugins run test",
-
     "dev:mcp": "bun --cwd=examples/12-mcp run dev",
     "test:mcp": "bun --cwd=examples/12-mcp run test",
-
     "dev:graphql": "bun --cwd=examples/13-graphql run dev",
     "test:graphql": "bun --cwd=examples/13-graphql run test",
-
     "dev:queues": "bun --cwd=examples/14-queues run dev",
     "test:queues": "bun --cwd=examples/14-queues run test",
-
     "dev:cqrs": "bun --cwd=examples/15-cqrs run dev",
     "test:cqrs": "bun --cwd=examples/15-cqrs run test",
-
     "dev:modules": "bun --cwd=examples/26-modules run dev",
     "test:modules": "bun --cwd=examples/26-modules run test",
-
     "dev:agent-runtime": "bun --cwd=examples/27-agent-runtime run dev",
     "test:agent-runtime": "bun --cwd=examples/27-agent-runtime run test",
-
     "dev:vault-runtime": "bun --cwd=examples/28-vault-runtime run dev",
     "test:vault-runtime": "bun --cwd=examples/28-vault-runtime run test",
-
     "dev:kits": "bun --cwd=examples/29-kits run dev",
     "test:kits": "bun --cwd=examples/29-kits run test",
-
     "dev:hooks": "bun --cwd=examples/30-hooks run dev",
     "test:hooks": "bun --cwd=examples/30-hooks run test",
-
     "dev:studio": "bun --cwd=examples/31-studio run dev",
     "test:studio": "bun --cwd=examples/31-studio run test",
     "cli:studio": "bun --cwd=examples/31-studio run studio",
     "studio:doctor": "bun --cwd=examples/31-studio run studio:doctor",
     "studio:serve": "bun --cwd=examples/31-studio run studio:serve",
-
     "dev:artifact-bridge": "bun --cwd=examples/32-artifact-bridge run dev",
     "test:artifact-bridge": "bun --cwd=examples/32-artifact-bridge run test",
-
     "dev:ai": "bun --cwd=examples/16-ai run dev",
     "test:ai": "bun --cwd=examples/16-ai run test",
-
     "dev:compliance": "bun --cwd=examples/18-compliance run dev",
     "test:compliance": "bun --cwd=examples/18-compliance run test",
-
     "dev:i18n": "bun --cwd=examples/19-i18n run dev",
     "test:i18n": "bun --cwd=examples/19-i18n run test",
-
     "dev:knowledge": "bun --cwd=examples/20-knowledge run dev",
     "test:knowledge": "bun --cwd=examples/20-knowledge run test",
-
     "dev:notify": "bun --cwd=examples/21-notify run dev",
     "test:notify": "bun --cwd=examples/21-notify run test",
-
     "dev:storage": "bun --cwd=examples/22-storage run dev",
     "test:storage": "bun --cwd=examples/22-storage run test",
-
     "dev:vault-module": "bun --cwd=examples/24-vault-module run dev",
     "test:vault-module": "bun --cwd=examples/24-vault-module run test",
-
     "dev:agents-module": "bun --cwd=examples/25-agents-module run dev",
     "test:agents-module": "bun --cwd=examples/25-agents-module run test"
   },
