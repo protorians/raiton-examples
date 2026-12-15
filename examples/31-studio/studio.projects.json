@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "acme-production",
+      "name": "Acme production",
+      "url": "https://acme.raiton.example/studio",
+      "environment": "production",
+      "tokenEnv": "STUDIO_ACME_TOKEN",
+      "tags": ["production", "commerce"]
+    },
+    {
+      "id": "globex-staging",
+      "name": "Globex staging",
+      "url": "https://staging.globex.raiton.example/studio",
+      "environment": "staging",
+      "tokenEnv": "STUDIO_GLOBEX_TOKEN",
+      "tags": ["staging", "commerce"]
+    },
+    {
+      "id": "initech-sandbox",
+      "name": "Initech sandbox",
+      "url": "https://sandbox.initech.raiton.example/studio",
+      "environment": "sandbox",
+      "tags": ["sandbox", "experimental"]
+    },
+    {
+      "id": "local-demo",
+      "name": "Local demo",
+      "url": "http://127.0.0.1:5731/studio",
+      "environment": "development",
+      "tags": ["local", "demo"]
+    }
+  ]
+}

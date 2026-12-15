@@ -9,14 +9,19 @@
     "build": "bun raiton build",
     "start": "bun raiton start",
     "test": "bun test",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "studio": "bun raiton studio",
     "studio:doctor": "bun raiton studio doctor",
-    "studio:serve": "bun raiton studio serve --port 5732"
+    "studio:serve": "bun source/studio/serve.ts",
+    "studio:cli": "bun raiton studio serve --port 5732",
+    "studio:seed": "bun raiton studio seed --pack commerce-demo --dry-run --confirm",
+    "studio:map": "bun raiton studio map --format json --out .raiton/architecture-map.json",
+    "studio:hub": "bun raiton studio hub --json"
   },
   "dependencies": {
     "@protorians/core": "^0.6.13",
-    "@raiton/studio": "^0.1.0",
-    "raiton": "6.21.2-beta.46",
+    "@raiton/studio": "^0.5.0",
+    "raiton": "6.22.0-beta.48",
     "reflect-metadata": "^0.2.2"
   },
   "devDependencies": {

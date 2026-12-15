@@ -16,6 +16,10 @@ export default async (thread: ThreadInterface) => {
     // `raiton.artifacts` dans son package.json. Le bridge de package découvre
     // StudioPlugin (idempotent) et le thread le monte avant l'ouverture du
     // serveur. `packageAllowlist` limite la découverte à ce Bolt.
+    //
+    // En parallèle, le scan local découvre `source/studio/studio-workspace.plugin.ts`
+    // (`*.plugin.ts`) : ce plugin monte le workspace préchargé (SPA + API
+    // complètes sous `/studio`) et réinstalle son kernel sur `onStart`.
 
     if (process.env.NODE_ENV !== "production") {
         app.register(openApiPlugin({

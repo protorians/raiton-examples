@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "packs": [
+    {
+      "id": "commerce-demo",
+      "version": "2026.1.0",
+      "environments": ["development", "test"],
+      "requires": ["commerce.orders", "commerce.customers", "commerce.products"],
+      "checksum": "sha256-commerce-demo-2026.1.0",
+      "records": [
+        {"resource": "commerce.orders", "id": "seed_order_0001", "tenantId": "acme", "status": "paid", "total": 349.9},
+        {"resource": "commerce.orders", "id": "seed_order_0002", "tenantId": "globex", "status": "pending", "total": 89.5},
+        {"resource": "commerce.customers", "id": "seed_customer_0001", "tenantId": "acme", "plan": "growth"},
+        {"resource": "commerce.products", "id": "seed_product_0001", "tenantId": "acme", "sku": "SEED-SKU-0001"}
+      ]
+    },
+    {
+      "id": "support-demo",
+      "version": "2026.1.0",
+      "environments": ["development", "test"],
+      "requires": ["support.tickets"],
+      "checksum": "sha256-support-demo-2026.1.0",
+      "records": [
+        {"resource": "support.tickets", "id": "seed_ticket_1", "tenantId": "acme", "priority": "urgent"},
+        {"resource": "support.tickets", "id": "seed_ticket_2", "tenantId": "globex", "priority": "normal"},
+        {"resource": "support.tickets", "id": "seed_ticket_3", "tenantId": "acme", "priority": "normal"}
+      ]
+    },
+    {
+      "id": "analytics-demo",
+      "version": "2026.1.0",
+      "environments": ["development"],
+      "requires": ["observability.audit_logs"],
+      "checksum": "sha256-analytics-demo-2026.1.0",
+      "records": [
+        {"resource": "observability.audit_logs", "id": "seed_log_1", "tenantId": "acme"},
+        {"resource": "observability.audit_logs", "id": "seed_log_2", "tenantId": "globex"},
+        {"resource": "observability.audit_logs", "id": "seed_log_3", "tenantId": "acme"},
+        {"resource": "observability.audit_logs", "id": "seed_log_4", "tenantId": "globex"},
+        {"resource": "observability.audit_logs", "id": "seed_log_5", "tenantId": "acme"}
+      ]
+    },
+    {
+      "id": "production-baseline",
+      "version": "2026.1.0",
+      "environments": ["production"],
+      "requires": ["commerce.orders"],
+      "checksum": "sha256-production-baseline-2026.1.0",
+      "records": [
+        {"resource": "commerce.orders", "id": "production_order_0001", "tenantId": "acme", "status": "paid"}
+      ]
+    }
+  ]
+}

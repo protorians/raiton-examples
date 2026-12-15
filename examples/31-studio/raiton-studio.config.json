@@ -4,20 +4,21 @@
     "enabled": true,
     "basePath": "/studio",
     "auth": {
-      "mode": "bearer"
+      "mode": "loopback"
     },
     "capabilities": {
       "crud": true,
       "dataExplorer": true,
       "inspectors": true,
       "playground": true,
-      "agentConsole": false,
+      "agentConsole": true,
       "seeds": true,
-      "pipelines": false,
-      "debugTools": false,
-      "observability": false,
-      "database": false,
-      "hub": false
+      "pipelines": true,
+      "debugTools": true,
+      "observability": true,
+      "database": true,
+      "hub": true,
+      "architecture": true
     },
     "observability": {
       "scrapeIntervalMs": 5000,
@@ -25,10 +26,14 @@
     },
     "database": {
       "source": "project-orm",
-      "readOnly": true,
-      "allowWrite": false,
+      "readOnly": false,
+      "allowWrite": true,
       "maxRows": 1000,
       "timeoutMs": 5000
+    },
+    "architecture": {
+      "rootDir": ".",
+      "maxFiles": 4000
     },
     "debug": {
       "baseUrl": null
@@ -37,6 +42,9 @@
       "defaultLocale": "en",
       "locales": [
         "en",
+        "zh-CN",
+        "hi",
+        "es",
         "fr"
       ]
     },

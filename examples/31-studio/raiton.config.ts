@@ -8,7 +8,7 @@ export default defineConfigSync({
     prefix: "/api",
     pathname: "/",
     artifacts: {
-        types: ["controller", "service", "dto"],
+        types: ["controller", "service", "dto", "plugin"],
         // Package bridge: `@raiton/studio` exposes `package.json#raiton.artifacts`,
         // so StudioPlugin is discovered instead of registered by hand.
         packages: true,
@@ -27,24 +27,43 @@ export default defineConfigSync({
         enabled: true,
         basePath: "/studio",
         auth: {
-            mode: "bearer",
+            mode: "loopback",
         },
+        // Every capability is enabled so the example exercises the full console.
         capabilities: {
             crud: true,
             dataExplorer: true,
             inspectors: true,
             playground: true,
-            agentConsole: false,
+            agentConsole: true,
             seeds: true,
-            pipelines: false,
-            debugTools: false,
-            observability: false,
-            database: false,
-            hub: false,
+            pipelines: true,
+            debugTools: true,
+            observability: true,
+            database: true,
+            hub: true,
+            architecture: true,
+        },
+        observability: {
+            scrapeIntervalMs: 5000,
+            historyMinutes: 15,
+        },
+        // Demo-only write switch: Studio still requires studio:db:write, an
+        // explicit confirmation and a development/test environment.
+        database: {
+            source: "project-orm",
+            readOnly: false,
+            allowWrite: true,
+            maxRows: 1000,
+            timeoutMs: 5000,
+        },
+        architecture: {
+            rootDir: ".",
+            maxFiles: 4000,
         },
         ui: {
             defaultLocale: "en",
-            locales: ["en", "fr"],
+            locales: ["en", "zh-CN", "hi", "es", "fr"],
         },
         // The published package ships the built SPA in dist/ui. Resolving it
         // from node_modules keeps `kernel.health()` green without a local build.
