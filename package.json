@@ -1,6 +1,6 @@
 {
   "name": "@raiton/examples",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "private": true,
   "type": "module",
   "description": "Catalogue d'exemples d'intégration du framework Raiton.",
@@ -59,6 +59,8 @@
     "studio:serve": "bun --cwd=examples/31-studio run studio:serve",
     "dev:artifact-bridge": "bun --cwd=examples/32-artifact-bridge run dev",
     "test:artifact-bridge": "bun --cwd=examples/32-artifact-bridge run test",
+    "dev:gateway": "bun --cwd=examples/33-gateway run dev",
+    "test:gateway": "bun --cwd=examples/33-gateway run test",
     "dev:ai": "bun --cwd=examples/16-ai run dev",
     "test:ai": "bun --cwd=examples/16-ai run test",
     "dev:compliance": "bun --cwd=examples/18-compliance run dev",

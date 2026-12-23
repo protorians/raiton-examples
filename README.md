@@ -15,10 +15,10 @@ agents, hooks…).
 - Runtime: **Bun** (`>= 1.4`)
 - Bolts used: `raiton-bolts` — `@raiton/auth` (`07-auth-module`),
   `@raiton/ai` (`16-ai`), `@raiton/agents` (`25-agents-module`),
-  `@raiton/compliance` (`18-compliance`), `@raiton/i18n` (`19-i18n`),
-  `@raiton/knowledge` (`20-knowledge`), `@raiton/notify` (`21-notify`),
-  `@raiton/storage` (`22-storage`), `@raiton/studio` (`31-studio`) and
-  `@raiton/vault` (`24-vault-module`)
+  `@raiton/compliance` (`18-compliance`), `@raiton/gateway` (`33-gateway`),
+  `@raiton/i18n` (`19-i18n`), `@raiton/knowledge` (`20-knowledge`),
+  `@raiton/notify` (`21-notify`), `@raiton/storage` (`22-storage`),
+  `@raiton/studio` (`31-studio`) and `@raiton/vault` (`24-vault-module`)
 
 ## Contents
 
@@ -105,6 +105,7 @@ bun run catalog -- --json
 | [`30-hooks`](./examples/30-hooks) | Lifecycle hooks and observable-object hooks | `@Hookable`, `@HookFor`, `@Before`, `@Around`, `@After`, `@OnError` | 5730 | ready |
 | [`31-studio`](./examples/31-studio) | Full contract-driven console with seeded data for all twelve capabilities, embedded SPA/API, tenants, guarded writes, seeds, hub and architecture maps | `@raiton/studio`, `StudioWorkspacePlugin`, `createStudioFetchHandler`, `package.json#raiton.artifacts`, REST, GraphQL, MCP | 5731 | ready |
 | [`32-artifact-bridge`](./examples/32-artifact-bridge) | Local and package Artifact Bridge: out-of-convention artifacts, middleware, hooks and Bolt discovery | `defineArtifactBridge`, `BridgeLoader`, `raiton.artifacts`, `{middleware}`, `{hook}`, `{artifactHook}`, `{plugin}` | 5734 | ready |
+| [`33-gateway`](./examples/33-gateway) | `@raiton/gateway`: control plane, service registry, edge routing, deny-overrides policies, service identity, fail-closed audit and simulation | `GatewayPlugin`, `GatewayRuntime`, `package.json#raiton.artifacts`, `GatewayHooks`, `edge.handle`, `simulateRoute`, `issueToken` | 5735 | ready |
 
 > Examples `16-ai` to `25-agents-module` integrate the published Bolts
 > (`@raiton/ai`, `@raiton/compliance`, `@raiton/i18n`, `@raiton/knowledge`,
@@ -119,6 +120,10 @@ bun run catalog -- --json
 > The same mechanism replaces the manual `app.use` of `05-middleware-guards`
 > and the manual `app.register` of `11-plugins` with a local
 > `source/artifacts.bridge.ts`.
+> `33-gateway` mounts the published `@raiton/gateway` Bolt through
+> `package.json#raiton.artifacts`, seeds an in-memory `orders` service through
+> the control plane, then drives the edge service with demo hooks and an
+> in-memory transport (no network, no database).
 
 ## Anatomy of an example
 
@@ -184,6 +189,7 @@ Only examples that need secrets ship a `.env.example`:
 ```bash
 cp examples/06-auth-jwt/.env.example examples/06-auth-jwt/.env
 cp examples/07-auth-module/.env.example examples/07-auth-module/.env
+cp examples/33-gateway/.env.example examples/33-gateway/.env
 ```
 
 Never commit a real `.env`: it is ignored by Git.
@@ -235,7 +241,7 @@ adding an example.
 
 ## Roadmap
 
-All 29 catalogue examples are covered:
+The catalogue examples are covered:
 
 - `01` → `07`: HTTP foundation, injection, contracts, auth and `@raiton/auth`;
 - `08`: WebSockets and per-connection state;
@@ -259,7 +265,9 @@ All 29 catalogue examples are covered:
 - `28-vault-runtime`: envelope, encrypted fields, signatures and crypto-shredding;
 - `29-kits`: business kits, resources, compliance and scaffold;
 - `30-hooks`: lifecycle hooks and observable-object hooks;
-- `31-studio`: full capability-gated console with a seeded workspace, embedded SPA/API, tenants, guarded database writes, seeds, hub and architecture maps.
+- `31-studio`: full capability-gated console with a seeded workspace, embedded SPA/API, tenants, guarded database writes, seeds, hub and architecture maps;
+- `32-artifact-bridge`: local and package Artifact Bridge discovery, middleware, hooks and bridged plugins;
+- `33-gateway`: `@raiton/gateway` control plane, edge routing, policies, identity, audit and simulation.
 
 Future contributions can add focused examples (cache/ETag, observability, CSRF,
 HTTPS, SSE, federation, ORM) without changing the catalogue structure.

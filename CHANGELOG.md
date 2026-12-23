@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-23
+
+### Added
+
+- `33-gateway` example for `@raiton/gateway`: package bridge discovery through
+  `package.json#raiton.artifacts`, seeded in-memory `orders` service, demo
+  `GatewayHooks` (`authorizeControlPlane`, `authenticate`, `recordSpan`),
+  in-memory `GatewayTransport` and deterministic `resolveHost`, host routes for
+  overview, edge decisions, simulation, service tokens and audit, REST control
+  plane checks, fail-closed tests and bilingual READMEs.
+- `dev:gateway` and `test:gateway` root scripts and the `33-gateway` catalogue
+  entries.
+
 ## [0.3.2] - 2026-12-23
 
 ### Fixed
@@ -116,6 +129,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   English example READMEs.
 
 [Unreleased]: https://github.com/protorians/raiton-examples/commits/main
+[0.3.3]: https://github.com/protorians/raiton-examples/commits/main
 [0.3.2]: https://github.com/protorians/raiton-examples/commits/main
 [0.3.1]: https://github.com/protorians/raiton-examples/commits/main
 [0.3.0]: https://github.com/protorians/raiton-examples/commits/main

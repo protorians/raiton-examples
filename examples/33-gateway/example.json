@@ -1,0 +1,31 @@
+{
+  "title": "Gateway",
+  "description": "Bolt @raiton/gateway : plan de contrôle REST, registre de services, routage edge, politiques deny-overrides, identité de service, audit fail-closed et simulation, monté via package.json#raiton.artifacts.",
+  "features": [
+    "@raiton/gateway",
+    "GatewayPlugin",
+    "GatewayRuntime",
+    "package.json#raiton.artifacts",
+    "GatewayHooks",
+    "authorizeControlPlane",
+    "authenticate",
+    "GatewayTransport",
+    "resolveHost",
+    "registry",
+    "routing",
+    "identity",
+    "policies",
+    "edge",
+    "resilience",
+    "observability",
+    "revisions.publish",
+    "edge.handle",
+    "simulateRoute",
+    "issueToken",
+    "listDecisions",
+    "fail-closed audit"
+  ],
+  "tags": ["gateway", "bolt", "gateway-edge", "policies", "audit", "artifact-bridge"],
+  "port": 5735,
+  "status": "ready"
+}

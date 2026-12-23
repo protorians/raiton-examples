@@ -15,10 +15,10 @@ sockets, GraphQL, MCP, IA, vault, agents, hooks…).
 - Runtime : **Bun** (`>= 1.4`)
 - Bolts utilisés : `raiton-bolts` — `@raiton/auth` (`07-auth-module`),
   `@raiton/ai` (`16-ai`), `@raiton/agents` (`25-agents-module`),
-  `@raiton/compliance` (`18-compliance`), `@raiton/i18n` (`19-i18n`),
-  `@raiton/knowledge` (`20-knowledge`), `@raiton/notify` (`21-notify`),
-  `@raiton/storage` (`22-storage`), `@raiton/studio` (`31-studio`) et
-  `@raiton/vault` (`24-vault-module`)
+  `@raiton/compliance` (`18-compliance`), `@raiton/gateway` (`33-gateway`),
+  `@raiton/i18n` (`19-i18n`), `@raiton/knowledge` (`20-knowledge`),
+  `@raiton/notify` (`21-notify`), `@raiton/storage` (`22-storage`),
+  `@raiton/studio` (`31-studio`) et `@raiton/vault` (`24-vault-module`)
 
 ## Sommaire
 
@@ -105,6 +105,7 @@ bun run catalog -- --json
 | [`30-hooks`](./examples/30-hooks) | Hooks de cycle de vie et hooks d'objets observables | `@Hookable`, `@HookFor`, `@Before`, `@Around`, `@After`, `@OnError` | 5730 | prêt |
 | [`31-studio`](./examples/31-studio) | Console complète pilotée par les contrats, préchargée pour les douze capacités : SPA/API embarquées, tenants, écritures gardées, seeds, hub et cartes d'architecture | `@raiton/studio`, `StudioWorkspacePlugin`, `createStudioFetchHandler`, `package.json#raiton.artifacts`, REST, GraphQL, MCP | 5731 | prêt |
 | [`32-artifact-bridge`](./examples/32-artifact-bridge) | Artifact Bridge local et de package : artefacts hors convention, middleware, hooks et découverte des Bolts | `defineArtifactBridge`, `BridgeLoader`, `raiton.artifacts`, `{middleware}`, `{hook}`, `{artifactHook}`, `{plugin}` | 5734 | prêt |
+| [`33-gateway`](./examples/33-gateway) | `@raiton/gateway` : plan de contrôle, registre de services, routage edge, politiques deny-overrides, identité de service, audit fail-closed et simulation | `GatewayPlugin`, `GatewayRuntime`, `package.json#raiton.artifacts`, `GatewayHooks`, `edge.handle`, `simulateRoute`, `issueToken` | 5735 | prêt |
 
 > Les exemples `16-ai` à `25-agents-module` intègrent les Bolts publiés
 > (`@raiton/ai`, `@raiton/compliance`, `@raiton/i18n`, `@raiton/knowledge`,
@@ -119,6 +120,10 @@ bun run catalog -- --json
 > convention. Le même mécanisme remplace l'`app.use` manuel de
 > `05-middleware-guards` et les `app.register` manuels de `11-plugins` par un
 > `source/artifacts.bridge.ts` local.
+> `33-gateway` monte le Bolt publié `@raiton/gateway` via
+> `package.json#raiton.artifacts`, initialise un service `orders` en mémoire
+> par le plan de contrôle, puis pilote le service edge avec des hooks de
+> démonstration et un transport mémoire (sans réseau ni base de données).
 
 ## Anatomie d'un exemple
 
@@ -187,6 +192,7 @@ Seuls les exemples qui ont besoin de secrets fournissent un `.env.example` :
 ```bash
 cp examples/06-auth-jwt/.env.example examples/06-auth-jwt/.env
 cp examples/07-auth-module/.env.example examples/07-auth-module/.env
+cp examples/33-gateway/.env.example examples/33-gateway/.env
 ```
 
 Ne commitez jamais un vrai `.env` : il est ignoré par Git.
@@ -238,7 +244,7 @@ Conservez ces mappings en ajoutant un exemple.
 
 ## Feuille de route
 
-Les 29 exemples du catalogue sont couverts :
+Les exemples du catalogue sont couverts :
 
 - `01` → `07` : socle HTTP, injection, contrats, auth et module `@raiton/auth` ;
 - `08` : WebSockets et état par connexion ;
@@ -262,7 +268,9 @@ Les 29 exemples du catalogue sont couverts :
 - `28-vault-runtime` : enveloppe, champs chiffrés, signature et crypto-shredding ;
 - `29-kits` : kits métier, ressources, conformité et scaffold ;
 - `30-hooks` : hooks de cycle de vie et hooks d'objets observables ;
-- `31-studio` : console complète pilotée par les capacités avec workspace préchargé, SPA/API embarquées, tenants, écritures de base de données gardées, seeds, hub et cartes d'architecture.
+- `31-studio` : console complète pilotée par les capacités avec workspace préchargé, SPA/API embarquées, tenants, écritures de base de données gardées, seeds, hub et cartes d'architecture ;
+- `32-artifact-bridge` : découverte Artifact Bridge locale et de package, middleware, hooks et plugins bridgés ;
+- `33-gateway` : plan de contrôle `@raiton/gateway`, routage edge, politiques, identité, audit et simulation.
 
 Les prochaines contributions peuvent ajouter des exemples ciblés (cache/ETag,
 observabilité, CSRF, HTTPS, SSE, fédération, ORM) sans modifier la structure du
