@@ -258,10 +258,10 @@ export class VaultController {
         await ensureKey(kernel)
 
         const parsed = Number.parseInt(limit ?? "20", 10)
-        const entries = await kernel.audit.list({
+        const entries = (await kernel.audit.list({
             tenantId: "acme",
             limit: Number.isFinite(parsed) && parsed > 0 ? Math.min(parsed, 50) : 20,
-        })
+        })).reverse()
 
         return {
             count: entries.length,

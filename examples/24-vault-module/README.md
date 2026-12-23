@@ -183,9 +183,9 @@ first**.
 {
   "count": 3,
   "entries": [
-    {"action": "key.rotate", "outcome": "success", "resourceType": "key", "keyVersion": 2, "occurredAt": "2026-…Z"},
+    {"action": "key.use.encrypt", "outcome": "success", "resourceType": "key", "keyVersion": 2, "occurredAt": "2026-…Z"},
     {"action": "key.use.decrypt", "outcome": "success", "resourceType": "key", "keyVersion": 1, "occurredAt": "2026-…Z"},
-    {"action": "key.use.encrypt", "outcome": "success", "resourceType": "key", "keyVersion": 2, "occurredAt": "2026-…Z"}
+    {"action": "key.rotate", "outcome": "success", "resourceType": "key", "keyVersion": 2, "occurredAt": "2026-…Z"}
   ]
 }
 ```

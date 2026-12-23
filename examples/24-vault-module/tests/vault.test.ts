@@ -274,9 +274,9 @@ describe("24 — module @raiton/vault", () => {
             expect(reply.statusCode).toBe(200)
             expect(reply.body.count).toBe(3)
             expect(reply.body.entries.map((entry: any) => entry.action)).toEqual([
-                "key.rotate",
-                "key.use.decrypt",
                 "key.use.encrypt",
+                "key.use.decrypt",
+                "key.rotate",
             ])
             expect(reply.body.entries[0].outcome).toBe("success")
             expect(reply.body.entries[0].resourceType).toBe("key")

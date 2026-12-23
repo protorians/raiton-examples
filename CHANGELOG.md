@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-23
+
+### Fixed
+
+- `24-vault-module`: `GET /api/vault/audit` now returns entries newest-first, as documented. The memory adapter returns its selected entries in ascending chronological order, so the test was flaky whenever an entry crossed a millisecond boundary; the controller, test and bilingual READMEs now agree on the newest-first order.
+
 ## [0.3.1] - 2026-12-23
 
 ### Changed
@@ -110,6 +116,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   English example READMEs.
 
 [Unreleased]: https://github.com/protorians/raiton-examples/commits/main
+[0.3.2]: https://github.com/protorians/raiton-examples/commits/main
 [0.3.1]: https://github.com/protorians/raiton-examples/commits/main
 [0.3.0]: https://github.com/protorians/raiton-examples/commits/main
 [0.2.0]: https://github.com/protorians/raiton-examples/commits/main
