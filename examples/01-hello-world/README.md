@@ -6,7 +6,7 @@ The smallest useful Raiton project: one `Application`, one controller discovered
 by the scanner, and a couple of manually declared routes. Use it as a smoke test
 for your toolchain before moving to routing, validation or dependency injection.
 
-- Framework: `raiton` `6.22.0-beta.48`
+- Framework: `raiton` `6.23.2-beta.51`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5711`, global prefix `/api`
 

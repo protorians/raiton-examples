@@ -10,7 +10,7 @@ translation of every `VaultError` code.
 For the `@raiton/vault` module (secret storage, HTTP management, policies), see
 [`24-vault-module`](../24-vault-module).
 
-- Framework: `raiton` `6.22.0-beta.48`
+- Framework: `raiton` `6.23.2-beta.51`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5728`, global prefix `/api`
 - Provider: `local` (in-memory key provider, development and tests only)

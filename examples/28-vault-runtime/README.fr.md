@@ -10,7 +10,7 @@ crypto-shredding et traduction HTTP de chaque code `VaultError`.
 Pour le module `@raiton/vault` (stockage de secrets, routes d'administration,
 politiques), voir [`24-vault-module`](../24-vault-module).
 
-- Framework : `raiton` `6.22.0-beta.48`
+- Framework : `raiton` `6.23.2-beta.51`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5728`, préfixe global `/api`
 - Provider : `local` (provider de clés en mémoire, développement et tests

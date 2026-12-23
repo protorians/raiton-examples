@@ -11,7 +11,7 @@ HTTP routing, dependency injection, contracts, middleware, authentication, then
 the advanced runtime modules (events, queues, sockets, GraphQL, MCP, AI, vault,
 agents, hooks…).
 
-- Framework: [`raiton`](https://www.npmjs.com/package/raiton) `6.22.0-beta.48`
+- Framework: [`raiton`](https://www.npmjs.com/package/raiton) `6.23.2-beta.51`
 - Runtime: **Bun** (`>= 1.4`)
 - Bolts used: `raiton-bolts` — `@raiton/auth` (`07-auth-module`),
   `@raiton/ai` (`16-ai`), `@raiton/agents` (`25-agents-module`),

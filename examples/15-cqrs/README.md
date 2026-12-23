@@ -7,7 +7,7 @@ explicit state machine, asynchronous receipts and thin HTTP controllers. The
 controller never touches the domain: it only goes through `CommandBus` and
 `QueryBus`.
 
-- Framework: `raiton` `6.22.0-beta.48`
+- Framework: `raiton` `6.23.2-beta.51`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5725`, global prefix `/api`
 

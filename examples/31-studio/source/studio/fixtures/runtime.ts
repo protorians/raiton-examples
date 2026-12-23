@@ -525,7 +525,7 @@ export function demoManifest(pipelines: RoutePipeline[] = demoPipelines()) {
     return {
         framework: {
             name: "raiton",
-            version: "6.22.0-beta.48",
+            version: "6.23.2-beta.51",
             runtime: "bun",
             mode: "development",
         },
@@ -935,7 +935,7 @@ export function demoHubFetch(): typeof fetch {
                 project: project.name,
                 environment: project.environment,
                 studioVersion: "0.4.0",
-                raitonVersion: "6.22.0-beta.48",
+                raitonVersion: "6.23.2-beta.51",
                 capabilities:
                     health === "degraded"
                         ? ["crud", "data-explorer", "inspectors", "playground"]

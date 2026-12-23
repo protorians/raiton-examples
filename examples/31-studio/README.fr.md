@@ -14,7 +14,7 @@ son API REST/GraphQL/MCP sont montées sous `/studio` ; l'application hôte expo
 aussi un contrôleur compact `/api/studio/*` pour l'inspection HTTP directe.
 
 - Package : `@raiton/studio` `^0.5.0`
-- Framework : `raiton` `6.22.0-beta.48`
+- Framework : `raiton` `6.23.2-beta.51`
 - Runtime : **Bun** (`>= 1.4`)
 - Port hôte : `5731`, préfixe global `/api`
 - Console embarquée : `http://127.0.0.1:5731/studio`

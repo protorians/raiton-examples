@@ -6,7 +6,7 @@ Schema-first validation with the TypeBox facade from `raiton/contracts`. One
 schema drives the TypeScript type, runtime validation, OpenAPI documentation
 and the examples consumed by tooling.
 
-- Framework: `raiton` `6.22.0-beta.48`
+- Framework: `raiton` `6.23.2-beta.51`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5714`, global prefix `/api`
 

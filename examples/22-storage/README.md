@@ -5,7 +5,7 @@
 Object storage with **`@raiton/storage`**: a private bucket, validated uploads,
 bounded presigned URLs, quota enforcement and a health surface.
 
-- Framework: `raiton` `6.22.0-beta.48`
+- Framework: `raiton` `6.23.2-beta.51`
 - Bolt: `@raiton/storage` `0.1.0-beta.1`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5746`, global prefix `/api`

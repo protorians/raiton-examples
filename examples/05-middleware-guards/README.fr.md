@@ -7,7 +7,7 @@ un contrôleur avec un middleware et une seule route avec un guard nommé — to
 en conservant les en-têtes d'observabilité sur chaque réponse, y compris les
 échecs.
 
-- Framework : `raiton` `6.22.0-beta.48`
+- Framework : `raiton` `6.23.2-beta.51`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5715`, préfixe global `/api`
 

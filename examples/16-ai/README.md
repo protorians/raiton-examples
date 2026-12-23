@@ -6,7 +6,7 @@ Integration of the **`@raiton/ai`** module: a provider-agnostic gateway with
 routing, cache, guardrails, usage accounting and a deterministic offline
 provider. No API key and no network access are required.
 
-- Framework: `raiton` `6.22.0-beta.48`
+- Framework: `raiton` `6.23.2-beta.51`
 - Module: `@raiton/ai` `^0.3.0`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5740`, global prefix `/api`

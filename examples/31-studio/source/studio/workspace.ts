@@ -110,7 +110,7 @@ export async function createStudioWorkspace(options: StudioWorkspaceOptions = {}
         workdir,
         environment,
         now,
-        frameworkVersion: "6.22.0-beta.48",
+        frameworkVersion: "6.23.2-beta.51",
         auth: TokenMapAuthAdapter.fromEntries([
             [DEMO_TOKENS.admin, {actorId: "ada", tenantId: null, scopes: ALL_STUDIO_SCOPES, displayName: "Ada (demo admin)"}],
             [

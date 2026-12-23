@@ -6,7 +6,7 @@ Raiton kits: a vertical assembly of generic modules plus its own capabilities,
 resources, compliance, installation and scaffold. The example exposes the kit
 registry over HTTP and turns every kit failure into a stable status code.
 
-- Framework: `raiton` `6.22.0-beta.48`
+- Framework: `raiton` `6.23.2-beta.51`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5729`, global prefix `/api`
 

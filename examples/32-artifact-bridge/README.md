@@ -18,7 +18,7 @@ The bridge is optional: conventional files (`*.controller.ts`, `*.service.ts`,
 everything else.
 
 - Package: `@raiton/i18n` `^0.1.0-beta.1`
-- Framework: `raiton` `6.22.0-beta.48`
+- Framework: `raiton` `6.23.2-beta.51`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5734`, global prefix `/api`
 

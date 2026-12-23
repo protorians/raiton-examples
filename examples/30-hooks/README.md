@@ -7,7 +7,7 @@ Raiton hooks come in two flavours: lifecycle hooks (`onRequest`, `onResponse`,
 `OnError`) that observe one method of one `@Hookable` class without changing its
 arguments or its result.
 
-- Framework: `raiton` `6.22.0-beta.48`
+- Framework: `raiton` `6.23.2-beta.51`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5730`, global prefix `/api`
 

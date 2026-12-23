@@ -6,7 +6,7 @@ Authentification **opt-in** avec une stratégie JWT HS256, des rôles, des scope
 une route publique, une route à authentification optionnelle et une vue
 curatée des claims.
 
-- Framework : `raiton` `6.22.0-beta.48`
+- Framework : `raiton` `6.23.2-beta.51`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5716`, préfixe global `/api`
 

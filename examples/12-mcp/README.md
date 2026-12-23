@@ -6,7 +6,7 @@ A **Model Context Protocol** server exposed over Streamable HTTP: JSON-RPC tools
 prompts, resources, resource templates, scopes, default-deny destructive tools
 and per-call audit logging.
 
-- Framework: `raiton` `6.22.0-beta.48`
+- Framework: `raiton` `6.23.2-beta.51`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5722`, global prefix `/api`
 - Endpoint: `POST /api/mcp` (JSON-RPC) and `GET /api/mcp` (session handshake)

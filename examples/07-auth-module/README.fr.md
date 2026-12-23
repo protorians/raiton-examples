@@ -10,7 +10,7 @@ package Raiton.
 > les modules `@raiton/*`. Aucun chemin local (`file:`, `link:`, `workspace:`)
 > n'est utilisé. Voir [`AGENTS.md`](../../../AGENTS.md).
 
-- Framework : `raiton` `6.22.0-beta.48`
+- Framework : `raiton` `6.23.2-beta.51`
 - Module : `@raiton/auth` `^0.1.0`, adaptateur mémoire
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5717`, préfixe global `/api`

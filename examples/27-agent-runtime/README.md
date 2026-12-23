@@ -10,7 +10,7 @@ a token ledger. Everything is exposed over HTTP and asserted offline.
 For the `@raiton/agents` module (sessions, persistence, MCP bridging), see
 [`25-agents-module`](../25-agents-module).
 
-- Framework: `raiton` `6.22.0-beta.48`
+- Framework: `raiton` `6.23.2-beta.51`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5727`, global prefix `/api`
 - No API key, no outbound call: the `demo` provider answers in-process.

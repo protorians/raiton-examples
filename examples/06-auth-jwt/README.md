@@ -5,7 +5,7 @@
 Opt-in authentication with an HS256 JWT strategy, roles, scopes, a public
 route, an optional-authentication route and a curated claims view.
 
-- Framework: `raiton` `6.22.0-beta.48`
+- Framework: `raiton` `6.23.2-beta.51`
 - Runtime: **Bun** (`>= 1.4`)
 - Port: `5716`, global prefix `/api`
 

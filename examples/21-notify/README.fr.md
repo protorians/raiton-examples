@@ -6,7 +6,7 @@ Notifications multi-canal avec **`@raiton/notify`** : templates versionnés,
 rendu des variables, livraison email/in-app, statut de livraison, préférences et
 boîte de réception in-app avec accusés de lecture.
 
-- Framework : `raiton` `6.22.0-beta.48`
+- Framework : `raiton` `6.23.2-beta.51`
 - Bolt : `@raiton/notify` `0.1.0-beta.1`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5745`, préfixe global `/api`

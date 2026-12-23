@@ -5,7 +5,7 @@
 Tâches planifiées et tâches nommées : cron, intervalle, timeout, file mémoire,
 producteur HTTP, worker `consume` et contrôle à chaud.
 
-- Framework : `raiton` `6.22.0-beta.48`
+- Framework : `raiton` `6.23.2-beta.51`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5720`, préfixe global `/api`
 

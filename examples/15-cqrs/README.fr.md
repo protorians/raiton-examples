@@ -6,7 +6,7 @@ Commandes, requêtes, handlers uniques, validation TypeBox, idempotence, machine
 à états explicite, reçus asynchrones et contrôleurs HTTP fins. Le contrôleur ne
 touche jamais le domaine : il passe uniquement par `CommandBus` et `QueryBus`.
 
-- Framework : `raiton` `6.22.0-beta.48`
+- Framework : `raiton` `6.23.2-beta.51`
 - Runtime : **Bun** (`>= 1.4`)
 - Port : `5725`, préfixe global `/api`
 

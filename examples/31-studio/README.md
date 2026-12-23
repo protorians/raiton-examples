@@ -13,7 +13,7 @@ and its REST/GraphQL/MCP API are mounted under `/studio`; the host application
 also exposes a compact `/api/studio/*` controller for plain HTTP inspection.
 
 - Package: `@raiton/studio` `^0.5.0`
-- Framework: `raiton` `6.22.0-beta.48`
+- Framework: `raiton` `6.23.2-beta.51`
 - Runtime: **Bun** (`>= 1.4`)
 - Host port: `5731`, global prefix `/api`
 - Embedded console: `http://127.0.0.1:5731/studio`

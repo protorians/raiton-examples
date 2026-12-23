@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-23
+
+### Changed
+
+- All examples target `raiton` `6.23.2-beta.51` (manifest dependencies, READMEs, fixtures and workspace version references).
+
 ## [0.3.0] - 2026-12-15
 
 ### Added
@@ -104,5 +110,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   English example READMEs.
 
 [Unreleased]: https://github.com/protorians/raiton-examples/commits/main
+[0.3.1]: https://github.com/protorians/raiton-examples/commits/main
 [0.3.0]: https://github.com/protorians/raiton-examples/commits/main
 [0.2.0]: https://github.com/protorians/raiton-examples/commits/main

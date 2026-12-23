@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@protorians/core": "^0.6.13",
-    "raiton": "6.22.0-beta.48",
+    "raiton": "6.23.2-beta.51",
     "reflect-metadata": "^0.2.2"
   },
   "devDependencies": {
